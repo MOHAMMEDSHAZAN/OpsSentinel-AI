@@ -9,12 +9,31 @@ from app.models.observability import (
     TraceSpan,
 )
 from app.models.organization import Organization, OrganizationMember, Role
+from app.models.reliability import (
+    AlertRecord,
+    AlertRule,
+    AnomalyModelVersion,
+    AnomalyRecord,
+    Incident,
+    IncidentComment,
+    IncidentEvent,
+    IncidentKnowledgeEntry,
+    RootCauseReport,
+)
 from app.models.service import HealthCheckResult, MonitoringTarget, Service
 from app.models.user import User, UserSession
 
 __all__ = [
+    "AlertRecord",
+    "AlertRule",
+    "AnomalyModelVersion",
+    "AnomalyRecord",
     "AuditLog",
     "HealthCheckResult",
+    "Incident",
+    "IncidentComment",
+    "IncidentEvent",
+    "IncidentKnowledgeEntry",
     "InfrastructureHost",
     "LogEntry",
     "MetricPoint",
@@ -22,6 +41,7 @@ __all__ = [
     "Organization",
     "OrganizationMember",
     "Role",
+    "RootCauseReport",
     "Service",
     "ServiceDependency",
     "TraceSpan",

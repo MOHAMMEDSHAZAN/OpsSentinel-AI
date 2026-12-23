@@ -1,6 +1,5 @@
 """Service registry endpoints (tenant-isolated)."""
 
-
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
@@ -70,11 +69,7 @@ def update_service(
     db: Session = Depends(get_db),
 ):
     """Update a registered service."""
-    service = (
-        db.query(Service)
-        .filter(Service.id == service_id, Service.organization_id == ctx.organization.id)
-        .first()
-    )
+    service = db.query(Service).filter(Service.id == service_id, Service.organization_id == ctx.organization.id).first()
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found.")
 
@@ -93,11 +88,7 @@ def delete_service(
     db: Session = Depends(get_db),
 ):
     """Delete a registered service."""
-    service = (
-        db.query(Service)
-        .filter(Service.id == service_id, Service.organization_id == ctx.organization.id)
-        .first()
-    )
+    service = db.query(Service).filter(Service.id == service_id, Service.organization_id == ctx.organization.id).first()
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found.")
     db.delete(service)

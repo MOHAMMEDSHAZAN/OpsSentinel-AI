@@ -57,81 +57,97 @@ ALL_PERMISSIONS: frozenset[Permission] = frozenset(Permission)
 ROLE_PERMISSIONS: dict[str, frozenset[Permission]] = {
     RoleName.SUPER_ADMIN.value: ALL_PERMISSIONS,
     RoleName.ORG_ADMIN.value: ALL_PERMISSIONS,
-    RoleName.SRE.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.SERVICES_WRITE,
-        Permission.MONITORING_READ,
-        Permission.MONITORING_WRITE,
-        Permission.MONITORING_CHECK,
-        Permission.INCIDENTS_READ,
-        Permission.INCIDENTS_WRITE,
-        Permission.REMEDIATION_APPROVE,
-        Permission.AUDIT_READ,
-    }),
-    RoleName.DEVOPS_ENGINEER.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.SERVICES_WRITE,
-        Permission.MONITORING_READ,
-        Permission.MONITORING_WRITE,
-        Permission.MONITORING_CHECK,
-        Permission.INCIDENTS_READ,
-        Permission.REMEDIATION_APPROVE,
-    }),
-    RoleName.SOFTWARE_DEVELOPER.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.MONITORING_READ,
-        Permission.INCIDENTS_READ,
-    }),
-    RoleName.SECURITY_ENGINEER.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.MONITORING_READ,
-        Permission.SECURITY_READ,
-        Permission.SECURITY_WRITE,
-        Permission.AUDIT_READ,
-    }),
-    RoleName.CLOUD_ENGINEER.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.SERVICES_WRITE,
-        Permission.MONITORING_READ,
-        Permission.MONITORING_WRITE,
-    }),
-    RoleName.INCIDENT_MANAGER.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.MONITORING_READ,
-        Permission.MONITORING_CHECK,
-        Permission.INCIDENTS_READ,
-        Permission.INCIDENTS_WRITE,
-        Permission.REMEDIATION_APPROVE,
-        Permission.AUDIT_READ,
-    }),
-    RoleName.QA_ENGINEER.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.MONITORING_READ,
-        Permission.MONITORING_CHECK,
-    }),
-    RoleName.READ_ONLY_AUDITOR.value: frozenset({
-        Permission.ORG_READ,
-        Permission.MEMBERS_READ,
-        Permission.SERVICES_READ,
-        Permission.MONITORING_READ,
-        Permission.INCIDENTS_READ,
-        Permission.SECURITY_READ,
-        Permission.AUDIT_READ,
-    }),
+    RoleName.SRE.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.SERVICES_WRITE,
+            Permission.MONITORING_READ,
+            Permission.MONITORING_WRITE,
+            Permission.MONITORING_CHECK,
+            Permission.INCIDENTS_READ,
+            Permission.INCIDENTS_WRITE,
+            Permission.REMEDIATION_APPROVE,
+            Permission.AUDIT_READ,
+        }
+    ),
+    RoleName.DEVOPS_ENGINEER.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.SERVICES_WRITE,
+            Permission.MONITORING_READ,
+            Permission.MONITORING_WRITE,
+            Permission.MONITORING_CHECK,
+            Permission.INCIDENTS_READ,
+            Permission.REMEDIATION_APPROVE,
+        }
+    ),
+    RoleName.SOFTWARE_DEVELOPER.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.MONITORING_READ,
+            Permission.INCIDENTS_READ,
+        }
+    ),
+    RoleName.SECURITY_ENGINEER.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.MONITORING_READ,
+            Permission.SECURITY_READ,
+            Permission.SECURITY_WRITE,
+            Permission.AUDIT_READ,
+        }
+    ),
+    RoleName.CLOUD_ENGINEER.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.SERVICES_WRITE,
+            Permission.MONITORING_READ,
+            Permission.MONITORING_WRITE,
+        }
+    ),
+    RoleName.INCIDENT_MANAGER.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.MONITORING_READ,
+            Permission.MONITORING_CHECK,
+            Permission.INCIDENTS_READ,
+            Permission.INCIDENTS_WRITE,
+            Permission.REMEDIATION_APPROVE,
+            Permission.AUDIT_READ,
+        }
+    ),
+    RoleName.QA_ENGINEER.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.MONITORING_READ,
+            Permission.MONITORING_CHECK,
+        }
+    ),
+    RoleName.READ_ONLY_AUDITOR.value: frozenset(
+        {
+            Permission.ORG_READ,
+            Permission.MEMBERS_READ,
+            Permission.SERVICES_READ,
+            Permission.MONITORING_READ,
+            Permission.INCIDENTS_READ,
+            Permission.SECURITY_READ,
+            Permission.AUDIT_READ,
+        }
+    ),
 }
 
 

@@ -125,11 +125,7 @@ def refresh_tokens(payload: TokenRefreshRequest, request: Request, db: Session =
     except jwt.PyJWTError as exc:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token.") from exc
 
-    session = (
-        db.query(UserSession)
-        .filter(UserSession.id == session_id, UserSession.user_id == user_id)
-        .first()
-    )
+    session = db.query(UserSession).filter(UserSession.id == session_id, UserSession.user_id == user_id).first()
     if not session or session.is_revoked or session.refresh_token_hash != hash_token(payload.refresh_token):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh session is invalid or revoked.")
 

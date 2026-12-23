@@ -192,3 +192,156 @@ export interface DemoTrafficResult {
   metrics_recorded: number;
   logs_recorded: number;
 }
+
+export interface ModelVersion {
+  id: string;
+  organization_id: string;
+  model_name: string;
+  version: string;
+  artifact_path: string | null;
+  feature_names_json: string;
+  training_samples: number;
+  precision: number | null;
+  recall: number | null;
+  f1_score: number | null;
+  pr_auc: number | null;
+  false_positive_rate: number | null;
+  detection_latency_ms: number | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface AnomalyRecord {
+  id: string;
+  organization_id: string;
+  service_id: string | null;
+  service_name: string;
+  category: string;
+  metric_name: string;
+  observed_value: number;
+  expected_baseline: number;
+  anomaly_score: number;
+  severity: string;
+  model_version: string;
+  status: string;
+  supporting_evidence_json: string;
+  detected_at: string;
+}
+
+export interface EarlyWarning {
+  service_name: string;
+  metric_name: string;
+  current_value: number;
+  slope_per_sample: number;
+  projected_value_next_5: number;
+  risk_level: string;
+  message: string;
+}
+
+export interface AlertRule {
+  id: string;
+  organization_id: string;
+  name: string;
+  service_name: string;
+  metric_name: string;
+  threshold: number;
+  comparison: string;
+  severity: string;
+  cooldown_seconds: number;
+  is_enabled: boolean;
+  created_at: string;
+}
+
+export interface AlertRecord {
+  id: string;
+  organization_id: string;
+  rule_id: string | null;
+  service_name: string;
+  title: string;
+  severity: string;
+  fingerprint: string;
+  status: string;
+  occurrence_count: number;
+  incident_id: string | null;
+  first_seen_at: string;
+  last_seen_at: string;
+  acknowledged_at: string | null;
+}
+
+export interface Incident {
+  id: string;
+  organization_id: string;
+  title: string;
+  description: string;
+  severity: string;
+  status: string;
+  affected_services_json: string;
+  assigned_to_user_id: string | null;
+  fault_onset_at: string | null;
+  detected_at: string;
+  acknowledged_at: string | null;
+  resolved_at: string | null;
+  resolution_notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IncidentEvent {
+  id: string;
+  organization_id: string;
+  incident_id: string;
+  actor_user_id: string | null;
+  event_type: string;
+  message: string;
+  created_at: string;
+}
+
+export interface RootCauseReport {
+  id: string;
+  organization_id: string;
+  incident_id: string;
+  summary: string;
+  most_likely_root_cause: string;
+  confidence_label: string;
+  candidates_json: string;
+  affected_services_json: string;
+  blast_radius_json: string;
+  recommendations_json: string;
+  generated_at: string;
+}
+
+export interface KnowledgeEntry {
+  id: string;
+  organization_id: string;
+  source_incident_id: string | null;
+  title: string;
+  service_name: string;
+  error_pattern: string;
+  confirmed_root_cause: string;
+  resolution_procedure: string;
+  recovery_outcome: string;
+  created_at: string;
+}
+
+export interface KnowledgeSearchMatch {
+  id: string;
+  source_incident_id: string | null;
+  title: string;
+  service_name: string;
+  confirmed_root_cause: string;
+  resolution_procedure: string;
+  similarity_score: number;
+}
+
+export interface ReliabilityAnalytics {
+  total_incidents: number;
+  open_incidents: number;
+  mttd_seconds: number | null;
+  mtta_seconds: number | null;
+  mttr_seconds: number | null;
+  severity_distribution: Record<string, number>;
+  service_incident_counts: Record<string, number>;
+  total_alerts: number;
+  total_alert_occurrences: number;
+  alert_deduplication_rate: number;
+}

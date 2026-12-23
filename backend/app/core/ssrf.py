@@ -60,9 +60,7 @@ def validate_monitoring_url(url: str, is_demo_target: bool = False) -> str:
         except socket.gaierror:
             # Domain might not resolve in offline test environments; still block obvious local suffixes
             if hostname.endswith((".local", ".internal", ".localhost")):
-                raise SSRFValidationError(
-                    "Internal domain suffixes are not allowed for external targets."
-                ) from None
+                raise SSRFValidationError("Internal domain suffixes are not allowed for external targets.") from None
 
     return url.strip()
 
