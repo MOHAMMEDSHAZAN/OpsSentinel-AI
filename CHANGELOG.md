@@ -1,5 +1,11 @@
 # Changelog — OpsSentinel AI
 
+## [0.2.0] - 2026-12-23
+### Added
+- Phase 2 Observability: Prometheus `/metrics`, OpenTelemetry tracer, metrics ingestion/query, centralized logs with automatic secret redaction & fingerprint deduplication, distributed trace spans, automatic service dependency inference, `psutil` host infrastructure collection, 6 interconnected demo microservices, and TTL-bounded local fault injection.
+- Phase 2 Frontend pages: Metrics Explorer, Logs Explorer, Trace Explorer, Service Dependency Map, and Infrastructure & Demo Mesh.
+- Phase 1 Hardening tests (`test_phase1_hardening.py`) and Phase 2 tests (`test_phase2_observability.py`).
+
 ## [0.1.0] - 2026-12-23
 ### Added
 - Phase 0 repository initialization, documentation suite, `.gitignore`, MIT `LICENSE`, `.env.example`, and GitHub Actions CI workflow.
