@@ -5,11 +5,16 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { AuditLogsPage } from "./pages/AuditLogsPage";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { DependenciesPage } from "./pages/DependenciesPage";
+import { InfrastructurePage } from "./pages/InfrastructurePage";
 import { LandingPage } from "./pages/LandingPage";
+import { LogsPage } from "./pages/LogsPage";
 import { MembersPage } from "./pages/MembersPage";
+import { MetricsPage } from "./pages/MetricsPage";
 import { MonitoringPage } from "./pages/MonitoringPage";
 import { OrganizationsPage } from "./pages/OrganizationsPage";
 import { ServicesPage } from "./pages/ServicesPage";
+import { TracesPage } from "./pages/TracesPage";
 
 const queryClient = new QueryClient();
 
@@ -49,6 +54,11 @@ export function App() {
               <Route path="/organizations" element={<OrganizationsPage />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/monitoring" element={<MonitoringPage />} />
+              <Route path="/metrics" element={<MetricsPage />} />
+              <Route path="/logs" element={<LogsPage />} />
+              <Route path="/traces" element={<TracesPage />} />
+              <Route path="/dependencies" element={<DependenciesPage />} />
+              <Route path="/infrastructure" element={<InfrastructurePage />} />
               <Route path="/members" element={<MembersPage />} />
               <Route path="/audit-logs" element={<AuditLogsPage />} />
             </Route>

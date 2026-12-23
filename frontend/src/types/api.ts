@@ -92,3 +92,103 @@ export interface AuditLog {
   details: string;
   created_at: string;
 }
+
+export interface MetricPoint {
+  id: string;
+  organization_id: string;
+  service_id: string | null;
+  service_name: string;
+  metric_name: string;
+  value: number;
+  unit: string;
+  labels_json: string;
+  recorded_at: string;
+}
+
+export interface LogEntry {
+  id: string;
+  organization_id: string;
+  service_id: string | null;
+  service_name: string;
+  level: string;
+  message: string;
+  trace_id: string | null;
+  request_id: string | null;
+  fingerprint: string;
+  metadata_json: string;
+  created_at: string;
+}
+
+export interface TraceSummary {
+  trace_id: string;
+  root_service: string;
+  root_operation: string;
+  span_count: number;
+  total_duration_ms: number;
+  has_errors: boolean;
+  started_at: string;
+}
+
+export interface TraceSpan {
+  id: string;
+  organization_id: string;
+  trace_id: string;
+  span_id: string;
+  parent_span_id: string | null;
+  service_name: string;
+  operation_name: string;
+  status_code: number;
+  is_error: boolean;
+  duration_ms: number;
+  attributes_json: string;
+  started_at: string;
+}
+
+export interface ServiceDependency {
+  id: string;
+  organization_id: string;
+  source_service: string;
+  target_service: string;
+  dependency_type: string;
+  is_inferred: boolean;
+  last_seen_at: string;
+}
+
+export interface DependencyGraph {
+  nodes: string[];
+  edges: ServiceDependency[];
+}
+
+export interface InfrastructureHost {
+  id: string;
+  organization_id: string;
+  hostname: string;
+  host_type: string;
+  cpu_percent: number;
+  memory_percent: number;
+  disk_percent: number;
+  status: string;
+  last_heartbeat_at: string;
+}
+
+export interface DemoFaultState {
+  service_name: string;
+  fault_type: string;
+  latency_ms: number;
+  error_rate: number;
+  expires_at: string;
+}
+
+export interface DemoServicesState {
+  organization_id: string;
+  demo_services: string[];
+  active_faults: DemoFaultState[];
+}
+
+export interface DemoTrafficResult {
+  requests_executed: number;
+  errors_observed: number;
+  trace_ids: string[];
+  metrics_recorded: number;
+  logs_recorded: number;
+}
