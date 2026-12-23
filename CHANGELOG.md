@@ -1,5 +1,9 @@
 # Changelog — OpsSentinel AI
 
+## [0.4.0] - 2026-12-23
+### Added
+- Phase 4 Deployment Safety & GitHub Integration: GitHub integrations & authorized repositories, constant-time HMAC-SHA256 webhook engine with `delivery_id` deduplication, deployment lifecycle state machine, explainable 0–100 risk engine, pre-deployment validation, separation-of-duties approval workflow, local canary rollout simulator, post-deployment health verification, deployment-to-incident correlation, read-only rollback recommendations, feature flags, DORA metrics, and 4 new React dashboards.
+
 ## [0.3.0] - 2026-12-23
 ### Added
 - Phase 3 AI Reliability & RCA: ML pipeline (6 models with chronological splits), hybrid anomaly detection with cooldowns, early failure warnings, fingerprinted alert deduplication & dependency-based correlation, full incident lifecycle, cycle-safe BFS/DFS Hybrid RCA, TF-IDF Historical Knowledge Base, MTTD/MTTA/MTTR analytics, 6 new React dashboards, and `docs/` engineering guides.

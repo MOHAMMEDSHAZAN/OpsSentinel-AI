@@ -1,6 +1,18 @@
 """ORM models package."""
 
 from app.models.audit import AuditLog
+from app.models.deployment import (
+    CanaryExperiment,
+    ConnectedRepository,
+    Deployment,
+    DeploymentApproval,
+    DeploymentRiskAssessment,
+    FeatureFlag,
+    FeatureFlagEvent,
+    GitHubIntegration,
+    WebhookDelivery,
+    WorkflowRunRecord,
+)
 from app.models.observability import (
     InfrastructureHost,
     LogEntry,
@@ -29,6 +41,14 @@ __all__ = [
     "AnomalyModelVersion",
     "AnomalyRecord",
     "AuditLog",
+    "CanaryExperiment",
+    "ConnectedRepository",
+    "Deployment",
+    "DeploymentApproval",
+    "DeploymentRiskAssessment",
+    "FeatureFlag",
+    "FeatureFlagEvent",
+    "GitHubIntegration",
     "HealthCheckResult",
     "Incident",
     "IncidentComment",
@@ -47,4 +67,6 @@ __all__ = [
     "TraceSpan",
     "User",
     "UserSession",
+    "WebhookDelivery",
+    "WorkflowRunRecord",
 ]

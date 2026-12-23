@@ -7,7 +7,17 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
-from app.api.v1 import audit, auth, health, monitoring, observability, organizations, reliability, services
+from app.api.v1 import (
+    audit,
+    auth,
+    deployments,
+    health,
+    monitoring,
+    observability,
+    organizations,
+    reliability,
+    services,
+)
 from app.core.config import get_settings
 from app.core.rbac import ROLE_DESCRIPTIONS, RoleName
 from app.core.telemetry import (
@@ -86,6 +96,7 @@ def create_app() -> FastAPI:
     app.include_router(monitoring.router, prefix=prefix)
     app.include_router(observability.router, prefix=prefix)
     app.include_router(reliability.router, prefix=prefix)
+    app.include_router(deployments.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)
 
     return app

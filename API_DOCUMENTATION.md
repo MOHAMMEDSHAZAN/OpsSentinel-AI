@@ -51,3 +51,21 @@ All APIs are versioned under `/api/v1`. Interactive OpenAPI (Swagger) docs are s
 - `POST` / `GET` / `GET .../search /api/v1/organizations/{org_id}/reliability/knowledge-base` — Historical KB & TF-IDF similarity search
 - `GET /api/v1/organizations/{org_id}/reliability/analytics` — Real MTTD, MTTA, MTTR, severity distribution & deduplication rate
 - `POST /api/v1/organizations/{org_id}/reliability/experiments/run` — Run controlled 4-scenario RCA benchmark suite
+
+## Phase 4 Deployment Safety & GitHub Endpoints
+- `POST` / `GET /api/v1/organizations/{org_id}/delivery/github/integrations` — Manage GitHub integrations
+- `POST` / `GET /api/v1/organizations/{org_id}/delivery/github/repositories` — Authorize & list repositories
+- `POST /api/v1/organizations/{org_id}/delivery/webhooks/github` — Receive HMAC-SHA256 signed webhooks with `delivery_id` deduplication
+- `GET /api/v1/organizations/{org_id}/delivery/webhooks/deliveries` — List webhook delivery history
+- `POST` / `GET /api/v1/organizations/{org_id}/delivery/workflows` — Record & list CI/CD workflow runs
+- `POST` / `GET /api/v1/organizations/{org_id}/delivery/deployments` — Create & list deployments
+- `POST /api/v1/organizations/{org_id}/delivery/deployments/{id}/validate` — Run pre-deployment validation
+- `POST` / `GET /api/v1/organizations/{org_id}/delivery/deployments/{id}/risk` — Evaluate & view 0–100 risk score
+- `POST /api/v1/organizations/{org_id}/delivery/deployments/{id}/approval-request` & `/approve` — Release approval workflow
+- `POST /api/v1/organizations/{org_id}/delivery/deployments/{id}/transition` — Enforce deployment state transitions
+- `POST` / `GET /api/v1/organizations/{org_id}/delivery/deployments/{id}/canary` — Local canary rollout simulation
+- `POST /api/v1/organizations/{org_id}/delivery/deployments/{id}/health-verify` — Pre vs post deployment health check
+- `GET /api/v1/organizations/{org_id}/delivery/deployments/{id}/rollback-recommendation` — Read-only rollback decision support
+- `GET /api/v1/organizations/{org_id}/delivery/incidents/{id}/deployment-correlation` — Rank deployments correlated to incident
+- `POST` / `GET` / `PATCH /api/v1/organizations/{org_id}/delivery/feature-flags` — Environment-scoped feature flags
+- `GET /api/v1/organizations/{org_id}/delivery/dora` — DORA & release analytics
