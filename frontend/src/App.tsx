@@ -9,6 +9,10 @@ import { AuditLogsPage } from "./pages/AuditLogsPage";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DependenciesPage } from "./pages/DependenciesPage";
+import { DeploymentsPage } from "./pages/DeploymentsPage";
+import { DoraMetricsPage } from "./pages/DoraMetricsPage";
+import { FeatureFlagsPage } from "./pages/FeatureFlagsPage";
+import { GitHubPage } from "./pages/GitHubPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
 import { InfrastructurePage } from "./pages/InfrastructurePage";
 import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
@@ -71,6 +75,10 @@ export function App() {
               <Route path="/incidents" element={<IncidentsPage />} />
               <Route path="/knowledge-base" element={<KnowledgeBasePage />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/github" element={<GitHubPage />} />
+              <Route path="/deployments" element={<DeploymentsPage />} />
+              <Route path="/feature-flags" element={<FeatureFlagsPage />} />
+              <Route path="/dora" element={<DoraMetricsPage />} />
               <Route path="/members" element={<MembersPage />} />
               <Route path="/audit-logs" element={<AuditLogsPage />} />
             </Route>

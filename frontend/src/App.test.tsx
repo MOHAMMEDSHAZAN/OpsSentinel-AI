@@ -1,7 +1,25 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import App from "./App";
+import { AuthProvider } from "./context/AuthContext";
+import { AuthPage } from "./pages/AuthPage";
 import { StatusBadge } from "./pages/DashboardPage";
+import { DeploymentsPage } from "./pages/DeploymentsPage";
+import { DoraMetricsPage } from "./pages/DoraMetricsPage";
+import { IncidentsPage } from "./pages/IncidentsPage";
+
+function renderWithProviders(ui: React.ReactNode) {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={qc}>
+      <AuthProvider>
+        <MemoryRouter>{ui}</MemoryRouter>
+      </AuthProvider>
+    </QueryClientProvider>
+  );
+}
 
 describe("OpsSentinel AI Frontend", () => {
   it("renders the landing page with sign in and registration links", () => {
@@ -19,10 +37,33 @@ describe("OpsSentinel AI Frontend", () => {
         <StatusBadge status="healthy" />
         <StatusBadge status="degraded" />
         <StatusBadge status="unhealthy" />
+        <StatusBadge status="unknown" />
       </div>
     );
     expect(screen.getByText("healthy")).toBeInTheDocument();
     expect(screen.getByText("degraded")).toBeInTheDocument();
     expect(screen.getByText("unhealthy")).toBeInTheDocument();
+    expect(screen.getByText("unknown")).toBeInTheDocument();
+  });
+
+  it("renders login and register modes of AuthPage", () => {
+    const { unmount } = renderWithProviders(<AuthPage mode="login" />);
+    expect(screen.getByText(/Sign in to your account/i)).toBeInTheDocument();
+    unmount();
+
+    renderWithProviders(<AuthPage mode="register" />);
+    expect(screen.getByText(/Create your account/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Full Name/i)).toBeInTheDocument();
+  });
+
+  it("prompts to select an organization on Phase 3 & Phase 4 pages when none active", () => {
+    renderWithProviders(
+      <div>
+        <IncidentsPage />
+        <DeploymentsPage />
+        <DoraMetricsPage />
+      </div>
+    );
+    expect(screen.getAllByText(/Select an organization first/i).length).toBe(3);
   });
 });

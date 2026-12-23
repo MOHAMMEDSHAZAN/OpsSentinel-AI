@@ -220,8 +220,7 @@ def generate_root_cause_report(
             "type": "dependency_check",
             "mode": "read_only",
             "action": (
-                "Verify database connectivity and downstream health endpoints "
-                "before applying any configuration change."
+                "Verify database connectivity and downstream health endpoints before applying any configuration change."
             ),
         },
     ]

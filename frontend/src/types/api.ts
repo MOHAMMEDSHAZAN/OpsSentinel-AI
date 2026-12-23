@@ -345,3 +345,121 @@ export interface ReliabilityAnalytics {
   total_alert_occurrences: number;
   alert_deduplication_rate: number;
 }
+
+export interface GitHubIntegration {
+  id: string;
+  organization_id: string;
+  installation_name: string;
+  account_login: string;
+  auth_mode: string;
+  is_connected: boolean;
+  last_sync_at: string | null;
+  created_at: string;
+}
+
+export interface ConnectedRepository {
+  id: string;
+  organization_id: string;
+  integration_id: string;
+  full_name: string;
+  default_branch: string;
+  is_active: boolean;
+  last_synced_at: string | null;
+  created_at: string;
+}
+
+export interface WorkflowRun {
+  id: string;
+  organization_id: string;
+  repository_id: string;
+  external_run_id: string;
+  workflow_name: string;
+  branch: string;
+  commit_sha: string;
+  status: string;
+  conclusion: string | null;
+  source: string;
+  created_at: string;
+}
+
+export interface DeploymentItem {
+  id: string;
+  organization_id: string;
+  repository_id: string | null;
+  service_name: string;
+  commit_sha: string;
+  branch: string;
+  release_version: string;
+  previous_version: string | null;
+  author: string;
+  environment: string;
+  status: string;
+  source: string;
+  has_db_migration: boolean;
+  has_config_change: boolean;
+  risk_score: number | null;
+  risk_level: string | null;
+  validation_outcome: string | null;
+  health_outcome: string | null;
+  deployed_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+}
+
+export interface DeploymentRiskAssessment {
+  id: string;
+  organization_id: string;
+  deployment_id: string;
+  policy_version: string;
+  overall_score: number;
+  risk_level: string;
+  factors_json: string;
+  missing_signals_json: string;
+  recommended_action: string;
+  assessed_at: string;
+}
+
+export interface CanaryExperiment {
+  id: string;
+  organization_id: string;
+  deployment_id: string;
+  service_name: string;
+  stable_version: string;
+  candidate_version: string;
+  current_traffic_percent: number;
+  stages_json: string;
+  status: string;
+  stable_metrics_json: string;
+  candidate_metrics_json: string;
+  rollback_recommended: boolean;
+  reason: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FeatureFlag {
+  id: string;
+  organization_id: string;
+  key: string;
+  environment: string;
+  is_enabled: boolean;
+  rollout_percent: number;
+  description: string;
+  updated_by_user_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DoraMetrics {
+  data_source: string;
+  window_days: number;
+  total_deployments: number;
+  deployment_frequency_per_day: number;
+  deployment_success_rate: number;
+  change_failure_rate: number;
+  validation_failure_rate: number;
+  avg_change_lead_time_seconds: number | null;
+  avg_recovery_time_seconds: number | null;
+  avg_approval_wait_seconds: number | null;
+  risk_distribution: Record<string, number>;
+}
