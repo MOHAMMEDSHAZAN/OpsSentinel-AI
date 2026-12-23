@@ -1,5 +1,10 @@
 # Changelog — OpsSentinel AI
 
+## [0.3.0] - 2026-12-23
+### Added
+- Phase 3 AI Reliability & RCA: ML pipeline (6 models with chronological splits), hybrid anomaly detection with cooldowns, early failure warnings, fingerprinted alert deduplication & dependency-based correlation, full incident lifecycle, cycle-safe BFS/DFS Hybrid RCA, TF-IDF Historical Knowledge Base, MTTD/MTTA/MTTR analytics, 6 new React dashboards, and `docs/` engineering guides.
+- Telemetry retention pruning (`POST /observability/retention/prune`) and `.gitignore` `/lib/` fix so `frontend/src/lib/api.ts` is tracked.
+
 ## [0.2.0] - 2026-12-23
 ### Added
 - Phase 2 Observability: Prometheus `/metrics`, OpenTelemetry tracer, metrics ingestion/query, centralized logs with automatic secret redaction & fingerprint deduplication, distributed trace spans, automatic service dependency inference, `psutil` host infrastructure collection, 6 interconnected demo microservices, and TTL-bounded local fault injection.

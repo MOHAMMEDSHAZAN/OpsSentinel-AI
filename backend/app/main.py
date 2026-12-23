@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
-from app.api.v1 import audit, auth, health, monitoring, observability, organizations, services
+from app.api.v1 import audit, auth, health, monitoring, observability, organizations, reliability, services
 from app.core.config import get_settings
 from app.core.rbac import ROLE_DESCRIPTIONS, RoleName
 from app.core.telemetry import (
@@ -69,9 +69,7 @@ def create_app() -> FastAPI:
         response = await call_next(request)
         elapsed = time.perf_counter() - start
         path = request.url.path
-        HTTP_REQUESTS_TOTAL.labels(
-            method=request.method, path=path, status=str(response.status_code)
-        ).inc()
+        HTTP_REQUESTS_TOTAL.labels(method=request.method, path=path, status=str(response.status_code)).inc()
         HTTP_REQUEST_LATENCY_SECONDS.labels(method=request.method, path=path).observe(elapsed)
         return response
 
@@ -87,6 +85,7 @@ def create_app() -> FastAPI:
     app.include_router(services.router, prefix=prefix)
     app.include_router(monitoring.router, prefix=prefix)
     app.include_router(observability.router, prefix=prefix)
+    app.include_router(reliability.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)
 
     return app

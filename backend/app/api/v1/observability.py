@@ -39,6 +39,7 @@ from app.schemas.observability import (
     TraceSpanResponse,
     TraceSummaryResponse,
 )
+from app.services.retention_service import prune_organization_telemetry
 
 router = APIRouter(prefix="/organizations/{org_id}/observability", tags=["Observability"])
 
@@ -272,11 +273,7 @@ def get_dependency_graph(
     db: Session = Depends(get_db),
 ):
     """Return the service dependency graph (nodes + inferred/manual edges)."""
-    edges = (
-        db.query(ServiceDependency)
-        .filter(ServiceDependency.organization_id == ctx.organization.id)
-        .all()
-    )
+    edges = db.query(ServiceDependency).filter(ServiceDependency.organization_id == ctx.organization.id).all()
     nodes = sorted({e.source_service for e in edges} | {e.target_service for e in edges})
     return DependencyGraphResponse(
         nodes=nodes,
@@ -444,3 +441,13 @@ def generate_demo_traffic(
     """Simulate real traffic across the 6 local demo services and record telemetry."""
     result = simulate_demo_traffic(db, ctx.organization.id, requests_count=payload.requests)
     return DemoTrafficResponse(**result)
+
+
+@router.post("/retention/prune")
+def prune_telemetry(
+    retention_days: int = Query(default=30, ge=1, le=365),
+    ctx: OrgContext = Depends(require_org_permission(Permission.ORG_MANAGE)),
+    db: Session = Depends(get_db),
+):
+    """Prune telemetry older than retention_days for the organization."""
+    return prune_organization_telemetry(db, ctx.organization.id, retention_days=retention_days)

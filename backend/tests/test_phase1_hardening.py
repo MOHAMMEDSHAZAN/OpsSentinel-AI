@@ -65,19 +65,15 @@ def test_invalid_and_expired_tokens_rejected(client):
     assert client.get("/api/v1/auth/me").status_code == 401
 
     # Malformed token
-    assert client.get(
-        "/api/v1/auth/me", headers={"Authorization": "Bearer not-a-jwt"}
-    ).status_code == 401
+    assert client.get("/api/v1/auth/me", headers={"Authorization": "Bearer not-a-jwt"}).status_code == 401
 
     # Refresh token cannot be used as access token
-    assert client.get(
-        "/api/v1/auth/me", headers={"Authorization": f"Bearer {tokens['refresh_token']}"}
-    ).status_code == 401
+    assert (
+        client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {tokens['refresh_token']}"}).status_code == 401
+    )
 
     # Access token cannot be used on /refresh
-    assert client.post(
-        "/api/v1/auth/refresh", json={"refresh_token": tokens["access_token"]}
-    ).status_code == 401
+    assert client.post("/api/v1/auth/refresh", json={"refresh_token": tokens["access_token"]}).status_code == 401
 
     # Expired access token rejected
     settings = get_settings()
@@ -90,9 +86,7 @@ def test_invalid_and_expired_tokens_rejected(client):
         settings.SECRET_KEY,
         algorithm=settings.JWT_ALGORITHM,
     )
-    assert client.get(
-        "/api/v1/auth/me", headers={"Authorization": f"Bearer {expired}"}
-    ).status_code == 401
+    assert client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {expired}"}).status_code == 401
 
 
 def test_ssrf_validation_comprehensive():

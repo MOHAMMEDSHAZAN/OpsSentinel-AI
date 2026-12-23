@@ -2,15 +2,21 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AlertsPage } from "./pages/AlertsPage";
+import { AnalyticsPage } from "./pages/AnalyticsPage";
+import { AnomaliesPage } from "./pages/AnomaliesPage";
 import { AuditLogsPage } from "./pages/AuditLogsPage";
 import { AuthPage } from "./pages/AuthPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DependenciesPage } from "./pages/DependenciesPage";
+import { IncidentsPage } from "./pages/IncidentsPage";
 import { InfrastructurePage } from "./pages/InfrastructurePage";
+import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
 import { LandingPage } from "./pages/LandingPage";
 import { LogsPage } from "./pages/LogsPage";
 import { MembersPage } from "./pages/MembersPage";
 import { MetricsPage } from "./pages/MetricsPage";
+import { ModelTrainingPage } from "./pages/ModelTrainingPage";
 import { MonitoringPage } from "./pages/MonitoringPage";
 import { OrganizationsPage } from "./pages/OrganizationsPage";
 import { ServicesPage } from "./pages/ServicesPage";
@@ -59,6 +65,12 @@ export function App() {
               <Route path="/traces" element={<TracesPage />} />
               <Route path="/dependencies" element={<DependenciesPage />} />
               <Route path="/infrastructure" element={<InfrastructurePage />} />
+              <Route path="/anomalies" element={<AnomaliesPage />} />
+              <Route path="/ml-models" element={<ModelTrainingPage />} />
+              <Route path="/alerts" element={<AlertsPage />} />
+              <Route path="/incidents" element={<IncidentsPage />} />
+              <Route path="/knowledge-base" element={<KnowledgeBasePage />} />
+              <Route path="/analytics" element={<AnalyticsPage />} />
               <Route path="/members" element={<MembersPage />} />
               <Route path="/audit-logs" element={<AuditLogsPage />} />
             </Route>

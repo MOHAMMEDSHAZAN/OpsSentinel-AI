@@ -9,7 +9,9 @@ _REDACTION_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(?i)(authorization\s*[:=]\s*)([^\s,;]+)"), r"\1[REDACTED]"),
     # Password / Secret / Token key-value pairs
     (
-        re.compile(r"(?i)\b(password|passwd|pwd|secret|api_key|apikey|access_token|refresh_token|token)\s*[:=]\s*['\"]?([^\s,'\";}]+)['\"]?"),
+        re.compile(
+            r"(?i)\b(password|passwd|pwd|secret|api_key|apikey|access_token|refresh_token|token)\s*[:=]\s*['\"]?([^\s,'\";}]+)['\"]?"
+        ),
         r"\1=[REDACTED]",
     ),
     # GitHub tokens & AWS access keys
