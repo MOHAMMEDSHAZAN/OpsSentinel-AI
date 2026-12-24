@@ -1,10 +1,13 @@
 # OpsSentinel AI
 
+[![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **AI-Powered Enterprise IT Reliability, Incident Management, DevSecOps and Infrastructure Optimization Platform**
 
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
-**License:** MIT
+**Release Candidate:** `v1.0.0-rc1` | **License:** MIT
 
 ---
 

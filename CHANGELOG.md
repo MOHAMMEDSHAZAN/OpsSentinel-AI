@@ -1,5 +1,16 @@
 # Changelog — OpsSentinel AI
 
+## [1.0.0-rc1] - 2026-12-24
+### Added
+- Phase 8 Production-Oriented Infrastructure Hardening:
+  - Alembic configuration (`backend/alembic.ini`, `backend/migrations/env.py`) and full initial schema migration (`218647d2b2b0_initial_schema_phases_1_to_7.py`).
+  - PostgreSQL connection pooling and timeout settings in `backend/app/db/session.py` and `backend/app/core/config.py` with `psycopg[binary]`.
+  - Multi-stage non-root `backend/Dockerfile`, `frontend/Dockerfile` (Nginx), `demo-services/Dockerfile`, `.dockerignore`, `docker-compose.yml`, and `docker-compose.prod.yml`.
+  - Restricted Kubernetes manifests under `infrastructure/kubernetes/` (Namespace, ConfigMap, example Secret, Backend/Frontend Deployments with probes/limits, Services, HPA, Kustomization).
+  - Request ID (`X-Request-ID`) middleware, structured JSON HTTP request logging, and security response headers in `backend/app/main.py`.
+  - Expanded 5-job GitHub Actions CI pipeline (Backend + Alembic, PostgreSQL 16 integration, Frontend build/tests, Docker Compose smoke test, `pip-audit`/`npm audit`/Gitleaks/Trivy).
+  - Operational scripts (`scripts/setup.py`, `scripts/validate_env.py`, `scripts/smoke_test.py`, `scripts/benchmark.py`, `scripts/backup_postgres.sh`) and Phase 8 release documentation.
+
 ## [0.7.0] - 2026-12-24
 ### Added
 - Phase 7 Enterprise Intelligence: FinOps cloud inventory, exact-cent CSV billing import, rightsizing recommendations, chronological cost forecasting (MAE/RMSE), budget alerts, SLI/SLO/SLA & error budget engine, SSRF-safe notification center, prompt-injection-resistant Grounded AI Copilot, CSV/PDF executive report exports, and 5 new React dashboards.

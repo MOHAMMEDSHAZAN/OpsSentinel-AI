@@ -1,0 +1,8 @@
+# Resume & Portfolio Bullets — OpsSentinel AI
+
+- Architected and shipped **OpsSentinel AI**, a full-stack enterprise IT reliability, DevSecOps, FinOps, and AIOps platform using **FastAPI, SQLAlchemy 2.0, Alembic, PostgreSQL 16, React 18, TypeScript, and Tailwind CSS** across 8 structured engineering phases.
+- Built a **6-model anomaly detection & forecasting pipeline** (Static Threshold, Moving Average, Z-Score, Isolation Forest, Local Outlier Factor, Random Forest) and a **Hybrid Root Cause Analysis engine** combining cycle-safe BFS/DFS dependency graph traversal with TF-IDF historical incident retrieval.
+- Engineered **deployment safety & DevSecOps gates** featuring HMAC-SHA256 GitHub webhook verification, deterministic release risk scoring, canary rollout simulation, DORA metrics, CycloneDX SBOM generation, `defusedxml` JUnit/flaky-test analytics, and security scanner adapters.
+- Implemented **human-approved remediation automation** with immutable versioned runbooks, allowlisted actions, dry-run fingerprinting, deny-by-default policy evaluation, circuit breakers, emergency stop, and post-recovery health verification.
+- Delivered **FinOps & SRE reliability intelligence** including FOCUS-style billing ingestion, rightsizing recommendations, error-budget burn-rate SLO/SLA tracking, and a grounded Operations Copilot with deterministic fallback.
+- Hardened for production with multi-stage non-root Dockerfiles, Docker Compose profiles, restricted Kubernetes manifests, request-ID structured logging, Prometheus `/metrics`, and a 5-job GitHub Actions CI pipeline (26 backend tests at 88% coverage, PostgreSQL 16 integration, Docker Compose smoke test, `pip-audit`, Gitleaks, and Trivy).

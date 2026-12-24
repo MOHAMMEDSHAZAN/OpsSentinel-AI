@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: opssentinel-ai
+spec:
+  selector:
+    app: opssentinel-backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: opssentinel-ai
+spec:
+  selector:
+    app: opssentinel-frontend
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
