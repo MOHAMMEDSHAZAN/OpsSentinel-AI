@@ -132,8 +132,7 @@ def analyze_flaky_tests(
                 "flakiness_score": flakiness_rate,
                 "reliability_score": reliability_score,
                 "recommendation": (
-                    "Investigate race conditions, shared state, or timing sensitivity; "
-                    "do not auto-ignore."
+                    "Investigate race conditions, shared state, or timing sensitivity; do not auto-ignore."
                 ),
             }
         )

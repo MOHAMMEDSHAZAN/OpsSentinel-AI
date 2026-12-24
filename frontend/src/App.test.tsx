@@ -9,6 +9,8 @@ import { StatusBadge } from "./pages/DashboardPage";
 import { DeploymentsPage } from "./pages/DeploymentsPage";
 import { DoraMetricsPage } from "./pages/DoraMetricsPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
+import { RemediationPage } from "./pages/RemediationPage";
+import { RunbooksPage } from "./pages/RunbooksPage";
 import { SbomPage } from "./pages/SbomPage";
 import { SecurityPage } from "./pages/SecurityPage";
 import { TestReliabilityPage } from "./pages/TestReliabilityPage";
@@ -68,8 +70,10 @@ describe("OpsSentinel AI Frontend", () => {
         <SecurityPage />
         <SbomPage />
         <TestReliabilityPage />
+        <RunbooksPage />
+        <RemediationPage />
       </div>
     );
-    expect(screen.getAllByText(/Select an organization first/i).length).toBe(6);
+    expect(screen.getAllByText(/Select an organization first/i).length).toBe(8);
   });
 });

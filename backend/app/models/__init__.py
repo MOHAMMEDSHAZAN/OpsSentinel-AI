@@ -43,6 +43,14 @@ from app.models.reliability import (
     IncidentKnowledgeEntry,
     RootCauseReport,
 )
+from app.models.remediation import (
+    CircuitBreakerState,
+    EmergencyStopState,
+    RecoveryPolicy,
+    RecoveryRunbook,
+    RemediationRequest,
+    RunbookVersion,
+)
 from app.models.service import HealthCheckResult, MonitoringTarget, Service
 from app.models.user import User, UserSession
 
@@ -53,10 +61,12 @@ __all__ = [
     "AnomalyRecord",
     "AuditLog",
     "CanaryExperiment",
+    "CircuitBreakerState",
     "ConnectedRepository",
     "Deployment",
     "DeploymentApproval",
     "DeploymentRiskAssessment",
+    "EmergencyStopState",
     "FeatureFlag",
     "FeatureFlagEvent",
     "GitHubIntegration",
@@ -71,8 +81,12 @@ __all__ = [
     "MonitoringTarget",
     "Organization",
     "OrganizationMember",
+    "RecoveryPolicy",
+    "RecoveryRunbook",
+    "RemediationRequest",
     "Role",
     "RootCauseReport",
+    "RunbookVersion",
     "SbomDocument",
     "SecurityException",
     "SecurityFinding",

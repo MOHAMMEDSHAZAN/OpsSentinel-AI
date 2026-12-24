@@ -122,8 +122,7 @@ def scan_text_for_secrets(content: str, file_label: str = "inline_payload") -> l
                         "file_path": file_label,
                         "line_number": idx,
                         "remediation": (
-                            "Remove credential from source, store in environment/secret manager, "
-                            "and rotate key."
+                            "Remove credential from source, store in environment/secret manager, and rotate key."
                         ),
                     }
                 )

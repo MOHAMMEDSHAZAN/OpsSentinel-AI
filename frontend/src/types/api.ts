@@ -536,3 +536,69 @@ export interface FlakyTestItem {
   reliability_score: number;
   recommendation: string;
 }
+
+export interface RecoveryRunbook {
+  id: string;
+  organization_id: string;
+  name: string;
+  description: string;
+  incident_category: string;
+  supported_service_type: string;
+  action_id: string;
+  risk_level: string;
+  is_active: boolean;
+  is_archived: boolean;
+  created_at: string;
+}
+
+export interface RunbookVersion {
+  id: string;
+  organization_id: string;
+  runbook_id: string;
+  version_number: number;
+  expected_outcome: string;
+  verification_procedure: string;
+  timeout_seconds: number;
+  approval_status: string;
+  is_immutable: boolean;
+  created_at: string;
+}
+
+export interface RemediationRequest {
+  id: string;
+  organization_id: string;
+  incident_id: string | null;
+  runbook_id: string;
+  runbook_version_id: string;
+  action_id: string;
+  target_service: string;
+  target_environment: string;
+  mode: string;
+  status: string;
+  dry_run_fingerprint: string | null;
+  dry_run_report_json: string | null;
+  verification_outcome: string | null;
+  compensation_status: string | null;
+  created_at: string;
+}
+
+export interface SafetyStatus {
+  emergency_stop_active: boolean;
+  emergency_stop_reason: string;
+  circuit_breakers: Array<{
+    target_service: string;
+    consecutive_failures: number;
+    is_open: boolean;
+  }>;
+}
+
+export interface RecoveryAnalytics {
+  data_source: string;
+  total_requests: number;
+  approved_requests: number;
+  rejected_requests: number;
+  succeeded_requests: number;
+  failed_requests: number;
+  recovery_success_rate: number;
+  compensation_count: number;
+}
