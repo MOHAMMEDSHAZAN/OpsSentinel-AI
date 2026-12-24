@@ -1,5 +1,9 @@
 # Changelog — OpsSentinel AI
 
+## [0.5.0] - 2026-12-24
+### Added
+- Phase 5 DevSecOps & Intelligent Software Testing: scanner availability registry, redacted secret detection, SAST pattern scanner, `pip-audit` dependency scanning, CycloneDX 1.5 & SPDX 2.3 SBOM generation, 7-state findings lifecycle with expiring exceptions, deployment security gates, XXE-safe `defusedxml` JUnit XML ingestion, alternation-based flaky test detection, regression analysis, and 3 new React dashboards.
+
 ## [0.4.0] - 2026-12-23
 ### Added
 - Phase 4 Deployment Safety & GitHub Integration: GitHub integrations & authorized repositories, constant-time HMAC-SHA256 webhook engine with `delivery_id` deduplication, deployment lifecycle state machine, explainable 0–100 risk engine, pre-deployment validation, separation-of-duties approval workflow, local canary rollout simulator, post-deployment health verification, deployment-to-incident correlation, read-only rollback recommendations, feature flags, DORA metrics, and 4 new React dashboards.

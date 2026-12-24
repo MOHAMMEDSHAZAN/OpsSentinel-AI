@@ -9,6 +9,9 @@ import { StatusBadge } from "./pages/DashboardPage";
 import { DeploymentsPage } from "./pages/DeploymentsPage";
 import { DoraMetricsPage } from "./pages/DoraMetricsPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
+import { SbomPage } from "./pages/SbomPage";
+import { SecurityPage } from "./pages/SecurityPage";
+import { TestReliabilityPage } from "./pages/TestReliabilityPage";
 
 function renderWithProviders(ui: React.ReactNode) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -56,14 +59,17 @@ describe("OpsSentinel AI Frontend", () => {
     expect(screen.getByLabelText(/Full Name/i)).toBeInTheDocument();
   });
 
-  it("prompts to select an organization on Phase 3 & Phase 4 pages when none active", () => {
+  it("prompts to select an organization on Phase 3, 4 & 5 pages when none active", () => {
     renderWithProviders(
       <div>
         <IncidentsPage />
         <DeploymentsPage />
         <DoraMetricsPage />
+        <SecurityPage />
+        <SbomPage />
+        <TestReliabilityPage />
       </div>
     );
-    expect(screen.getAllByText(/Select an organization first/i).length).toBe(3);
+    expect(screen.getAllByText(/Select an organization first/i).length).toBe(6);
   });
 });
