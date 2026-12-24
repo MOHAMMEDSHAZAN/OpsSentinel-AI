@@ -82,3 +82,18 @@ All APIs are versioned under `/api/v1`. Interactive OpenAPI (Swagger) docs are s
 - `POST /api/v1/organizations/{org_id}/devsecops/tests/junit` — XXE-safe JUnit XML ingestion
 - `GET /api/v1/organizations/{org_id}/devsecops/tests/runs`, `/tests/flaky`, `/tests/regressions` — Test history, flaky detection & regression analysis
 - `GET /api/v1/organizations/{org_id}/devsecops/analytics` — DevSecOps & test reliability summary
+
+## Phase 6 Safe Remediation & Runbook Endpoints
+- `GET /api/v1/organizations/{org_id}/remediation/actions` — List allowlisted remediation actions
+- `POST` / `GET /api/v1/organizations/{org_id}/remediation/runbooks` — Create & list recovery runbooks
+- `POST` / `GET /api/v1/organizations/{org_id}/remediation/runbooks/{id}/versions` — Manage runbook versions
+- `POST /api/v1/organizations/{org_id}/remediation/runbooks/versions/{id}/approve` — Approve & lock immutable runbook version
+- `GET /api/v1/organizations/{org_id}/remediation/incidents/{id}/recommendations` — Recommend approved runbooks for incident
+- `POST` / `GET /api/v1/organizations/{org_id}/remediation/requests` — Create & list remediation requests
+- `POST /api/v1/organizations/{org_id}/remediation/requests/{id}/dry-run` — Generate zero-mutation dry-run plan
+- `POST /api/v1/organizations/{org_id}/remediation/requests/{id}/approve` — Separation-of-duties human approval
+- `POST /api/v1/organizations/{org_id}/remediation/requests/{id}/execute` — Scoped execution + post-recovery verification
+- `POST /api/v1/organizations/{org_id}/remediation/requests/{id}/compensate` — Reversible demo compensation
+- `GET` / `PUT /api/v1/organizations/{org_id}/remediation/policy` — Recovery policy settings
+- `POST /api/v1/organizations/{org_id}/remediation/emergency-stop` & `GET /safety-status` — Emergency stop & circuit breakers
+- `GET /api/v1/organizations/{org_id}/remediation/analytics` — Recovery analytics

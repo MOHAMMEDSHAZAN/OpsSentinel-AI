@@ -17,6 +17,7 @@ from app.api.v1 import (
     observability,
     organizations,
     reliability,
+    remediation,
     services,
 )
 from app.core.config import get_settings
@@ -99,6 +100,7 @@ def create_app() -> FastAPI:
     app.include_router(reliability.router, prefix=prefix)
     app.include_router(deployments.router, prefix=prefix)
     app.include_router(devsecops.router, prefix=prefix)
+    app.include_router(remediation.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)
 
     return app

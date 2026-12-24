@@ -23,6 +23,8 @@ import { MetricsPage } from "./pages/MetricsPage";
 import { ModelTrainingPage } from "./pages/ModelTrainingPage";
 import { MonitoringPage } from "./pages/MonitoringPage";
 import { OrganizationsPage } from "./pages/OrganizationsPage";
+import { RemediationPage } from "./pages/RemediationPage";
+import { RunbooksPage } from "./pages/RunbooksPage";
 import { SbomPage } from "./pages/SbomPage";
 import { SecurityPage } from "./pages/SecurityPage";
 import { ServicesPage } from "./pages/ServicesPage";
@@ -85,6 +87,8 @@ export function App() {
               <Route path="/security" element={<SecurityPage />} />
               <Route path="/sbom" element={<SbomPage />} />
               <Route path="/test-reliability" element={<TestReliabilityPage />} />
+              <Route path="/runbooks" element={<RunbooksPage />} />
+              <Route path="/remediation" element={<RemediationPage />} />
               <Route path="/members" element={<MembersPage />} />
               <Route path="/audit-logs" element={<AuditLogsPage />} />
             </Route>

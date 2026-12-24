@@ -4,6 +4,7 @@ import {
   Activity,
   BarChart3,
   Bell,
+  BookMarked,
   BookOpen,
   BrainCircuit,
   Building2,
@@ -29,6 +30,7 @@ import {
   Sparkles,
   Sun,
   Users,
+  Wrench,
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -55,6 +57,8 @@ const navItems = [
   { to: "/security", label: "DevSecOps Security", icon: Lock },
   { to: "/sbom", label: "SBOM", icon: FileCode2 },
   { to: "/test-reliability", label: "Test Reliability", icon: FlaskConical },
+  { to: "/runbooks", label: "Recovery Runbooks", icon: BookMarked },
+  { to: "/remediation", label: "Safe Remediation", icon: Wrench },
   { to: "/members", label: "Users & RBAC", icon: Users },
   { to: "/audit-logs", label: "Audit Logs", icon: ClipboardList },
   { to: "/organizations", label: "Organizations", icon: Building2 },

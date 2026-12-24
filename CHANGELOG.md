@@ -1,5 +1,9 @@
 # Changelog — OpsSentinel AI
 
+## [0.6.0] - 2026-12-24
+### Added
+- Phase 6 Safe Remediation & Recovery Automation: versioned immutable runbooks, allowlisted demo-only action registry, zero-mutation dry-run planner with SHA-256 fingerprint binding, separation-of-duties human approvals, policy engine (production recommendation-only), circuit breakers, persistent emergency stop, automatic post-recovery verification, compensation, analytics, and 2 new React dashboards.
+
 ## [0.5.0] - 2026-12-24
 ### Added
 - Phase 5 DevSecOps & Intelligent Software Testing: scanner availability registry, redacted secret detection, SAST pattern scanner, `pip-audit` dependency scanning, CycloneDX 1.5 & SPDX 2.3 SBOM generation, 7-state findings lifecycle with expiring exceptions, deployment security gates, XXE-safe `defusedxml` JUnit XML ingestion, alternation-based flaky test detection, regression analysis, and 3 new React dashboards.
