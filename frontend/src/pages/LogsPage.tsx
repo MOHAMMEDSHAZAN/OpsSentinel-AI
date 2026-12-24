@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { ChevronDown, ChevronRight, Lock, Search } from "lucide-react";
+import { ChartCard, OrgRequiredBanner, PageHeader, StatusPill } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { apiRequest } from "../lib/api";
 import type { LogEntry } from "../types/api";
@@ -9,15 +10,18 @@ export function LogsPage() {
   const { activeOrg } = useAuth();
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("");
+  const [serviceFilter, setServiceFilter] = useState("");
   const [traceId, setTraceId] = useState("");
   const [deduplicate, setDeduplicate] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const logsQuery = useQuery({
-    queryKey: ["logs", activeOrg?.id, search, level, traceId, deduplicate],
+    queryKey: ["logs", activeOrg?.id, search, level, serviceFilter, traceId, deduplicate],
     queryFn: () => {
-      const params = new URLSearchParams({ limit: "100" });
+      const params = new URLSearchParams({ limit: "150" });
       if (search.trim()) params.set("search", search.trim());
       if (level) params.set("level", level);
+      if (serviceFilter.trim()) params.set("service_name", serviceFilter.trim());
       if (traceId.trim()) params.set("trace_id", traceId.trim());
       if (deduplicate) params.set("deduplicate", "true");
       return apiRequest<LogEntry[]>(
@@ -28,36 +32,48 @@ export function LogsPage() {
   });
 
   if (!activeOrg) {
-    return <p className="text-sm text-slate-500">Select an organization first.</p>;
+    return <OrgRequiredBanner />;
   }
+
+  const logs = logsQuery.data ?? [];
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Centralized Logs Explorer</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Search redacted logs across services with trace correlation and fingerprint deduplication.
-        </p>
-      </div>
+      <PageHeader
+        title="Centralized Logs Explorer"
+        subtitle="Structured log stream with trace correlation, fingerprint deduplication, and automatic credential redaction"
+        badge={
+          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-[#34D399]">
+            <Lock className="w-3 h-3" /> Redaction Active
+          </span>
+        }
+      />
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap gap-3 items-center">
+      <div className="ops-card p-4 flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#94A3B8]" />
           <input
-            type="text"
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search log message..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm"
+            placeholder="Search log messages..."
+            className="ops-input w-full pl-9 text-xs"
           />
         </div>
+        <input
+          type="text"
+          value={serviceFilter}
+          onChange={(e) => setServiceFilter(e.target.value)}
+          placeholder="Service filter..."
+          className="ops-input w-40 text-xs"
+        />
         <select
           value={level}
           onChange={(e) => setLevel(e.target.value)}
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+          aria-label="Severity filter"
+          className="ops-input text-xs"
         >
-          <option value="">All Levels</option>
-          <option value="DEBUG">DEBUG</option>
+          <option value="">All Severities</option>
           <option value="INFO">INFO</option>
           <option value="WARNING">WARNING</option>
           <option value="ERROR">ERROR</option>
@@ -67,64 +83,59 @@ export function LogsPage() {
           type="text"
           value={traceId}
           onChange={(e) => setTraceId(e.target.value)}
-          placeholder="Filter by trace_id"
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          placeholder="Trace ID..."
+          className="ops-input w-44 font-mono text-xs"
         />
-        <label className="inline-flex items-center gap-2 text-sm">
+        <label className="inline-flex items-center gap-2 text-xs text-[#CBD5E1] cursor-pointer">
           <input
             type="checkbox"
             checked={deduplicate}
             onChange={(e) => setDeduplicate(e.target.checked)}
+            className="rounded border-[#263449]"
           />
-          Deduplicate
+          Deduplicate fingerprints
         </label>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-2">
-        {(logsQuery.data ?? []).length === 0 ? (
-          <p className="text-sm text-slate-500">No logs match your filters.</p>
+      <ChartCard title="Log Stream" subtitle={`${logs.length} matching records`}>
+        {logs.length === 0 ? (
+          <p className="text-xs text-[#94A3B8] py-8 text-center">No logs match the current filters.</p>
         ) : (
-          (logsQuery.data ?? []).map((log) => (
-            <div
-              key={log.id}
-              className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 font-mono text-xs space-y-1"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-slate-400">
-                  {new Date(log.created_at).toLocaleTimeString()}
-                </span>
-                <LevelBadge level={log.level} />
-                <span className="font-semibold text-indigo-400">{log.service_name}</span>
-                {log.trace_id && (
+          <div className="divide-y divide-[#263449] font-mono text-xs">
+            {logs.map((entry) => {
+              const isOpen = expandedId === entry.id;
+              return (
+                <div key={entry.id} className="py-2.5">
                   <button
                     type="button"
-                    onClick={() => setTraceId(log.trace_id ?? "")}
-                    className="text-sky-400 hover:underline"
+                    onClick={() => setExpandedId(isOpen ? null : entry.id)}
+                    className="w-full text-left flex flex-wrap items-center gap-2.5 hover:bg-[#172539]/60 px-2 py-1 rounded"
                   >
-                    trace:{log.trace_id.slice(0, 12)}
+                    {isOpen ? (
+                      <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
+                    ) : (
+                      <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />
+                    )}
+                    <span className="text-[#94A3B8] tabular-nums shrink-0">
+                      {new Date(entry.created_at).toLocaleTimeString()}
+                    </span>
+                    <StatusPill label={entry.level} />
+                    <span className="text-[#38BDF8] shrink-0">{entry.service_name}</span>
+                    <span className="text-[#F8FAFC] flex-1 truncate">{entry.message}</span>
                   </button>
-                )}
-              </div>
-              <div className="text-slate-800 dark:text-slate-200 break-all">{log.message}</div>
-            </div>
-          ))
+                  {isOpen && (
+                    <div className="mt-2 ml-6 ops-elevated p-3 space-y-1 text-[11px] text-[#CBD5E1]">
+                      <div>Trace ID: {entry.trace_id ?? "N/A"}</div>
+                      <div>Fingerprint: {entry.fingerprint}</div>
+                      <div>Metadata: {entry.metadata_json || "{}"}</div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         )}
-      </div>
+      </ChartCard>
     </div>
-  );
-}
-
-function LevelBadge({ level }: { level: string }) {
-  const colors: Record<string, string> = {
-    CRITICAL: "bg-red-500/20 text-red-400",
-    ERROR: "bg-red-500/15 text-red-400",
-    WARNING: "bg-amber-500/15 text-amber-400",
-    INFO: "bg-emerald-500/15 text-emerald-400",
-    DEBUG: "bg-slate-500/15 text-slate-400",
-  };
-  return (
-    <span className={`px-2 py-0.5 rounded font-semibold ${colors[level] ?? colors.INFO}`}>
-      {level}
-    </span>
   );
 }

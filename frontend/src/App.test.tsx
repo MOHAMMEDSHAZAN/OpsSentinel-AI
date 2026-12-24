@@ -38,7 +38,7 @@ describe("OpsSentinel AI Frontend", () => {
     expect(
       screen.getByText(/Unified Observability, Root Cause Analysis & Safe Remediation/i)
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Launch Workspace/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Launch Workspace/i }).length).toBeGreaterThan(0);
   });
 
   it("renders StatusBadge variants", () => {

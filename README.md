@@ -89,3 +89,21 @@ docker compose up --build
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Local, Docker Compose, and Kubernetes deployment guide
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Branching, commit conventions, and PR checklist
 - [CHANGELOG.md](CHANGELOG.md) — Release and milestone history
+
+---
+
+## Application Screenshots
+
+All 18 verified desktop (`1440x900`), laptop (`1366x768`), and mobile (`390x844`) screenshots are stored under [`docs/screenshots/`](docs/screenshots/).
+
+| Landing Page | Executive Overview |
+|---|---|
+| ![Landing Page](docs/screenshots/01-landing-page.png) | ![Executive Overview](docs/screenshots/02-executive-overview.png) |
+
+| Service Topology (React Flow) | Incident Management & RCA |
+|---|---|
+| ![Service Topology](docs/screenshots/05-service-topology.png) | ![Incident Management](docs/screenshots/08-incident-management.png) |
+
+| Cloud FinOps | Mobile Responsive (`390x844`) |
+|---|---|
+| ![Cloud FinOps](docs/screenshots/14-finops.png) | ![Mobile Layout](docs/screenshots/18-mobile-layout.png) |

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,8 +17,24 @@ from sklearn.metrics import average_precision_score, f1_score, precision_score, 
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.preprocessing import StandardScaler
 
-ARTIFACTS_DIR = Path(__file__).resolve().parents[3] / "ml" / "artifacts"
-ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+
+def _resolve_artifacts_dir() -> Path:
+    env_dir = os.getenv("ML_ARTIFACTS_DIR")
+    candidates = [
+        Path(env_dir) if env_dir else Path(__file__).resolve().parents[3] / "ml" / "artifacts",
+        Path(__file__).resolve().parents[2] / "ml_artifacts",
+        Path(tempfile.gettempdir()) / "opssentinel_ml_artifacts",
+    ]
+    for candidate in candidates:
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            return candidate
+        except OSError:
+            continue
+    return Path(tempfile.gettempdir())
+
+
+ARTIFACTS_DIR = _resolve_artifacts_dir()
 
 FEATURE_NAMES = ["value", "rolling_mean", "rolling_std", "rolling_delta", "robust_z"]
 
