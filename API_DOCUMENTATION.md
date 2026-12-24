@@ -97,3 +97,13 @@ All APIs are versioned under `/api/v1`. Interactive OpenAPI (Swagger) docs are s
 - `GET` / `PUT /api/v1/organizations/{org_id}/remediation/policy` — Recovery policy settings
 - `POST /api/v1/organizations/{org_id}/remediation/emergency-stop` & `GET /safety-status` — Emergency stop & circuit breakers
 - `GET /api/v1/organizations/{org_id}/remediation/analytics` — Recovery analytics
+
+## Phase 7 Enterprise FinOps, SLO, Notifications, AI Copilot & Reports Endpoints
+- `POST` / `GET /api/v1/organizations/{org_id}/enterprise/finops/resources` — Cloud resource inventory
+- `POST /api/v1/organizations/{org_id}/enterprise/finops/billing/import-csv` & `GET /finops/billing` — Exact-cent CSV billing ingestion
+- `GET /api/v1/organizations/{org_id}/enterprise/finops/recommendations` & `/finops/forecast` — Rightsizing & chronological cost forecast
+- `POST` / `GET /api/v1/organizations/{org_id}/enterprise/finops/budgets` — Budget thresholds & utilization
+- `POST` / `GET /api/v1/organizations/{org_id}/enterprise/slos` & `/slas` — SLI/SLO error budgets & advisory SLAs
+- `POST` / `GET /api/v1/organizations/{org_id}/enterprise/notifications/channels`, `/notifications/emit`, `/notifications` — SSRF-safe channels & deduplicated notifications
+- `POST /api/v1/organizations/{org_id}/enterprise/assistant/ask` & `/assistant/conversations` — Grounded AI Copilot
+- `GET /api/v1/organizations/{org_id}/enterprise/reports/executive-summary`, `/reports/export.csv`, `/reports/export.pdf`, `/reports/schedules` — Enterprise reporting & exports
