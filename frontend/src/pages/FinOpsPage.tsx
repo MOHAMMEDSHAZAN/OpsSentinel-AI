@@ -116,7 +116,11 @@ export function FinOpsPage() {
         />
         <MetricCard
           label="Projected Next Month"
-          value={forecast ? `$${forecast.next_period_forecast_usd.toFixed(2)}` : "—"}
+          value={
+            forecast?.next_period_forecast_usd != null
+              ? `$${forecast.next_period_forecast_usd.toFixed(2)}`
+              : "Insufficient Data"
+          }
           subtext={forecast ? `Status: ${forecast.status} (${forecast.periods_observed} periods)` : "Need billing history"}
           icon={<TrendingUp className="h-4 w-4" />}
           tone="info"

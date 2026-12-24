@@ -53,8 +53,13 @@ def seed_demo_data(api_base: str) -> tuple[str, str]:
         headers=headers,
         timeout=10.0,
     )
-    org_res.raise_for_status()
-    org_id = org_res.json()["id"]
+    if org_res.status_code == 409:
+        orgs = httpx.get(f"{api_base}/organizations", headers=headers, timeout=10.0)
+        orgs.raise_for_status()
+        org_id = orgs.json()[0]["id"]
+    else:
+        org_res.raise_for_status()
+        org_id = org_res.json()["id"]
 
     svc_ids: list[str] = []
     for svc_name, svc_type in [
@@ -170,14 +175,14 @@ def seed_demo_data(api_base: str) -> tuple[str, str]:
     httpx.post(
         f"{api_base}/organizations/{org_id}/enterprise/finops/resources",
         json={
-            "name": "prod-api-cluster-01",
-            "category": "kubernetes",
+            "resource_name": "prod-api-cluster-01",
+            "category": "compute",
             "provider": "local_demo",
-            "region": "us-east-1",
-            "allocated_cpu_cores": 8.0,
+            "service_name": "api-gateway",
+            "allocated_cpu": 8.0,
             "allocated_memory_gb": 32.0,
-            "monthly_estimated_cost_usd": 420.50,
-            "avg_cpu_utilization_percent": 22.0,
+            "avg_cpu_utilization": 18.0,
+            "monthly_cost_cents": 42050,
             "is_simulated": True,
         },
         headers=headers,
@@ -208,13 +213,16 @@ def main() -> int:
     SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    demo_db = BACKEND_DIR / "opssentinel_ui_demo.db"
+    demo_db = BACKEND_DIR / f"opssentinel_ui_demo_{os.getpid()}.db"
     if demo_db.exists():
         demo_db.unlink()
 
     env = os.environ.copy()
     env["DATABASE_URL"] = f"sqlite:///{demo_db.as_posix()}"
-    env["CORS_ORIGINS"] = "http://127.0.0.1:4173,http://localhost:4173,http://localhost:5173,http://127.0.0.1:5173"
+    env["CORS_ORIGINS"] = (
+        "http://127.0.0.1:4174,http://localhost:4174,http://127.0.0.1:4173,"
+        "http://localhost:4173,http://localhost:5173,http://127.0.0.1:5173"
+    )
 
     uvicorn_exe = BACKEND_DIR / ".venv" / "Scripts" / "uvicorn.exe"
     if not uvicorn_exe.exists():
@@ -224,20 +232,22 @@ def main() -> int:
         [str(uvicorn_exe), "app.main:app", "--host", "127.0.0.1", "--port", "8000"],
         cwd=BACKEND_DIR,
         env=env,
+        stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
     frontend_proc = subprocess.Popen(
-        ["npm", "run", "preview", "--", "--host", "127.0.0.1", "--port", "4173"],
+        ["npm", "run", "preview", "--", "--host", "127.0.0.1", "--port", "4174", "--strictPort"],
         cwd=FRONTEND_DIR,
         shell=(os.name == "nt"),
+        stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
 
     try:
         wait_for_url("http://127.0.0.1:8000/api/v1/ready", timeout_s=30.0)
-        wait_for_url("http://127.0.0.1:4173/", timeout_s=30.0)
+        wait_for_url("http://127.0.0.1:4174/", timeout_s=30.0)
 
         email, password = seed_demo_data("http://127.0.0.1:8000/api/v1")
 
@@ -247,12 +257,12 @@ def main() -> int:
             page = context.new_page()
 
             # 01 Landing Page
-            page.goto("http://127.0.0.1:4173/", wait_until="networkidle")
+            page.goto("http://127.0.0.1:4174/", wait_until="networkidle")
             page.wait_for_timeout(500)
             page.screenshot(path=str(SCREENSHOTS_DIR / "01-landing-page.png"), full_page=True)
 
             # Sign in
-            page.goto("http://127.0.0.1:4173/login", wait_until="networkidle")
+            page.goto("http://127.0.0.1:4174/login", wait_until="networkidle")
             page.fill('input[type="email"]', email)
             page.fill('input[type="password"]', password)
             page.click('button[type="submit"]')
@@ -281,7 +291,7 @@ def main() -> int:
             ]
 
             for filename, route in pages_to_capture:
-                page.goto(f"http://127.0.0.1:4173{route}", wait_until="networkidle")
+                page.goto(f"http://127.0.0.1:4174{route}", wait_until="networkidle")
                 page.wait_for_timeout(900)
                 if filename == "09-root-cause-analysis.png":
                     rca_btn = page.get_by_role("button", name="Root Cause").first
@@ -302,7 +312,7 @@ def main() -> int:
 
             # 1366x768 laptop overflow check
             page.set_viewport_size({"width": 1366, "height": 768})
-            page.goto("http://127.0.0.1:4173/dashboard", wait_until="networkidle")
+            page.goto("http://127.0.0.1:4174/dashboard", wait_until="networkidle")
             page.wait_for_timeout(500)
             laptop_overflow = page.evaluate(
                 "document.documentElement.scrollWidth > window.innerWidth + 2"
@@ -311,7 +321,7 @@ def main() -> int:
 
             # 18 Mobile Layout (390x844)
             page.set_viewport_size({"width": 390, "height": 844})
-            page.goto("http://127.0.0.1:4173/dashboard", wait_until="networkidle")
+            page.goto("http://127.0.0.1:4174/dashboard", wait_until="networkidle")
             page.wait_for_timeout(800)
             mobile_overflow = page.evaluate(
                 "document.documentElement.scrollWidth > window.innerWidth + 2"
