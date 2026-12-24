@@ -7,7 +7,7 @@
 | **Phase 2** | Observability | Metrics collection, centralized logs with redaction, distributed tracing, demo microservices, dependency map | VERIFIED |
 | **Phase 3** | AI & Reliability | Anomaly detection (6 models), early warnings, alert correlation, incident lifecycle, hybrid RCA, KB, analytics | VERIFIED |
 | **Phase 4** | Deployment Safety | GitHub integration, HMAC webhooks, deployment lifecycle, 0-100 risk engine, approvals, canary demo, feature flags, DORA | VERIFIED |
-| **Phase 5** | Security & Testing | Secret scanning, dependency scanning, container scanning, security dashboard, flaky test detection | NOT STARTED |
+| **Phase 5** | Security & Testing | Secret/SAST/dependency scanning (`pip-audit`), CycloneDX/SPDX SBOM, findings & exceptions, release gates, XXE-safe JUnit & flaky tests | VERIFIED |
 | **Phase 6** | Recovery Automation | Recovery runbooks, dry-run mode, human approvals, controlled remediation, recovery verification | NOT STARTED |
 | **Phase 7** | Enterprise Features | Cloud cost optimization, SLO/SLI & error budgets, reporting, notifications, grounded AI assistant | NOT STARTED |
 | **Phase 8** | Production Prep | Benchmarks, security review, Docker & K8s verification, screenshots, final docs | NOT STARTED |

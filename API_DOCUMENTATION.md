@@ -69,3 +69,16 @@ All APIs are versioned under `/api/v1`. Interactive OpenAPI (Swagger) docs are s
 - `GET /api/v1/organizations/{org_id}/delivery/incidents/{id}/deployment-correlation` — Rank deployments correlated to incident
 - `POST` / `GET` / `PATCH /api/v1/organizations/{org_id}/delivery/feature-flags` — Environment-scoped feature flags
 - `GET /api/v1/organizations/{org_id}/delivery/dora` — DORA & release analytics
+
+## Phase 5 DevSecOps & Test Reliability Endpoints
+- `GET /api/v1/organizations/{org_id}/devsecops/scanners` — Honest scanner availability status
+- `POST` / `GET /api/v1/organizations/{org_id}/devsecops/scans` — Run & list security scans (`secret`, `sast`, `dependency`, `container`)
+- `GET` / `PATCH /api/v1/organizations/{org_id}/devsecops/findings` — Findings lifecycle & prioritization
+- `POST /api/v1/organizations/{org_id}/devsecops/findings/{id}/comments` — Finding investigation comments
+- `POST` / `GET /api/v1/organizations/{org_id}/devsecops/exceptions` — Time-bounded security exceptions
+- `POST` / `GET /api/v1/organizations/{org_id}/devsecops/sbom` — CycloneDX 1.5 & SPDX 2.3 SBOM generation
+- `PUT /api/v1/organizations/{org_id}/devsecops/policy` — Configure release security gate policy
+- `POST /api/v1/organizations/{org_id}/devsecops/deployments/{id}/security-gate` — Evaluate release security gate
+- `POST /api/v1/organizations/{org_id}/devsecops/tests/junit` — XXE-safe JUnit XML ingestion
+- `GET /api/v1/organizations/{org_id}/devsecops/tests/runs`, `/tests/flaky`, `/tests/regressions` — Test history, flaky detection & regression analysis
+- `GET /api/v1/organizations/{org_id}/devsecops/analytics` — DevSecOps & test reliability summary

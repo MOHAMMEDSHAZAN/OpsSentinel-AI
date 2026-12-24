@@ -463,3 +463,76 @@ export interface DoraMetrics {
   avg_approval_wait_seconds: number | null;
   risk_distribution: Record<string, number>;
 }
+
+export interface ScannerStatus {
+  name: string;
+  category: string;
+  status: string;
+  notes: string;
+}
+
+export interface SecurityScan {
+  id: string;
+  organization_id: string;
+  scan_type: string;
+  scanner_name: string;
+  target_label: string;
+  status: string;
+  findings_count: number;
+  duration_ms: number;
+  error_message: string | null;
+  started_at: string;
+}
+
+export interface SecurityFinding {
+  id: string;
+  organization_id: string;
+  category: string;
+  severity: string;
+  status: string;
+  title: string;
+  description: string;
+  file_path: string | null;
+  line_number: number | null;
+  vulnerability_id: string | null;
+  package_name: string | null;
+  installed_version: string | null;
+  fixed_version: string | null;
+  occurrence_count: number;
+  priority_score: number;
+  remediation: string;
+}
+
+export interface SbomDocument {
+  id: string;
+  organization_id: string;
+  sbom_format: string;
+  component_count: number;
+  document_json: string;
+  generated_at: string;
+}
+
+export interface TestRunItem {
+  id: string;
+  organization_id: string;
+  suite_name: string;
+  commit_sha: string | null;
+  environment: string;
+  total_tests: number;
+  passed_tests: number;
+  failed_tests: number;
+  skipped_tests: number;
+  duration_seconds: number;
+  created_at: string;
+}
+
+export interface FlakyTestItem {
+  test_identifier: string;
+  executions: number;
+  passes: number;
+  failures: number;
+  transitions: number;
+  flakiness_score: number;
+  reliability_score: number;
+  recommendation: string;
+}

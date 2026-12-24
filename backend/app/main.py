@@ -11,6 +11,7 @@ from app.api.v1 import (
     audit,
     auth,
     deployments,
+    devsecops,
     health,
     monitoring,
     observability,
@@ -97,6 +98,7 @@ def create_app() -> FastAPI:
     app.include_router(observability.router, prefix=prefix)
     app.include_router(reliability.router, prefix=prefix)
     app.include_router(deployments.router, prefix=prefix)
+    app.include_router(devsecops.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)
 
     return app

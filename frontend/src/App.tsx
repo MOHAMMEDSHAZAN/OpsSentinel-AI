@@ -23,7 +23,10 @@ import { MetricsPage } from "./pages/MetricsPage";
 import { ModelTrainingPage } from "./pages/ModelTrainingPage";
 import { MonitoringPage } from "./pages/MonitoringPage";
 import { OrganizationsPage } from "./pages/OrganizationsPage";
+import { SbomPage } from "./pages/SbomPage";
+import { SecurityPage } from "./pages/SecurityPage";
 import { ServicesPage } from "./pages/ServicesPage";
+import { TestReliabilityPage } from "./pages/TestReliabilityPage";
 import { TracesPage } from "./pages/TracesPage";
 
 const queryClient = new QueryClient();
@@ -79,6 +82,9 @@ export function App() {
               <Route path="/deployments" element={<DeploymentsPage />} />
               <Route path="/feature-flags" element={<FeatureFlagsPage />} />
               <Route path="/dora" element={<DoraMetricsPage />} />
+              <Route path="/security" element={<SecurityPage />} />
+              <Route path="/sbom" element={<SbomPage />} />
+              <Route path="/test-reliability" element={<TestReliabilityPage />} />
               <Route path="/members" element={<MembersPage />} />
               <Route path="/audit-logs" element={<AuditLogsPage />} />
             </Route>
