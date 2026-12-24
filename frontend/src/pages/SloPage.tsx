@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Gauge, Plus } from "lucide-react";
+import { ChartCard, MetricCard, OrgRequiredBanner, PageHeader, StatusPill } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { apiRequest } from "../lib/api";
 import type { SloEvaluation } from "../types/api";
@@ -14,10 +15,7 @@ export function SloPage() {
 
   const slosQuery = useQuery({
     queryKey: ["slos", activeOrg?.id],
-    queryFn: () =>
-      apiRequest<SloEvaluation[]>(
-        `/organizations/${activeOrg!.id}/enterprise/slos`
-      ),
+    queryFn: () => apiRequest<SloEvaluation[]>(`/organizations/${activeOrg!.id}/enterprise/slos`),
     enabled: Boolean(activeOrg),
   });
 
@@ -38,9 +36,11 @@ export function SloPage() {
     },
   });
 
-  if (!activeOrg) {
-    return <p className="text-sm text-slate-500">Select an organization first.</p>;
-  }
+  if (!activeOrg) return <OrgRequiredBanner />;
+
+  const slos = slosQuery.data ?? [];
+  const compliantCount = slos.filter((s) => s.status === "compliant").length;
+  const violatedCount = slos.filter((s) => s.status === "violated").length;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -49,73 +49,87 @@ export function SloPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">SLI, SLO & Error Budget Management</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Real telemetry SLI evaluation, error budget consumption, and burn-rate tracking.
-        </p>
+      <PageHeader
+        title="SLO & Error Budget Management"
+        subtitle="Real telemetry SLI measurement, error budget burn rates, and missing-telemetry protection (Insufficient Data)"
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <MetricCard label="Configured SLOs" value={slos.length} icon={<Gauge className="h-4 w-4" />} tone="accent" />
+        <MetricCard label="Compliant" value={compliantCount} icon={<Gauge className="h-4 w-4" />} tone="success" />
+        <MetricCard label="Budget Violated" value={violatedCount} icon={<Gauge className="h-4 w-4" />} tone={violatedCount > 0 ? "critical" : "success"} />
       </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-wrap gap-3 items-center"
-      >
-        <Plus className="w-4 h-4 text-indigo-500" />
+      <form onSubmit={handleSubmit} className="ops-card p-4 flex flex-wrap gap-3 items-center">
         <input
-          type="text"
-          required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="SLO name"
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          placeholder="SLO name (e.g. Payment Availability)"
+          required
+          className="ops-input flex-1 min-w-[200px]"
         />
         <input
-          type="text"
-          required
           value={serviceName}
           onChange={(e) => setServiceName(e.target.value)}
           placeholder="Service"
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          className="ops-input w-48"
         />
         <input
           type="number"
           step="0.01"
-          min={50}
-          max={100}
+          min="90"
+          max="99.999"
           value={target}
           onChange={(e) => setTarget(Number(e.target.value))}
-          className="w-24 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          aria-label="Target percentage"
+          className="ops-input w-28"
         />
-        <button
-          type="submit"
-          className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium"
-        >
-          Create SLO
+        <button type="submit" className="ops-btn-primary text-xs">
+          <Plus className="w-3.5 h-3.5" /> Create SLO
         </button>
       </form>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-3">
-        <h2 className="text-base font-semibold flex items-center gap-2">
-          <Gauge className="w-4 h-4 text-indigo-500" />
-          Service Level Objectives ({(slosQuery.data ?? []).length})
-        </h2>
-        {(slosQuery.data ?? []).map((s) => (
-          <div key={s.slo_id} className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs flex justify-between">
-            <div>
-              <div className="font-semibold text-sm">
-                {s.name} ({s.service_name}) — Target {s.target_percentage}%
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {slos.map((s) => {
+          const remaining = s.remaining_error_budget_percentage ?? 0;
+          const isInsufficient = s.status === "insufficient_data" || s.current_sli_percentage == null;
+          return (
+            <ChartCard
+              key={s.slo_id}
+              title={s.name}
+              subtitle={`Service: ${s.service_name} • Target: ${s.target_percentage}%`}
+              right={<StatusPill label={isInsufficient ? "Insufficient Data" : s.status} />}
+            >
+              <div className="space-y-3 text-xs">
+                <div className="flex justify-between tabular-nums">
+                  <span className="text-[#94A3B8]">Measured SLI</span>
+                  <span className="font-mono font-semibold">
+                    {s.current_sli_percentage != null ? `${s.current_sli_percentage.toFixed(3)}%` : "Insufficient Data"}
+                  </span>
+                </div>
+                <div>
+                  <div className="flex justify-between mb-1 tabular-nums">
+                    <span className="text-[#94A3B8]">Remaining Error Budget</span>
+                    <span className="font-mono">{remaining.toFixed(1)}%</span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-[#0B1120] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${
+                        remaining < 20 ? "bg-[#F87171]" : remaining < 50 ? "bg-[#FBBF24]" : "bg-[#34D399]"
+                      }`}
+                      style={{ width: `${Math.max(0, Math.min(100, remaining))}%` }}
+                    />
+                  </div>
+                </div>
               </div>
-              <div className="text-slate-400">
-                SLI: {s.current_sli_percentage !== null ? `${s.current_sli_percentage}%` : "Insufficient Data"} •
-                Remaining Budget:{" "}
-                {s.remaining_error_budget_percentage !== null
-                  ? `${s.remaining_error_budget_percentage}%`
-                  : "N/A"}
-              </div>
-            </div>
-            <span className="font-semibold">{s.status}</span>
+            </ChartCard>
+          );
+        })}
+        {slos.length === 0 && (
+          <div className="md:col-span-2 ops-card p-8 text-center text-xs text-[#94A3B8]">
+            No SLO objectives configured yet.
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

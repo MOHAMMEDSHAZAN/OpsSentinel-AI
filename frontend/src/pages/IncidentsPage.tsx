@@ -1,14 +1,34 @@
 import { FormEvent, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GitBranch, MessageSquarePlus, Plus, ShieldAlert } from "lucide-react";
+import { GitBranch, MessageSquarePlus, Plus, ShieldAlert, Wrench } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  ChartCard,
+  EvidencePanel,
+  OrgRequiredBanner,
+  PageHeader,
+  StatusPill,
+} from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { apiRequest } from "../lib/api";
 import type { Incident, IncidentEvent, RootCauseReport } from "../types/api";
+
+type TabKey = "overview" | "timeline" | "evidence" | "root_cause" | "recovery";
+
+const NEXT_STATUSES: Record<string, string[]> = {
+  detected: ["acknowledged", "investigating"],
+  acknowledged: ["investigating", "mitigating"],
+  investigating: ["mitigating", "resolved"],
+  mitigating: ["resolved"],
+  resolved: ["closed", "investigating"],
+  closed: ["investigating"],
+};
 
 export function IncidentsPage() {
   const { activeOrg } = useAuth();
   const queryClient = useQueryClient();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<TabKey>("overview");
   const [title, setTitle] = useState("");
   const [severity, setSeverity] = useState("P2");
   const [servicesCsv, setServicesCsv] = useState("order-service");
@@ -19,9 +39,7 @@ export function IncidentsPage() {
     queryKey: ["incidents", activeOrg?.id, statusFilter],
     queryFn: () => {
       const qs = statusFilter ? `?status=${encodeURIComponent(statusFilter)}` : "";
-      return apiRequest<Incident[]>(
-        `/organizations/${activeOrg!.id}/reliability/incidents${qs}`
-      );
+      return apiRequest<Incident[]>(`/organizations/${activeOrg!.id}/reliability/incidents${qs}`);
     },
     enabled: Boolean(activeOrg),
   });
@@ -66,269 +84,324 @@ export function IncidentsPage() {
 
   const transitionMutation = useMutation({
     mutationFn: ({ id, nextStatus }: { id: string; nextStatus: string }) =>
-      apiRequest<Incident>(
-        `/organizations/${activeOrg!.id}/reliability/incidents/${id}`,
-        {
-          method: "PATCH",
-          body: JSON.stringify({ status: nextStatus }),
-        }
-      ),
+      apiRequest<Incident>(`/organizations/${activeOrg!.id}/reliability/incidents/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: nextStatus }),
+      }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["incidents", activeOrg?.id] });
       void queryClient.invalidateQueries({ queryKey: ["incident-timeline", activeOrg?.id, selectedId] });
-      void queryClient.invalidateQueries({ queryKey: ["analytics", activeOrg?.id] });
     },
   });
 
   const runRcaMutation = useMutation({
     mutationFn: (id: string) =>
-      apiRequest<RootCauseReport>(
-        `/organizations/${activeOrg!.id}/reliability/incidents/${id}/rca`,
-        { method: "POST" }
-      ),
+      apiRequest<RootCauseReport>(`/organizations/${activeOrg!.id}/reliability/incidents/${id}/rca`, {
+        method: "POST",
+      }),
     onSuccess: () => {
+      setActiveTab("root_cause");
       void queryClient.invalidateQueries({ queryKey: ["incident-rca", activeOrg?.id, selectedId] });
     },
   });
 
   const commentMutation = useMutation({
     mutationFn: (id: string) =>
-      apiRequest(
-        `/organizations/${activeOrg!.id}/reliability/incidents/${id}/comments`,
-        {
-          method: "POST",
-          body: JSON.stringify({ body: commentBody }),
-        }
-      ),
+      apiRequest(`/organizations/${activeOrg!.id}/reliability/incidents/${id}/comments`, {
+        method: "POST",
+        body: JSON.stringify({ body: commentBody }),
+      }),
     onSuccess: () => {
       setCommentBody("");
+      void queryClient.invalidateQueries({ queryKey: ["incident-timeline", activeOrg?.id, selectedId] });
     },
   });
 
-  if (!activeOrg) {
-    return <p className="text-sm text-slate-500">Select an organization first.</p>;
-  }
+  if (!activeOrg) return <OrgRequiredBanner />;
 
   const incidents = incidentsQuery.data ?? [];
   const selected = incidents.find((i) => i.id === selectedId) ?? incidents[0] ?? null;
-  const latestRca = (rcaQuery.data ?? [])[0] ?? null;
-  const rcaCandidates: Array<{
-    service_name: string;
-    score: number;
-    error_pattern: string;
-    supporting_evidence: string[];
-    contradictory_evidence: string[];
-  }> = latestRca ? JSON.parse(latestRca.candidates_json || "[]") : [];
-  const rcaRecommendations: Array<{ type: string; mode: string; action: string }> = latestRca
-    ? JSON.parse(latestRca.recommendations_json || "[]")
-    : [];
+  const timeline = timelineQuery.data ?? [];
+  const rcaReports = rcaQuery.data ?? [];
+  const latestRca = rcaReports[0] ?? null;
 
   const handleCreate = (e: FormEvent) => {
     e.preventDefault();
+    if (!title.trim()) return;
     createMutation.mutate();
   };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">Incident Management & Hybrid RCA</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Investigate correlated incidents, run graph + telemetry RCA, and manage lifecycle states.
-          </p>
-        </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
-        >
-          <option value="">All Statuses</option>
-          <option value="Detected">Detected</option>
-          <option value="Acknowledged">Acknowledged</option>
-          <option value="Investigating">Investigating</option>
-          <option value="Mitigating">Mitigating</option>
-          <option value="Resolved">Resolved</option>
-          <option value="Closed">Closed</option>
-        </select>
-      </div>
+      <PageHeader
+        title="Incident Management & Hybrid RCA"
+        subtitle="Investigate active incidents with timeline correlation, evidence panels, BFS/DFS root cause ranking, and recovery links"
+        actions={
+          <select
+            aria-label="Filter incident status"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="ops-input text-xs"
+          >
+            <option value="">All Statuses</option>
+            <option value="detected">Detected</option>
+            <option value="acknowledged">Acknowledged</option>
+            <option value="investigating">Investigating</option>
+            <option value="mitigating">Mitigating</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+        }
+      />
 
-      <form
-        onSubmit={handleCreate}
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-wrap gap-3 items-center"
-      >
-        <Plus className="w-4 h-4 text-indigo-500" />
+      {/* Create Incident */}
+      <form onSubmit={handleCreate} className="ops-card p-4 flex flex-wrap gap-3 items-center">
         <input
-          type="text"
-          required
-          minLength={3}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Incident title"
-          className="flex-1 min-w-[200px] rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          placeholder="Incident title (e.g. Order service latency spike)"
+          required
+          className="ops-input flex-1 min-w-[220px]"
         />
         <select
+          aria-label="Incident severity"
           value={severity}
           onChange={(e) => setSeverity(e.target.value)}
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+          className="ops-input"
         >
-          <option value="P1">P1 Critical</option>
-          <option value="P2">P2 High</option>
-          <option value="P3">P3 Medium</option>
-          <option value="P4">P4 Low</option>
+          <option value="P1">P1 - Critical</option>
+          <option value="P2">P2 - High</option>
+          <option value="P3">P3 - Medium</option>
+          <option value="P4">P4 - Low</option>
         </select>
         <input
-          type="text"
           value={servicesCsv}
           onChange={(e) => setServicesCsv(e.target.value)}
           placeholder="Affected services (comma-separated)"
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          className="ops-input w-56"
         />
-        <button
-          type="submit"
-          className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium"
-        >
-          Create Incident
+        <button type="submit" disabled={createMutation.isPending} className="ops-btn-primary text-xs">
+          <Plus className="w-3.5 h-3.5" /> Create Incident
         </button>
       </form>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-2.5">
-          <h2 className="text-base font-semibold">Incidents ({incidents.length})</h2>
-          {incidents.length === 0 ? (
-            <p className="text-sm text-slate-500">No incidents found.</p>
-          ) : (
-            incidents.map((inc) => (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Incident Queue */}
+        <ChartCard
+          className="lg:col-span-4"
+          title="Incident Queue"
+          subtitle={`${incidents.length} incidents`}
+        >
+          <div className="divide-y divide-[var(--ops-border)] max-h-[540px] overflow-y-auto">
+            {incidents.map((inc) => (
               <button
                 key={inc.id}
                 type="button"
                 onClick={() => setSelectedId(inc.id)}
-                className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                className={`w-full text-left py-3 px-2.5 rounded-lg transition-colors ${
                   selected?.id === inc.id
-                    ? "border-indigo-500 bg-indigo-500/10"
-                    : "border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                    ? "bg-sky-500/10 border border-sky-500/30"
+                    : "hover:bg-[var(--ops-bg-elevated)]"
                 }`}
               >
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-amber-400">{inc.severity}</span>
-                  <span>{inc.status}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold truncate">{inc.title}</span>
+                  <StatusPill label={inc.severity} />
                 </div>
-                <div className="text-sm font-medium mt-1">{inc.title}</div>
+                <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#94A3B8]">
+                  <StatusPill label={inc.status} />
+                  <span className="tabular-nums">{new Date(inc.detected_at).toLocaleTimeString()}</span>
+                </div>
               </button>
-            ))
-          )}
-        </div>
+            ))}
+            {incidents.length === 0 && (
+              <p className="py-8 text-center text-xs text-[#94A3B8]">No incidents recorded.</p>
+            )}
+          </div>
+        </ChartCard>
 
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        {/* Workspace */}
+        <div className="lg:col-span-8 space-y-4">
           {!selected ? (
-            <p className="text-sm text-slate-500">Select an incident to investigate.</p>
+            <div className="ops-card p-10 text-center text-xs text-[#94A3B8]">
+              <ShieldAlert className="w-8 h-8 mx-auto mb-2 opacity-50" />
+              Select or create an incident to open the investigation workspace.
+            </div>
           ) : (
-            <>
-              <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="ops-card p-5 space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--ops-border)] pb-4">
                 <div>
-                  <h2 className="text-lg font-bold flex items-center gap-2">
-                    <ShieldAlert className="w-5 h-5 text-amber-500" />
-                    {selected.title}
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Status: <strong>{selected.status}</strong> • Affected:{" "}
-                    {JSON.parse(selected.affected_services_json || "[]").join(", ") || "N/A"}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-base font-semibold">{selected.title}</h2>
+                    <StatusPill label={selected.severity} />
+                    <StatusPill label={selected.status} />
+                  </div>
+                  <p className="mt-1 text-xs text-[#94A3B8]">
+                    Detected: {new Date(selected.detected_at).toLocaleString()} • Affected:{" "}
+                    <span className="font-mono text-[#CBD5E1]">
+                      {selected.affected_services_json || "unspecified"}
+                    </span>
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {selected.status === "Detected" && (
+                  {(NEXT_STATUSES[selected.status] ?? []).map((ns) => (
                     <button
+                      key={ns}
                       type="button"
-                      onClick={() =>
-                        transitionMutation.mutate({ id: selected.id, nextStatus: "Acknowledged" })
-                      }
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium"
+                      onClick={() => transitionMutation.mutate({ id: selected.id, nextStatus: ns })}
+                      className="ops-btn-secondary py-1 px-2.5 text-xs capitalize"
                     >
-                      Acknowledge
+                      Mark {ns}
                     </button>
-                  )}
-                  {["Acknowledged", "Detected", "Investigating", "Mitigating"].includes(selected.status) && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        transitionMutation.mutate({ id: selected.id, nextStatus: "Resolved" })
-                      }
-                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium"
-                    >
-                      Resolve
-                    </button>
-                  )}
+                  ))}
                   <button
                     type="button"
                     onClick={() => runRcaMutation.mutate(selected.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium"
+                    className="ops-btn-primary py-1 px-3 text-xs"
                   >
                     <GitBranch className="w-3.5 h-3.5" /> Run Hybrid RCA
                   </button>
                 </div>
               </div>
 
-              {latestRca && (
-                <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 space-y-3">
-                  <div className="text-sm font-semibold">
-                    Most Likely Root Cause: {latestRca.most_likely_root_cause}{" "}
-                    <span className="text-xs font-normal text-indigo-300">
-                      ({latestRca.confidence_label})
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-300">{latestRca.summary}</p>
-                  <div className="space-y-2">
-                    {rcaCandidates.map((c) => (
-                      <div key={c.service_name} className="p-2.5 rounded bg-slate-950/50 text-xs">
-                        <div className="flex justify-between font-semibold">
-                          <span>
-                            {c.service_name} ({c.error_pattern})
-                          </span>
-                          <span>score: {c.score}</span>
-                        </div>
-                        <div className="text-slate-400 mt-1">
-                          Evidence: {c.supporting_evidence.join(" | ") || "None"}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="text-xs space-y-1">
-                    <div className="font-semibold text-emerald-400">
-                      Read-Only Recovery Recommendations:
-                    </div>
-                    {rcaRecommendations.map((r, i) => (
-                      <div key={i}>• [{r.type}] {r.action}</div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <h3 className="text-sm font-semibold">Timeline</h3>
-                {(timelineQuery.data ?? []).map((ev) => (
-                  <div key={ev.id} className="text-xs text-slate-400">
-                    {new Date(ev.created_at).toLocaleTimeString()} — <strong>{ev.event_type}</strong>:{" "}
-                    {ev.message}
-                  </div>
+              {/* Workspace Tabs */}
+              <div className="flex flex-wrap gap-1 border-b border-[var(--ops-border)] pb-2">
+                {(
+                  [
+                    ["overview", "Overview"],
+                    ["timeline", "Timeline"],
+                    ["evidence", "Evidence"],
+                    ["root_cause", "Root Cause"],
+                    ["recovery", "Recovery"],
+                  ] as [TabKey, string][]
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActiveTab(key)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                      activeTab === key
+                        ? "bg-sky-500/15 text-[#38BDF8] border border-sky-500/30"
+                        : "text-[#94A3B8] hover:text-[var(--ops-text-primary)]"
+                    }`}
+                  >
+                    {label}
+                  </button>
                 ))}
               </div>
 
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={commentBody}
-                  onChange={(e) => setCommentBody(e.target.value)}
-                  placeholder="Add investigation note..."
-                  className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+              {activeTab === "overview" && (
+                <div className="space-y-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="ops-elevated p-3">
+                      <div className="text-[#94A3B8]">Severity</div>
+                      <div className="mt-1 font-semibold">{selected.severity}</div>
+                    </div>
+                    <div className="ops-elevated p-3">
+                      <div className="text-[#94A3B8]">Lifecycle State</div>
+                      <div className="mt-1 font-semibold capitalize">{selected.status}</div>
+                    </div>
+                    <div className="ops-elevated p-3">
+                      <div className="text-[#94A3B8]">RCA Reports</div>
+                      <div className="mt-1 font-semibold tabular-nums">{rcaReports.length} generated</div>
+                    </div>
+                  </div>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (commentBody.trim()) commentMutation.mutate(selected.id);
+                    }}
+                    className="flex gap-2"
+                  >
+                    <input
+                      value={commentBody}
+                      onChange={(e) => setCommentBody(e.target.value)}
+                      placeholder="Add investigation note..."
+                      className="ops-input flex-1"
+                    />
+                    <button type="submit" className="ops-btn-secondary text-xs">
+                      <MessageSquarePlus className="w-3.5 h-3.5" /> Add Note
+                    </button>
+                  </form>
+                </div>
+              )}
+
+              {activeTab === "timeline" && (
+                <div className="space-y-2 max-h-72 overflow-y-auto">
+                  {timeline.length === 0 ? (
+                    <p className="text-xs text-[#94A3B8]">No timeline events recorded yet.</p>
+                  ) : (
+                    timeline.map((ev) => (
+                      <div key={ev.id} className="ops-elevated p-3 flex items-start justify-between gap-2 text-xs">
+                        <div>
+                          <div className="font-medium">{ev.event_type}</div>
+                          <div className="text-[#94A3B8] mt-0.5">{ev.message}</div>
+                        </div>
+                        <span className="font-mono text-[11px] text-[#94A3B8] shrink-0">
+                          {new Date(ev.created_at).toLocaleTimeString()}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+
+              {activeTab === "evidence" && (
+                <EvidencePanel
+                  title="Correlated Telemetry & Graph Evidence"
+                  distinction="Distinguishes confirmed records vs inferred graph relationships"
+                  items={[
+                    { label: "Affected Services", value: selected.affected_services_json || "none", kind: "confirmed" },
+                    { label: "Timeline Events", value: `${timeline.length} recorded`, kind: "confirmed" },
+                    { label: "RCA Hypotheses", value: `${rcaReports.length} report(s)`, kind: latestRca ? "inferred" : "confirmed" },
+                  ]}
                 />
-                <button
-                  type="button"
-                  onClick={() => commentBody.trim() && commentMutation.mutate(selected.id)}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm"
-                >
-                  <MessageSquarePlus className="w-4 h-4" /> Note
-                </button>
-              </div>
-            </>
+              )}
+
+              {activeTab === "root_cause" && (
+                <div className="space-y-3 text-xs">
+                  {!latestRca ? (
+                    <p className="text-[#94A3B8]">Click &ldquo;Run Hybrid RCA&rdquo; above to compute graph + temporal root cause candidates.</p>
+                  ) : (
+                    <>
+                      <div className="ops-elevated p-3.5 border-l-4 border-[#38BDF8]">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold text-[#38BDF8]">
+                            Suspected Root Cause: {latestRca.most_likely_root_cause}
+                          </span>
+                          <span className="font-mono text-[11px] text-[#94A3B8]">
+                            Confidence: {latestRca.confidence_label} (inferred)
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[#CBD5E1]">{latestRca.summary}</p>
+                      </div>
+                      <EvidencePanel
+                        title="Supporting Evidence & Blast Radius"
+                        items={[
+                          { label: "Blast Radius", value: latestRca.blast_radius_json || "isolated", kind: "inferred" },
+                          { label: "Status", value: "Suspected (awaiting human confirmation)", kind: "inferred" },
+                        ]}
+                      />
+                    </>
+                  )}
+                </div>
+              )}
+
+              {activeTab === "recovery" && (
+                <div className="ops-elevated p-4 space-y-3 text-xs">
+                  <div className="flex items-center gap-2 font-semibold">
+                    <Wrench className="h-4 w-4 text-[#34D399]" />
+                    <span>Recommended Safe Recovery Actions</span>
+                  </div>
+                  <p className="text-[#94A3B8]">
+                    Recovery execution is restricted to approved runbooks and dry-run plans for explicitly registered local demo targets.
+                  </p>
+                  <Link to="/remediation" className="ops-btn-primary inline-flex text-xs">
+                    Open Safe Remediation Center →
+                  </Link>
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>
