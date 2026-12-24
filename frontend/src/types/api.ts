@@ -602,3 +602,78 @@ export interface RecoveryAnalytics {
   recovery_success_rate: number;
   compensation_count: number;
 }
+
+export interface CloudResource {
+  id: string;
+  name: string;
+  category: string;
+  provider: string;
+  region: string;
+  service_name: string;
+  allocated_cpu: number;
+  allocated_memory_gb: number;
+  avg_cpu_utilization: number;
+  avg_memory_utilization: number;
+  monthly_cost_cents: number;
+  cost_source: string;
+  environment: string;
+}
+
+export interface CostRecommendation {
+  resource_id: string;
+  resource_name: string;
+  service_name: string;
+  proposed_configuration: string;
+  estimated_monthly_savings_cents: number;
+  methodology: string;
+}
+
+export interface CostForecast {
+  status: string;
+  is_estimate: boolean;
+  periods_observed: number;
+  next_period_forecast_usd: number;
+  mae_usd: number | null;
+}
+
+export interface SloEvaluation {
+  slo_id: string;
+  name: string;
+  service_name: string;
+  sli_type: string;
+  target_percentage: number;
+  status: string;
+  observations: number;
+  current_sli_percentage: number | null;
+  remaining_error_budget_percentage: number | null;
+  burn_rate: number | null;
+}
+
+export interface NotificationItem {
+  id: string;
+  category: string;
+  severity: string;
+  title: string;
+  message: string;
+  occurrence_count: number;
+  status: string;
+  last_seen_at: string;
+}
+
+export interface CopilotResponse {
+  conversation_id: string;
+  message_id: string;
+  provider: string;
+  answer: string;
+  evidence: Array<{ type: string; id: string }>;
+}
+
+export interface ExecutiveSummary {
+  generated_at: string;
+  open_incidents: number;
+  open_critical_security_findings: number;
+  total_deployments: number;
+  total_recorded_cost_cents: number;
+  slo_count: number;
+  slo_compliant_count: number;
+}

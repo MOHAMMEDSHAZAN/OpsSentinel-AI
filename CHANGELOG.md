@@ -1,5 +1,9 @@
 # Changelog — OpsSentinel AI
 
+## [0.7.0] - 2026-12-24
+### Added
+- Phase 7 Enterprise Intelligence: FinOps cloud inventory, exact-cent CSV billing import, rightsizing recommendations, chronological cost forecasting (MAE/RMSE), budget alerts, SLI/SLO/SLA & error budget engine, SSRF-safe notification center, prompt-injection-resistant Grounded AI Copilot, CSV/PDF executive report exports, and 5 new React dashboards.
+
 ## [0.6.0] - 2026-12-24
 ### Added
 - Phase 6 Safe Remediation & Recovery Automation: versioned immutable runbooks, allowlisted demo-only action registry, zero-mutation dry-run planner with SHA-256 fingerprint binding, separation-of-duties human approvals, policy engine (production recommendation-only), circuit breakers, persistent emergency stop, automatic post-recovery verification, compensation, analytics, and 2 new React dashboards.

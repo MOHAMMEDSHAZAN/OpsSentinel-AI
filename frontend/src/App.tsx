@@ -7,11 +7,13 @@ import { AnalyticsPage } from "./pages/AnalyticsPage";
 import { AnomaliesPage } from "./pages/AnomaliesPage";
 import { AuditLogsPage } from "./pages/AuditLogsPage";
 import { AuthPage } from "./pages/AuthPage";
+import { CopilotPage } from "./pages/CopilotPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DependenciesPage } from "./pages/DependenciesPage";
 import { DeploymentsPage } from "./pages/DeploymentsPage";
 import { DoraMetricsPage } from "./pages/DoraMetricsPage";
 import { FeatureFlagsPage } from "./pages/FeatureFlagsPage";
+import { FinOpsPage } from "./pages/FinOpsPage";
 import { GitHubPage } from "./pages/GitHubPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
 import { InfrastructurePage } from "./pages/InfrastructurePage";
@@ -22,12 +24,15 @@ import { MembersPage } from "./pages/MembersPage";
 import { MetricsPage } from "./pages/MetricsPage";
 import { ModelTrainingPage } from "./pages/ModelTrainingPage";
 import { MonitoringPage } from "./pages/MonitoringPage";
+import { NotificationsPage } from "./pages/NotificationsPage";
 import { OrganizationsPage } from "./pages/OrganizationsPage";
 import { RemediationPage } from "./pages/RemediationPage";
+import { ReportsPage } from "./pages/ReportsPage";
 import { RunbooksPage } from "./pages/RunbooksPage";
 import { SbomPage } from "./pages/SbomPage";
 import { SecurityPage } from "./pages/SecurityPage";
 import { ServicesPage } from "./pages/ServicesPage";
+import { SloPage } from "./pages/SloPage";
 import { TestReliabilityPage } from "./pages/TestReliabilityPage";
 import { TracesPage } from "./pages/TracesPage";
 
@@ -89,6 +94,11 @@ export function App() {
               <Route path="/test-reliability" element={<TestReliabilityPage />} />
               <Route path="/runbooks" element={<RunbooksPage />} />
               <Route path="/remediation" element={<RemediationPage />} />
+              <Route path="/finops" element={<FinOpsPage />} />
+              <Route path="/slos" element={<SloPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
+              <Route path="/copilot" element={<CopilotPage />} />
+              <Route path="/reports" element={<ReportsPage />} />
               <Route path="/members" element={<MembersPage />} />
               <Route path="/audit-logs" element={<AuditLogsPage />} />
             </Route>

@@ -5,14 +5,19 @@ import { describe, expect, it } from "vitest";
 import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import { AuthPage } from "./pages/AuthPage";
+import { CopilotPage } from "./pages/CopilotPage";
 import { StatusBadge } from "./pages/DashboardPage";
 import { DeploymentsPage } from "./pages/DeploymentsPage";
 import { DoraMetricsPage } from "./pages/DoraMetricsPage";
+import { FinOpsPage } from "./pages/FinOpsPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
+import { NotificationsPage } from "./pages/NotificationsPage";
 import { RemediationPage } from "./pages/RemediationPage";
+import { ReportsPage } from "./pages/ReportsPage";
 import { RunbooksPage } from "./pages/RunbooksPage";
 import { SbomPage } from "./pages/SbomPage";
 import { SecurityPage } from "./pages/SecurityPage";
+import { SloPage } from "./pages/SloPage";
 import { TestReliabilityPage } from "./pages/TestReliabilityPage";
 
 function renderWithProviders(ui: React.ReactNode) {
@@ -72,8 +77,13 @@ describe("OpsSentinel AI Frontend", () => {
         <TestReliabilityPage />
         <RunbooksPage />
         <RemediationPage />
+        <FinOpsPage />
+        <SloPage />
+        <NotificationsPage />
+        <CopilotPage />
+        <ReportsPage />
       </div>
     );
-    expect(screen.getAllByText(/Select an organization first/i).length).toBe(8);
+    expect(screen.getAllByText(/Select an organization first/i).length).toBe(13);
   });
 });
