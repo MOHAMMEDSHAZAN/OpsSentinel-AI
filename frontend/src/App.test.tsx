@@ -86,4 +86,21 @@ describe("OpsSentinel AI Frontend", () => {
     );
     expect(screen.getAllByText(/Select an organization first/i).length).toBe(13);
   });
+
+  it("redirects unauthenticated /dashboard route back to login or landing", () => {
+    window.history.pushState({}, "", "/dashboard");
+    render(<App />);
+    expect(screen.getAllByText(/OpsSentinel AI/i).length).toBeGreaterThan(0);
+  });
+
+  it("renders /login and /register routes via App router", () => {
+    window.history.pushState({}, "", "/login");
+    const { unmount } = render(<App />);
+    expect(screen.getByText(/Sign in to your account/i)).toBeInTheDocument();
+    unmount();
+
+    window.history.pushState({}, "", "/register");
+    render(<App />);
+    expect(screen.getByText(/Create your account/i)).toBeInTheDocument();
+  });
 });

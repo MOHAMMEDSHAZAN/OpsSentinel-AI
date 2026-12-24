@@ -1,6 +1,9 @@
 """FastAPI application entrypoint for OpsSentinel AI."""
 
+import json
+import logging
 import time
+import uuid
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
@@ -77,13 +80,35 @@ def create_app() -> FastAPI:
     )
 
     @app.middleware("http")
-    async def prometheus_middleware(request: Request, call_next):
+    async def observability_and_security_middleware(request: Request, call_next):
+        request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
         start = time.perf_counter()
         response = await call_next(request)
         elapsed = time.perf_counter() - start
         path = request.url.path
+
         HTTP_REQUESTS_TOTAL.labels(method=request.method, path=path, status=str(response.status_code)).inc()
         HTTP_REQUEST_LATENCY_SECONDS.labels(method=request.method, path=path).observe(elapsed)
+
+        response.headers["X-Request-ID"] = request_id
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+
+        logger = logging.getLogger("opssentinel.http")
+        if logger.isEnabledFor(logging.INFO):
+            logger.info(
+                json.dumps(
+                    {
+                        "event": "http_request",
+                        "request_id": request_id,
+                        "method": request.method,
+                        "path": path,
+                        "status_code": response.status_code,
+                        "duration_ms": round(elapsed * 1000, 2),
+                    }
+                )
+            )
         return response
 
     @app.get("/metrics", include_in_schema=False)

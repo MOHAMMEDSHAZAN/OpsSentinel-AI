@@ -10,4 +10,4 @@
 | **Phase 5** | Security & Testing | Secret/SAST/dependency scanning (`pip-audit`), CycloneDX/SPDX SBOM, findings & exceptions, release gates, XXE-safe JUnit & flaky tests | VERIFIED |
 | **Phase 6** | Recovery Automation | Versioned immutable runbooks, allowlisted actions, dry-run, separation-of-duties approvals, circuit breaker, emergency stop, verification | VERIFIED |
 | **Phase 7** | Enterprise Features | FinOps exact-cent billing & forecasting, SLI/SLO/SLA & error budgets, SSRF-safe notifications, grounded AI copilot, CSV/PDF reports | VERIFIED |
-| **Phase 8** | Production Prep | Benchmarks, security review, Docker & K8s verification, screenshots, final docs | NOT STARTED |
+| **Phase 8** | Production Prep | Alembic migrations, PostgreSQL pooling, Docker/Compose, K8s manifests, 5-job CI, benchmarks, security review, `v1.0.0-rc1` | VERIFIED |
