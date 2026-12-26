@@ -68,11 +68,6 @@ from app.models.remediation import (
     RemediationRequest,
     RunbookVersion,
 )
-from app.models.integration import (
-    DeploymentAnomalyCorrelation,
-    IntegrationCheckHistory,
-    IntegrationConfig,
-)
 from app.models.service import HealthCheckResult, MonitoringTarget, Service
 from app.models.user import User, UserSession
 

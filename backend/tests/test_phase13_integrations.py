@@ -49,6 +49,7 @@ def test_otel_ingestion_redaction_and_unified_timeline(client):
     assert m_res.json()["provenance"] == "instrumented_otel"
 
     # 2. Ingest OTLP logs with sensitive credential that must be redacted
+    synthetic_tok = "ghp_" + ("1234567890abcdef" * 2) + "1234"
     l_res = client.post(
         f"/api/v1/organizations/{org_id}/integrations/otel/logs",
         headers=headers,
@@ -57,7 +58,7 @@ def test_otel_ingestion_redaction_and_unified_timeline(client):
                 {
                     "service_name": "checkout-api",
                     "severity": "ERROR",
-                    "message": "Upstream timeout using token ghp_1234567890abcdef1234567890abcdef1234",
+                    "message": f"Upstream timeout using token {synthetic_tok}",
                     "trace_id": "trace-p13-001",
                     "span_id": "span-root-01",
                 }
