@@ -164,7 +164,14 @@ export function DashboardPage() {
       <PageHeader
         title={`${activeOrg.name} — Executive Overview`}
         subtitle="Real-time reliability posture, incident activity, deployment safety, FinOps, and SLO compliance"
-        badge={<StatusPill label={activeOrg.my_role ?? "member"} tone="accent" />}
+        badge={
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusPill label={activeOrg.my_role ?? "member"} tone="accent" />
+            <span className="text-[11px] text-[#94A3B8] tabular-nums">
+              Updated {new Date(servicesQuery.dataUpdatedAt || Date.now()).toLocaleTimeString()}
+            </span>
+          </div>
+        }
         actions={
           <>
             <Link to="/infrastructure" className="ops-btn-secondary">
