@@ -214,6 +214,34 @@ def main() -> int:
                 f"PR_AUC={m.pr_auc}, FPR={m.false_positive_rate}, latency_ms={m.detection_latency_ms}"
             )
 
+        # Realistic noisy/drifting 180-sample operational series (chronological 70/30 split)
+        import numpy as np
+        import pandas as pd
+        import psutil
+
+        rng = np.random.default_rng(42)
+        n = 180
+        ts = [datetime.now(UTC) - timedelta(minutes=n - i) for i in range(n)]
+        t_arr = np.arange(n, dtype=float)
+        baseline = 95.0 + 18.0 * np.sin(t_arr / 14.0) + 0.22 * t_arr + rng.normal(0.0, 14.0, n)
+        labels = np.zeros(n, dtype=int)
+        for start, end in [(45, 58), (138, 154)]:
+            baseline[start:end] += rng.uniform(75.0, 190.0, end - start)
+            labels[start:end] = 1
+        noisy_df = pd.DataFrame({"recorded_at": ts, "value": np.clip(baseline, 10.0, None), "label": labels})
+        noisy_evals, _ = train_and_evaluate_models(noisy_df, organization_id=org.id)
+        rss_mb = round(psutil.Process().memory_info().rss / (1024 * 1024), 2)
+        print(
+            f"Noisy/Drifting ML Dataset: total={n} "
+            f"(positive={int(labels.sum())}, negative={int((labels == 0).sum())}), RSS={rss_mb} MB"
+        )
+        for m in noisy_evals:
+            fnr = round(max(0.0, 1.0 - m.recall), 4)
+            print(
+                f"- {m.model_name}: P={m.precision}, R={m.recall}, F1={m.f1_score}, "
+                f"PR_AUC={m.pr_auc}, FPR={m.false_positive_rate}, FNR={fnr}, latency_ms={m.detection_latency_ms}"
+            )
+
         # Separate tuning (6 scenarios) vs held-out evaluation (24 scenarios)
         tuning_res = _run_rca_scenarios(db, org.id, count=6, offset=0)
         heldout_res = _run_rca_scenarios(db, org.id, count=24, offset=6)
