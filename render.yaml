@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: opssentinel-ai-demo-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: public-demo
+      - key: DEBUG
+        value: "false"
+      - key: PUBLIC_DEMO_MODE
+        value: "true"
+      - key: DEMO_RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: DEMO_RETENTION_HOURS
+        value: "24"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AI_PROVIDER
+        value: deterministic

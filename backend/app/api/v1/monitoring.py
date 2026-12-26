@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import OrgContext, require_org_permission
+from app.core.demo_guard import ensure_demo_allows_external_target
 from app.core.rbac import Permission
 from app.core.ssrf import SSRFValidationError, validate_monitoring_url
 from app.db.session import get_db
@@ -50,6 +51,8 @@ def create_target(
     )
     if not service:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Service not found in organization.")
+
+    ensure_demo_allows_external_target(payload.is_demo_target)
 
     try:
         validated_url = validate_monitoring_url(payload.target_url, is_demo_target=payload.is_demo_target)

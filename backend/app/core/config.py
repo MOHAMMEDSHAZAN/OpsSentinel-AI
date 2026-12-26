@@ -9,8 +9,11 @@ class Settings(BaseSettings):
     """Centralized settings for OpsSentinel AI backend."""
 
     APP_NAME: str = "OpsSentinel AI"
-    APP_VERSION: str = "1.0.0-rc1"
+    APP_VERSION: str = "1.0.0"
     APP_ENV: str = "development"
+    PUBLIC_DEMO_MODE: bool = False
+    DEMO_RATE_LIMIT_PER_MINUTE: int = 60
+    DEMO_RETENTION_HOURS: int = 24
     DEBUG: bool = True
     LOG_LEVEL: str = "INFO"
     API_V1_PREFIX: str = "/api/v1"
@@ -26,6 +29,10 @@ class Settings(BaseSettings):
     DB_POOL_TIMEOUT: int = 30
     DB_CONNECT_TIMEOUT: int = 10
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
+
+    @property
+    def is_public_demo(self) -> bool:
+        return self.PUBLIC_DEMO_MODE or self.APP_ENV == "public_demo"
 
     @property
     def cors_origins_list(self) -> list[str]:

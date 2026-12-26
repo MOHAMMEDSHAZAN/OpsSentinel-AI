@@ -115,6 +115,107 @@ def login(payload: UserLoginRequest, request: Request, db: Session = Depends(get
     return _issue_session_tokens(db, user, request)
 
 
+@router.post("/demo-session", response_model=TokenPairResponse, status_code=status.HTTP_201_CREATED)
+def create_demo_session(request: Request, db: Session = Depends(get_db)):
+    """Provision an isolated ephemeral user, organization, and demo services in public demo mode."""
+    settings = get_settings()
+    if not settings.is_public_demo:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public demo mode is disabled on this server.",
+        )
+
+    from app.models.organization import Organization, OrganizationMember, Role
+    from app.models.service import Service
+
+    hex_id = uuid.uuid4().hex[:10]
+    role = db.query(Role).filter(Role.name == "org_admin").first()
+    if role is None:
+        role = Role(name="org_admin", description="Organization administrator")
+        db.add(role)
+        db.flush()
+
+    user = User(
+        email=f"demo_{hex_id}@demo.opssentinel.example.com",
+        full_name=f"Demo Visitor ({hex_id[:6]})",
+        hashed_password=hash_password(uuid.uuid4().hex),
+        is_active=True,
+        is_super_admin=False,
+    )
+    db.add(user)
+    db.flush()
+
+    org = Organization(
+        name=f"Public Demo Workspace ({hex_id[:6]})",
+        slug=f"public-demo-{hex_id}",
+        description="Isolated ephemeral public demonstration workspace.",
+    )
+    db.add(org)
+    db.flush()
+
+    db.add(
+        OrganizationMember(
+            organization_id=org.id,
+            user_id=user.id,
+            role_name="org_admin",
+            is_active=True,
+        )
+    )
+
+    demo_services = [
+        ("api-gateway", "gateway", "platform", "Public demo API gateway"),
+        ("order-service", "backend", "commerce", "Public demo order processing service"),
+        ("mock-payment-service", "backend", "payments", "Public demo simulated payment service"),
+        ("postgres-primary", "database", "data", "Public demo primary database"),
+    ]
+    for svc_name, svc_type, owner_team, desc in demo_services:
+        db.add(
+            Service(
+                organization_id=org.id,
+                name=svc_name,
+                service_type=svc_type,
+                environment="demo",
+                owner_team=owner_team,
+                status="healthy",
+                description=desc,
+            )
+        )
+
+    session_id = str(uuid.uuid4())
+    refresh_token = create_refresh_token(subject=user.id, session_id=session_id)
+    access_token = create_access_token(
+        subject=user.id,
+        extra_claims={"email": user.email, "is_super_admin": False, "public_demo": True},
+        expires_delta=timedelta(minutes=15),
+    )
+    session = UserSession(
+        id=session_id,
+        user_id=user.id,
+        refresh_token_hash=hash_token(refresh_token),
+        user_agent=request.headers.get("user-agent"),
+        ip_address=request.client.host if request.client else None,
+        expires_at=datetime.now(UTC) + timedelta(hours=settings.DEMO_RETENTION_HOURS),
+    )
+    db.add(session)
+    db.commit()
+    db.refresh(user)
+
+    record_audit_log(
+        db,
+        action="demo.session_created",
+        resource_type="organization",
+        actor_user_id=user.id,
+        organization_id=org.id,
+        resource_id=org.id,
+        details=f"Provisioned isolated public demo workspace {org.slug}",
+    )
+    return TokenPairResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        user=UserResponse.model_validate(user),
+    )
+
+
 @router.post("/refresh", response_model=TokenPairResponse)
 def refresh_tokens(payload: TokenRefreshRequest, request: Request, db: Session = Depends(get_db)):
     """Rotate a valid refresh token and revoke the previous session."""

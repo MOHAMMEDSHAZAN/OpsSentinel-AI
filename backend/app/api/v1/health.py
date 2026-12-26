@@ -14,7 +14,12 @@ router = APIRouter(tags=["Health"])
 def liveness_check():
     """Liveness probe."""
     settings = get_settings()
-    return {"status": "ok", "service": settings.APP_NAME, "environment": settings.APP_ENV}
+    return {
+        "status": "ok",
+        "service": settings.APP_NAME,
+        "environment": settings.APP_ENV,
+        "public_demo_mode": settings.is_public_demo,
+    }
 
 
 @router.get("/ready")

@@ -132,7 +132,7 @@ const NAV_GROUPS: NavGroup[] = [
 const ALL_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 export function AppLayout() {
-  const { user, organizations, activeOrg, selectOrganization, logout } = useAuth();
+  const { user, organizations, activeOrg, selectOrganization, logout, isPublicDemo } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
@@ -158,7 +158,7 @@ export function AppLayout() {
     queryFn: async () => {
       if (!activeOrg) return [];
       return apiRequest<Array<{ id: string }>>(
-        `/organizations/${activeOrg.id}/enterprise/notifications/events`
+        `/organizations/${activeOrg.id}/enterprise/notifications`
       );
     },
     enabled: Boolean(activeOrg),
@@ -380,6 +380,15 @@ export function AppLayout() {
 
           {/* Right Controls */}
           <div className="flex items-center gap-2 shrink-0">
+            {isPublicDemo && (
+              <span
+                title="Isolated ephemeral public demo workspace with synthetic telemetry (auto-expires after 24h)"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8] border border-[#38BDF8]/30"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
+                Public Demo Sandbox
+              </span>
+            )}
             <select
               aria-label="Current environment filter"
               value={environment}

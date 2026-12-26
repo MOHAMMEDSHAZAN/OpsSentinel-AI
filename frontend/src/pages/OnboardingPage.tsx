@@ -199,8 +199,12 @@ export function OnboardingPage() {
         const vers = await apiRequest<Array<{ id: string }>>(
           `/organizations/${orgId}/remediation/runbooks/${rb.id}/versions`
         );
+        await apiRequest(
+          `/organizations/${orgId}/remediation/runbooks/versions/${vers[0].id}/approve`,
+          { method: "POST" }
+        );
         return {
-          out: `Runbook ${rb.id.slice(0, 8)} created (version ${vers[0].id.slice(0, 8)})`,
+          out: `Runbook ${rb.id.slice(0, 8)} created & approved (version ${vers[0].id.slice(0, 8)})`,
           data: { rbId: rb.id, v1Id: vers[0].id },
         };
       });
