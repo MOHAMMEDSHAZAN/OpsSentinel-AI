@@ -82,7 +82,7 @@ export function DashboardPage() {
 
   const deploymentsQuery = useQuery({
     queryKey: ["ov-deployments", orgId],
-    queryFn: () => apiRequest<DeploymentItem[]>(`/organizations/${orgId}/deployments`),
+    queryFn: () => apiRequest<DeploymentItem[]>(`/organizations/${orgId}/delivery/deployments`),
     enabled: Boolean(orgId),
     retry: false,
   });
