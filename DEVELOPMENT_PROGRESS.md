@@ -1,7 +1,7 @@
 # Development Progress — OpsSentinel AI
 
 **Last Updated:** 2026-12-26  
-**Current Phase:** Phase 10 (Final Release Audit, Accuracy Validation, Performance Optimization & `v1.0.0-rc3`) Verified Locally; CI Queued
+**Current Phase:** Phase 11 (Final Product Release, Guided Demo, Frontend Code Splitting & Open-Source Adoption `v1.0.0-rc4`) Verified Locally; CI Queued
 
 ---
 
@@ -9,17 +9,17 @@
 
 | Module | Status | Notes |
 |---|---|---|
-| Phase 0–9: Foundation through Final Integration | VERIFIED | 6-job CI including PostgreSQL 16, Docker Compose & Kind K8s. |
-| Phase 10: Security (`PYSEC-2026-1845` Resolved) | VERIFIED | Upgraded `pytest 9.2.0` + `pytest-asyncio 1.5.0`; `pip-audit` 0 CVEs; CI exception removed. |
-| Phase 10: SLO Endpoint Performance Optimization | VERIFIED | SQL `COUNT`/`CASE` aggregation reduced `/enterprise/slos` p99 from `460.565ms` to `65.731ms`. |
-| Phase 10: Hybrid RCA (30 Scenarios) & 6-Model ML Audit | VERIFIED | 24 held-out + 6 tuning RCA scenarios: `1.0` Top-1/Top-3/MRR; 6 ML models validated on 70/30 chronological split. |
-| Phase 10: Release Acceptance & Launch Docs | VERIFIED | `FINAL_RELEASE_AUDIT.md`, `FINAL_ML_EVALUATION.md`, `FINAL_RCA_EVALUATION.md`, `FINAL_SECURITY_REPORT.md`, `FINAL_PERFORMANCE_REPORT.md`, `USER_QUICK_START.md`, `LAUNCH_STRATEGY.md`. |
+| Phase 0–10: Foundation through Release Audit | VERIFIED | 6-job CI passing (`51914425616`); `PYSEC-2026-1845` resolved. |
+| Phase 11: Frontend Route Code Splitting (Issue #2) | VERIFIED | Initial bundle reduced by 73.1% (`1,064.93 kB` -> `286.09 kB` via `React.lazy` + `Suspense`). |
+| Phase 11: User Onboarding & Flagship Interactive Demo | VERIFIED | `OnboardingPage.tsx` (`/getting-started`) runs 9-stage live backend workflow with real timing. |
+| Phase 11: Read-Only Integration Adapters (Issue #3) | VERIFIED | `GET /enterprise/integrations/status` with SSRF validation and honest unconfigured reporting. |
+| Phase 11: Public Demo Eval, DX & GitHub Presentation | VERIFIED | `scripts/init_demo.py`, `PUBLIC_DEMO_ARCHITECTURE.md`, `PORTFOLIO_CASE_STUDY.md`, PR template, GitHub topics. |
 
 ---
 
 ## Test & Verification Results (2026-12-26)
 - **Backend Lint (`ruff check app tests ../scripts`):** Passed (`0` errors)
-- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **28 passed**, `0` failed, **88% total coverage** (5,029 statements, 605 missed)
-- **Frontend Build (`npm run build`):** Passed (`tsc -b && vite build`)
-- **Frontend Tests (`npm test -- --run`):** **6 passed**, `0` failed (`src/App.test.tsx`)
-- **Playwright Control & 6-Viewport Audit:** Theme toggle & sidebar collapse verified; 0 overflow across `1920x1080`–`390x844`; 18 screenshots verified.
+- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **29 passed**, `0` failed, **88% total coverage**
+- **Frontend Build (`npm run build`):** Passed (`index` chunk `286.09 kB` / `88.13 kB` gzip)
+- **Frontend Tests (`npm test -- --run`):** **6 passed**, `0` failed
+- **Playwright Audit:** Theme toggle, sidebar collapse, 0 overflow across 6 viewports, 19 screenshots verified.

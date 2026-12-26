@@ -1,8 +1,9 @@
 ## Summary
-Describe the changes and which Phase/Module they address.
+Describe the changes and operational problem addressed.
 
-## Checklist
-- [ ] `ruff check app tests` passes with 0 errors
+## Verification Checklist
+- [ ] `ruff check app tests ../scripts` passes with 0 errors
 - [ ] `pytest --cov=app --cov-report=term-missing` passes
 - [ ] `npm run build` and `npm test -- --run` pass
-- [ ] No `.env`, credentials, or raw datasets committed
+- [ ] Multi-tenant RBAC, SSRF, and secret-redaction boundaries preserved
+- [ ] No `.env`, credentials, or local `.db` files committed

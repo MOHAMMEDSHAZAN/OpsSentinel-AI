@@ -11,6 +11,7 @@ from app.api.deps import OrgContext, require_org_permission
 from app.core.rbac import Permission
 from app.core.ssrf import SSRFValidationError
 from app.db.session import get_db
+from app.enterprise.adapters import inspect_readonly_integrations
 from app.enterprise.assistant_and_reports import (
     answer_grounded_question,
     build_executive_summary,
@@ -373,3 +374,11 @@ def list_report_schedules(
     db: Session = Depends(get_db),
 ):
     return db.query(ReportSchedule).filter(ReportSchedule.organization_id == ctx.organization.id).all()
+
+
+@router.get("/integrations/status")
+def list_readonly_integration_status(
+    _: OrgContext = Depends(require_org_permission(Permission.SERVICES_READ)),
+):
+    """Report status of optional read-only external billing and Prometheus remote-read adapters."""
+    return inspect_readonly_integrations()

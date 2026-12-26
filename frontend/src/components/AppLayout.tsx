@@ -64,6 +64,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Command Center",
     items: [
       { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
+      { to: "/getting-started", label: "Getting Started & Demo", icon: Sparkles },
       { to: "/notifications", label: "Notifications", icon: BellRing },
     ],
   },
