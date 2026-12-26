@@ -210,21 +210,49 @@ def generate_root_cause_report(
             contradictory.append("No direct error spans, logs, or metric anomalies observed for this service")
 
         pattern = _classify_error_pattern(svc_logs, svc_err_spans)
+        source_ids = (
+            [f"span:{s.id}" for s in svc_err_spans[:3]]
+            + [f"log:{log_row.id}" for log_row in svc_logs[:3]]
+            + [f"anomaly:{a.id}" for a in svc_anomalies[:3]]
+            + [f"deployment:{d.id}" for d in matching_deps[:2]]
+        )
+        diagnostic_steps = [
+            f"Inspect /logs and /traces for {svc} ({pattern}).",
+            (
+                f"Check upstream impact on {', '.join(upstream_callers)}."
+                if upstream_callers
+                else f"Verify health of {svc}."
+            ),
+        ]
+        if matching_deps:
+            diagnostic_steps.append(f"Compare deployment {matching_deps[-1].commit_sha[:7]} against baseline.")
         candidates.append(
             {
                 "service_name": svc,
                 "score": round(max(0.1, score), 3),
+                "score_semantics": "uncalibrated_heuristic_rank",
                 "error_pattern": pattern,
                 "upstream_callers": upstream_callers,
                 "supporting_evidence": supporting,
                 "contradictory_evidence": contradictory,
-                "evidence_strength": "confirmed_evidence" if (svc_err_spans and svc_logs) else "inferred_relationship",
+                "evidence_source_ids": source_ids,
+                "diagnostic_next_steps": diagnostic_steps,
+                "evidence_strength": (
+                    "confirmed_evidence"
+                    if (svc_err_spans and svc_logs)
+                    else ("insufficient_evidence" if score < 1.5 else "inferred_relationship")
+                ),
             }
         )
 
     candidates.sort(key=lambda c: c["score"], reverse=True)
     top = candidates[0] if candidates else None
-    most_likely = f"{top['service_name']} ({top['error_pattern']})" if top else "Insufficient telemetry evidence"
+    insufficient = not top or top["score"] < 1.5
+    most_likely = (
+        f"{top['service_name']} ({top['error_pattern']})"
+        if (top and not insufficient)
+        else "Insufficient telemetry evidence"
+    )
 
     blast_radius = _bfs_downstream(rev_adj, [top["service_name"]]) if top else affected_services
 
@@ -268,7 +296,7 @@ def generate_root_cause_report(
             f"{len(logs)} error/warning logs, and {len(spans)} trace spans."
         ),
         most_likely_root_cause=most_likely,
-        confidence_label=top["evidence_strength"] if top else "suspected_root_cause",
+        confidence_label="insufficient_evidence" if insufficient else top["evidence_strength"],
         candidates_json=json.dumps(candidates),
         affected_services_json=json.dumps(sorted(candidate_services)),
         blast_radius_json=json.dumps(blast_radius),

@@ -73,6 +73,10 @@ def run_security_scan(
     db: Session = Depends(get_db),
 ):
     """Execute a safe, scoped security scan (secret, SAST, dependency, or container check)."""
+    from app.core.demo_guard import ensure_demo_blocks_external_integrations
+
+    if payload.target_path or payload.image_ref:
+        ensure_demo_blocks_external_integrations("Repository and container scanning")
     t0 = time.perf_counter()
     scan_status = "completed"
     err_msg: str | None = None

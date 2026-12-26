@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 from collections import defaultdict, deque
@@ -12,13 +13,48 @@ from app.core.config import get_settings
 
 
 class SlidingWindowRateLimiter:
-    """In-memory per-IP sliding window rate limiter for public demo mode."""
+    """Per-IP sliding window rate limiter with optional Redis shared state for multi-worker deployments."""
 
     def __init__(self) -> None:
         self._hits: dict[str, deque[float]] = defaultdict(deque)
         self._lock = threading.Lock()
+        self._redis_client = None
+        self._redis_checked = False
+
+    def _get_redis(self):
+        if self._redis_checked:
+            return self._redis_client
+        self._redis_checked = True
+        redis_url = os.getenv("REDIS_URL", "").strip()
+        if not redis_url:
+            return None
+        try:
+            import redis  # type: ignore[import-untyped]
+
+            client = redis.Redis.from_url(redis_url, socket_connect_timeout=0.5, socket_timeout=0.5)
+            client.ping()
+            self._redis_client = client
+        except Exception:
+            self._redis_client = None
+        return self._redis_client
 
     def allow(self, key: str, max_requests: int, window_seconds: int = 60) -> bool:
+        redis_client = self._get_redis()
+        if redis_client is not None:
+            try:
+                now_ms = int(time.time() * 1000)
+                cutoff_ms = now_ms - (window_seconds * 1000)
+                rkey = f"opssentinel:demo_rl:{key}"
+                pipe = redis_client.pipeline()
+                pipe.zremrangebyscore(rkey, 0, cutoff_ms)
+                pipe.zcard(rkey)
+                pipe.zadd(rkey, {f"{now_ms}-{time.monotonic_ns()}": now_ms})
+                pipe.expire(rkey, window_seconds + 5)
+                _, current_count, _, _ = pipe.execute()
+                return int(current_count) < max_requests
+            except Exception:
+                pass
+
         now = time.monotonic()
         cutoff = now - window_seconds
         with self._lock:
@@ -44,4 +80,13 @@ def ensure_demo_allows_external_target(is_demo_target: bool) -> None:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="External network targets are disabled in public demo mode.",
+        )
+
+
+def ensure_demo_blocks_external_integrations(feature_name: str) -> None:
+    """Block configuring or querying external integrations in public demo mode."""
+    if get_settings().is_public_demo:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"{feature_name} cannot be configured or queried in public demo mode.",
         )
