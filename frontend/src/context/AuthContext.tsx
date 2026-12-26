@@ -12,8 +12,10 @@ interface AuthContextValue {
   organizations: Organization[];
   activeOrg: Organization | null;
   isLoading: boolean;
+  isPublicDemo: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, fullName: string, password: string) => Promise<void>;
+  startDemoSession: () => Promise<void>;
   logout: () => Promise<void>;
   selectOrganization: (orgId: string) => void;
   refreshOrganizations: () => Promise<void>;
@@ -28,6 +30,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.getItem("opssentinel_org_id")
   );
   const [isLoading, setIsLoading] = useState(true);
+  const [isPublicDemo, setIsPublicDemo] = useState(false);
 
   const refreshOrganizations = async () => {
     const orgs = await apiRequest<Organization[]>("/organizations");
@@ -43,6 +46,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    const checkDemoMode = async () => {
+      try {
+        const health = await apiRequest<{ public_demo_mode?: boolean }>("/health");
+        setIsPublicDemo(Boolean(health.public_demo_mode));
+      } catch {
+        setIsPublicDemo(false);
+      }
+    };
+    void checkDemoMode();
+
     const init = async () => {
       const { accessToken } = getStoredTokens();
       if (!accessToken) {
@@ -83,6 +96,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await refreshOrganizations();
   };
 
+  const startDemoSession = async () => {
+    const pair = await apiRequest<TokenPair>("/auth/demo-session", {
+      method: "POST",
+    });
+    setStoredTokens(pair.access_token, pair.refresh_token);
+    setUser(pair.user);
+    await refreshOrganizations();
+  };
+
   const logout = async () => {
     const { refreshToken } = getStoredTokens();
     if (refreshToken) {
@@ -115,8 +137,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         organizations,
         activeOrg,
         isLoading,
+        isPublicDemo,
         login,
         register,
+        startDemoSession,
         logout,
         selectOrganization,
         refreshOrganizations,

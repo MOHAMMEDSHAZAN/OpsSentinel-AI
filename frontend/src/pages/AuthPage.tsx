@@ -9,7 +9,7 @@ interface AuthPageProps {
 }
 
 export function AuthPage({ mode }: AuthPageProps) {
-  const { login, register } = useAuth();
+  const { login, register, isPublicDemo, startDemoSession } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
@@ -31,6 +31,21 @@ export function AuthPage({ mode }: AuthPageProps) {
     } catch (err) {
       setError(
         err instanceof ApiError ? err.message : "Authentication failed."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDemoSession = async () => {
+    setError(null);
+    setSubmitting(true);
+    try {
+      await startDemoSession();
+      navigate("/getting-started");
+    } catch (err) {
+      setError(
+        err instanceof ApiError ? err.message : "Could not start demo session."
       );
     } finally {
       setSubmitting(false);
@@ -125,6 +140,22 @@ export function AuthPage({ mode }: AuthPageProps) {
               : "Create Account"}
           </button>
         </form>
+
+        {isPublicDemo && (
+          <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleDemoSession}
+              className="w-full py-2.5 rounded-lg bg-[#38BDF8] hover:bg-sky-300 disabled:opacity-50 text-[#0B1120] font-semibold text-sm"
+            >
+              Try Isolated Public Demo
+            </button>
+            <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
+              Provisions an ephemeral sandbox workspace with synthetic telemetry.
+            </p>
+          </div>
+        )}
 
         <div className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {mode === "login" ? (

@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import {
   Activity,
   Bot,
@@ -55,6 +57,20 @@ const PROBLEMS_SOLVED = [
 ];
 
 export function LandingPage() {
+  const { isPublicDemo, startDemoSession } = useAuth();
+  const navigate = useNavigate();
+  const [startingDemo, setStartingDemo] = useState(false);
+
+  const handleTryDemo = async () => {
+    setStartingDemo(true);
+    try {
+      await startDemoSession();
+      navigate("/getting-started");
+    } finally {
+      setStartingDemo(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#0B1120] text-[#F8FAFC] flex flex-col">
       {/* Top Bar */}
@@ -113,6 +129,16 @@ export function LandingPage() {
               validates release safety, and enforces human-approved recovery workflows.
             </p>
             <div className="flex flex-wrap gap-3">
+              {isPublicDemo && (
+                <button
+                  type="button"
+                  disabled={startingDemo}
+                  onClick={handleTryDemo}
+                  className="px-5 py-2.5 rounded-lg bg-[#34D399] hover:bg-emerald-300 disabled:opacity-50 text-sm font-semibold text-[#0B1120]"
+                >
+                  {startingDemo ? "Provisioning Sandbox..." : "Try Isolated Public Demo"}
+                </button>
+              )}
               <Link
                 to="/register"
                 className="px-5 py-2.5 rounded-lg bg-[#38BDF8] hover:bg-sky-300 text-sm font-semibold text-[#0B1120]"
