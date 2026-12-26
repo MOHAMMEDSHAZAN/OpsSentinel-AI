@@ -310,23 +310,25 @@ def main() -> int:
                 (SCREENSHOTS_DIR / "02-executive-overview.png").read_bytes()
             )
 
-            # 1366x768 laptop overflow check
-            page.set_viewport_size({"width": 1366, "height": 768})
-            page.goto("http://127.0.0.1:4174/dashboard", wait_until="networkidle")
-            page.wait_for_timeout(500)
-            laptop_overflow = page.evaluate(
-                "document.documentElement.scrollWidth > window.innerWidth + 2"
-            )
-            print(f"Laptop 1366x768 overflow: {laptop_overflow}")
+            # Check all 6 responsive viewports for zero horizontal overflow
+            for label, vp in [
+                ("Desktop 1920x1080", {"width": 1920, "height": 1080}),
+                ("Desktop 1440x900", {"width": 1440, "height": 900}),
+                ("Laptop 1366x768", {"width": 1366, "height": 768}),
+                ("Tablet Landscape 1024x768", {"width": 1024, "height": 768}),
+                ("Tablet Portrait 768x1024", {"width": 768, "height": 1024}),
+                ("Mobile 390x844", {"width": 390, "height": 844}),
+            ]:
+                page.set_viewport_size(vp)
+                page.goto("http://127.0.0.1:4174/dashboard", wait_until="networkidle")
+                page.wait_for_timeout(450)
+                ov = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 2")
+                print(f"{label} overflow: {ov}")
 
             # 18 Mobile Layout (390x844)
             page.set_viewport_size({"width": 390, "height": 844})
             page.goto("http://127.0.0.1:4174/dashboard", wait_until="networkidle")
-            page.wait_for_timeout(800)
-            mobile_overflow = page.evaluate(
-                "document.documentElement.scrollWidth > window.innerWidth + 2"
-            )
-            print(f"Mobile 390x844 overflow: {mobile_overflow}")
+            page.wait_for_timeout(700)
             page.screenshot(path=str(SCREENSHOTS_DIR / "18-mobile-layout.png"), full_page=False)
 
             browser.close()

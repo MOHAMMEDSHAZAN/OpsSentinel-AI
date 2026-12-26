@@ -1,5 +1,13 @@
 # Changelog — OpsSentinel AI
 
+## [1.0.0-rc2] - 2026-12-26
+### Added
+- Phase 9 Final Product Integration & Release Validation:
+  - 17-step flagship incident-to-recovery E2E integration test (`backend/tests/test_phase9_e2e_and_coverage.py`, 28 backend tests total).
+  - Ephemeral Kubernetes Kind cluster smoke test job (`k8s-kind-smoke`) in `.github/workflows/ci.yml`.
+  - Data freshness indicator on Executive Overview (`DashboardPage.tsx`) and 6-viewport Playwright verification (`1920x1080` down to `390x844`, 0 overflow) with 18 refreshed screenshots in `docs/screenshots/`.
+  - Reproducible held-out ML & Hybrid RCA evaluation script (`scripts/eval_ml_and_rca.py`) and updated portfolio documentation (`docs/SYSTEM_DESIGN_GUIDE.md`, `docs/PROJECT_DEMO_SCRIPT.md`, `docs/PHASE_9_REPORT.md`).
+
 ## [1.0.0-rc1] - 2026-12-24
 ### Added
 - Phase 8 Production-Oriented Infrastructure Hardening:

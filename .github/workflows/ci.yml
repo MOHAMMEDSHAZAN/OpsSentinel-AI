@@ -133,6 +133,48 @@ jobs:
         if: always()
         run: docker compose down -v
 
+  k8s-kind-smoke:
+    name: Kubernetes (Kind) Manifest & Cluster Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Kubernetes manifests with Kustomize
+        run: kubectl kustomize infrastructure/kubernetes > /dev/null
+      - name: Build backend & frontend images for Kind
+        run: |
+          docker build -t ghcr.io/mohammedshazan/opssentinel-ai-backend:1.0.0-rc1 ./backend
+          docker build -t ghcr.io/mohammedshazan/opssentinel-ai-frontend:1.0.0-rc1 ./frontend
+      - name: Create ephemeral Kind cluster
+        uses: helm/kind-action@v1.12.0
+        with:
+          cluster_name: opssentinel-ci
+      - name: Load images and deploy to Kind
+        run: |
+          kind load docker-image ghcr.io/mohammedshazan/opssentinel-ai-backend:1.0.0-rc1 --name opssentinel-ci
+          kind load docker-image ghcr.io/mohammedshazan/opssentinel-ai-frontend:1.0.0-rc1 --name opssentinel-ci
+          kubectl apply -f infrastructure/kubernetes/namespace.yaml
+          kubectl -n opssentinel-ai create secret generic opssentinel-secrets \
+            --from-literal=SECRET_KEY=ci-ephemeral-k8s-secret-key-at-least-32-chars \
+            --from-literal=DATABASE_URL=sqlite:///tmp/opssentinel_k8s.db \
+            --from-literal=REDIS_URL=redis://localhost:6379/0 \
+            --from-literal=GITHUB_WEBHOOK_SECRET=ci-webhook-secret
+          kubectl apply -k infrastructure/kubernetes/
+          kubectl -n opssentinel-ai rollout status deployment/opssentinel-backend --timeout=180s
+          kubectl -n opssentinel-ai rollout status deployment/opssentinel-frontend --timeout=180s
+      - name: Verify pods and health endpoints via port-forward
+        run: |
+          kubectl -n opssentinel-ai get pods
+          kubectl -n opssentinel-ai port-forward svc/backend 18000:8000 &
+          PF_BE=$!
+          kubectl -n opssentinel-ai port-forward svc/frontend 18080:8080 &
+          PF_FE=$!
+          sleep 5
+          curl -fsS http://127.0.0.1:18000/api/v1/health
+          curl -fsS http://127.0.0.1:18000/api/v1/ready
+          curl -fsS -I http://127.0.0.1:18080/
+          kill $PF_BE $PF_FE || true
+
   security-scan:
     name: Supply Chain & Secret Scanning
     runs-on: ubuntu-latest
