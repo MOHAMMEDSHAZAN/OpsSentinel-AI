@@ -49,6 +49,7 @@ from app.models.observability import (
     TraceSpan,
 )
 from app.models.organization import Organization, OrganizationMember, Role
+from app.models.platform import BackgroundJob, RetentionExecutionHistory, WorkerHeartbeat
 from app.models.reliability import (
     AlertRecord,
     AlertRule,
@@ -79,6 +80,7 @@ __all__ = [
     "AssistantConversation",
     "AssistantMessage",
     "AuditLog",
+    "BackgroundJob",
     "BillingRecord",
     "CanaryExperiment",
     "CircuitBreakerState",
@@ -112,6 +114,7 @@ __all__ = [
     "RecoveryRunbook",
     "RemediationRequest",
     "ReportSchedule",
+    "RetentionExecutionHistory",
     "Role",
     "RootCauseReport",
     "RunbookVersion",
@@ -132,5 +135,6 @@ __all__ = [
     "User",
     "UserSession",
     "WebhookDelivery",
+    "WorkerHeartbeat",
     "WorkflowRunRecord",
 ]

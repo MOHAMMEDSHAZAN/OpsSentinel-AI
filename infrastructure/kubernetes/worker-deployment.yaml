@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opssentinel-worker
+  namespace: opssentinel-ai
+  labels:
+    app: opssentinel-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opssentinel-worker
+  template:
+    metadata:
+      labels:
+        app: opssentinel-worker
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: ghcr.io/mohammedshazan/opssentinel-ai-backend:1.0.0-rc1
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "app.workers.runner"]
+          envFrom:
+            - configMapRef:
+                name: opssentinel-config
+            - secretRef:
+                name: opssentinel-secrets
+          resources:
+            requests:
+              cpu: "150m"
+              memory: "192Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

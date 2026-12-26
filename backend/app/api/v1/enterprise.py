@@ -127,7 +127,15 @@ def get_cost_forecast(
     ctx: OrgContext = Depends(require_org_permission(Permission.SERVICES_READ)),
     db: Session = Depends(get_db),
 ):
-    return forecast_monthly_cost(db, ctx.organization.id)
+    from app.core.cache import enterprise_cache
+
+    return enterprise_cache.get_or_set(
+        ctx.organization.id,
+        "finops",
+        "forecast",
+        lambda: forecast_monthly_cost(db, ctx.organization.id),
+        ttl_seconds=30,
+    )
 
 
 @router.post("/finops/budgets", status_code=status.HTTP_201_CREATED)
@@ -162,10 +170,13 @@ def create_slo(
     ctx: OrgContext = Depends(require_org_permission(Permission.MONITORING_WRITE)),
     db: Session = Depends(get_db),
 ):
+    from app.core.cache import enterprise_cache
+
     slo = ServiceLevelObjective(organization_id=ctx.organization.id, **payload.model_dump())
     db.add(slo)
     db.commit()
     db.refresh(slo)
+    enterprise_cache.invalidate_org(ctx.organization.id, "slo")
     return evaluate_slo(db, slo)
 
 
@@ -174,8 +185,20 @@ def list_slos(
     ctx: OrgContext = Depends(require_org_permission(Permission.MONITORING_READ)),
     db: Session = Depends(get_db),
 ):
-    slos = db.query(ServiceLevelObjective).filter(ServiceLevelObjective.organization_id == ctx.organization.id).all()
-    return [evaluate_slo(db, s) for s in slos]
+    from app.core.cache import enterprise_cache
+
+    return enterprise_cache.get_or_set(
+        ctx.organization.id,
+        "slo",
+        "list",
+        lambda: [
+            evaluate_slo(db, s)
+            for s in db.query(ServiceLevelObjective)
+            .filter(ServiceLevelObjective.organization_id == ctx.organization.id)
+            .all()
+        ],
+        ttl_seconds=20,
+    )
 
 
 @router.post("/slas", status_code=status.HTTP_201_CREATED)

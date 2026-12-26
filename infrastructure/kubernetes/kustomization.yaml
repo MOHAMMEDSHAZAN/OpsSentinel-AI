@@ -5,6 +5,9 @@ resources:
   - namespace.yaml
   - configmap.yaml
   - backend-deployment.yaml
+  - worker-deployment.yaml
   - frontend-deployment.yaml
   - services.yaml
   - hpa.yaml
+  - pdb.yaml
+  - networkpolicy.yaml

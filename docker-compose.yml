@@ -59,6 +59,25 @@ services:
       - internal
       - edge
 
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["python", "-m", "app.workers.runner"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-in-production-opssentinel-ai-secret-key-2026}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-opssentinel}:${POSTGRES_PASSWORD:-opssentinel_dev}@postgres:5432/${POSTGRES_DB:-opssentinel}
+      REDIS_URL: redis://redis:6379/0
+    networks:
+      - internal
+
   frontend:
     build:
       context: ./frontend
