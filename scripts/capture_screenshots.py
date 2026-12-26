@@ -308,6 +308,7 @@ def main() -> int:
                 ("15-slo-management.png", "/slos"),
                 ("16-ai-copilot.png", "/copilot"),
                 ("17-enterprise-reports.png", "/reports"),
+                ("19-guided-demo.png", "/getting-started"),
             ]
 
             for filename, route in pages_to_capture:

@@ -1,5 +1,13 @@
 # Changelog — OpsSentinel AI
 
+## [1.0.0-rc4] - 2026-12-26
+### Added & Improved
+- Phase 11 Final Release, Guided Demo, DX & Open-Source Adoption:
+  - Route-level `React.lazy` + `Suspense` code splitting in `frontend/src/App.tsx`, reducing initial JS bundle size from `1,064.93 kB` to `286.09 kB` (-73.1%).
+  - Guided onboarding & flagship interactive demo page (`frontend/src/pages/OnboardingPage.tsx` at `/getting-started`).
+  - Optional read-only external adapter status endpoint (`GET /api/v1/organizations/{org_id}/enterprise/integrations/status` in `backend/app/enterprise/adapters.py`) with SSRF validation.
+  - Local demo initializer (`scripts/init_demo.py`), public demo architecture evaluation (`docs/PUBLIC_DEMO_ARCHITECTURE.md`), PR template, and portfolio case study (`docs/PORTFOLIO_CASE_STUDY.md`).
+
 ## [1.0.0-rc3] - 2026-12-26
 ### Fixed & Improved
 - Phase 10 Final Release Audit & Optimization:
