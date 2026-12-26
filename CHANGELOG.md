@@ -1,5 +1,13 @@
 # Changelog — OpsSentinel AI
 
+## [1.1.0-phase12] - 2026-12-26
+### Added & Improved
+- Phase 12 Secure Public Demo Deployment & Portfolio Readiness:
+  - `PUBLIC_DEMO_MODE` with isolated ephemeral workspaces (`POST /api/v1/auth/demo-session`), `public-demo-%` orgs, 4 seeded demo services, 15-min access JWTs, and 24-hour `prune_expired_demo_orgs` retention cleanup.
+  - Backend security guards blocking external monitoring targets, outbound webhook notification channels, and non-demo remediation in public demo mode, plus sliding-window per-IP rate limiting (`HTTP 429`).
+  - Frontend **"Try Isolated Public Demo"** entry on `LandingPage.tsx` and `AuthPage.tsx`, `Public Demo Sandbox` topbar badge in `AppLayout.tsx`, fixed `/enterprise/notifications` polling path, and runbook approval step in `OnboardingPage.tsx` (9/9 Flagship E2E steps passing in `1321 ms`).
+  - Free-tier deployment configs (`render.yaml`, `frontend/vercel.json`), CI `PUBLIC_DEMO_MODE=true` smoke validation, `docs/PUBLIC_DEMO_GUIDE.md`, and `docs/PHASE_12_REPORT.md`.
+
 ## [1.0.0-rc4] - 2026-12-26
 ### Added & Improved
 - Phase 11 Final Release, Guided Demo, DX & Open-Source Adoption:

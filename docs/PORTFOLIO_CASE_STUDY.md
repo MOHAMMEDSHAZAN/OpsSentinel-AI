@@ -9,4 +9,4 @@ Modern enterprise engineering teams face fragmented telemetry, noisy alerts, slo
 - **Safety Boundaries:** Production remediation is disabled by default (recommendation-only); active actions require immutable runbooks, SHA-bound dry-run plans, separation-of-duties human approvals, circuit breakers, and an emergency stop.
 
 ## 3. Verified Engineering Outcomes
-- **29+ Backend Tests** (88% coverage) + **6 Frontend Tests** + **30-Scenario Hybrid RCA Evaluation** (1.0 Top-1/Top-3/MRR on controlled scenarios) + **6-Job GitHub Actions CI** (PostgreSQL 16, Docker Compose, Kind Kubernetes, `pip-audit`, Gitleaks, Trivy).
+- **35 Backend Tests** (88% coverage) + **6 Frontend Tests** + **Isolated Public Demo Sandbox (`PUBLIC_DEMO_MODE`)** + **9-Step Flagship Browser E2E (`1321 ms`)** + **30-Scenario Hybrid RCA Evaluation** (1.0 Top-1/Top-3/MRR on controlled scenarios) + **6-Job GitHub Actions CI** (PostgreSQL 16, Docker Compose, Kind Kubernetes, `pip-audit`, Gitleaks, Trivy).

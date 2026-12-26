@@ -1,7 +1,7 @@
 # OpsSentinel AI
 
-[![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
-[![Release candidate](https://img.shields.io/badge/Release_candidate-v1.0.0--rc4-38BDF8.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/pull/1)
+[![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-34D399.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **AI-Powered Enterprise IT Reliability, Incident Management, DevSecOps, FinOps & Safe Remediation Platform**
@@ -9,7 +9,7 @@
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
 **License:** MIT  
-**Development status:** Phases 0–11 implemented on `develop`; stable `v1.0.0` pending release approval.
+**Release status:** Stable `v1.0.0` published on `main`; Phase 12 (`PUBLIC_DEMO_MODE` & free-tier hosting configs) verified on `feature/phase-12-public-demo`.
 
 [Complete User Guide](docs/USER_QUICK_START.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-011) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
 
@@ -172,12 +172,13 @@ See [the complete walkthrough](docs/USER_QUICK_START.md#6-recommended-first-demo
 
 ## Verified Test, Benchmark & ML/RCA Results
 
-### Automated Testing & CI (Phase 11 / PR #1 historical validation)
+### Automated Testing & CI (Phase 12 Local Verification + `v1.0.0` CI)
 - **Backend Lint (`ruff check app tests ../scripts`):** `0` errors
-- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **29 passed, 0 failed**, **88% total coverage**
-- **Frontend Build (`tsc -b && vite build`):** Passed (`index` chunk reduced `-73.1%` from `1,064.93 kB` to `286.09 kB` via `React.lazy`)
+- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **35 passed, 0 failed**, **88% total coverage** (including 6 Phase 12 `PUBLIC_DEMO_MODE` isolation, rate-limit, and retention tests)
+- **Frontend Build (`tsc -b && vite build`):** Passed (`index` chunk `287.82 kB` / `88.55 kB` gzip via `React.lazy`)
 - **Frontend Tests (`vitest --run`):** **6 passed, 0 failed**
-- **GitHub Actions CI (Run `51942398546`):** All **6 / 6 jobs passed** (Backend + Alembic, PostgreSQL 16 Integration, Frontend, Docker Compose Smoke, Kind Kubernetes Cluster Smoke, Supply Chain & Secret Scanning).
+- **Browser E2E & 6-Viewport Audit (Playwright):** 9/9 Flagship E2E steps passed in `1321 ms`, 11 routes rendered, `0` horizontal overflow across `1920x1080` down to `390x844` (screenshots in `docs/screenshots/phase12/`)
+- **GitHub Actions CI (Phase 11 / `v1.0.0` baseline Run `51942398546`):** All **6 / 6 jobs passed** (Backend + Alembic, PostgreSQL 16 Integration, Frontend, Docker Compose Smoke, Kind Kubernetes Cluster Smoke, Supply Chain & Secret Scanning).
 
 ### Performance Benchmarks (`scripts/benchmark.py`, in-process ASGI + SQLite, RSS `217.1 MB`)
 | Endpoint | Mean (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Throughput (req/s) |
@@ -210,9 +211,10 @@ All **12 phases** (numbered 0 through 11) are implemented and documented. Histor
 | 8 | Production-oriented foundations | Alembic, PostgreSQL pooling, Dockerfiles/Compose, Kubernetes, wider CI, security audit, benchmarks and RC1. |
 | 9 | Complete product integration | Premium responsive design, interactive charts/topology, 17-step E2E acceptance, six viewport audit, 18 screenshots, Kind CI and RC2. |
 | 10 | Release validation | Dev dependency advisory resolved, SQL aggregation optimization, expanded six-model benchmark and 30 RCA scenarios, RC3. |
-| 11 | Developer experience & adoption | Guided demo, initializer and setup scripts, optional integration status, lazy-loaded routes, 19 screenshots, portfolio/open-source docs and RC4. |
+| 11 | Developer experience & adoption | Guided demo, initializer and setup scripts, optional integration status, lazy-loaded routes, 19 screenshots, portfolio/open-source docs and `v1.0.0` |
+| 12 | Public demo & portfolio readiness | `PUBLIC_DEMO_MODE`, isolated ephemeral workspaces, per-IP rate limiting, 24h cleanup, Render/Vercel configs (`render.yaml`, `frontend/vercel.json`) — config-ready pending user hosting auth |
 
-**Release tracking:** [develop](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/develop) is the working/default branch; [PR #1](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/pull/1) tracks the proposed stable release. A release candidate is not a published stable release.
+**Release tracking:** [main](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/main) hosts stable [`v1.0.0`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0); `feature/phase-12-public-demo` adds `PUBLIC_DEMO_MODE` and zero-cost hosting manifests.
 
 ## Documentation & Developer Resources
 
@@ -225,7 +227,8 @@ All **12 phases** (numbered 0 through 11) are implemented and documented. Histor
 | [Testing](TESTING.md) | Automated tests and validation strategy |
 | [Deployment](DEPLOYMENT.md) | Container and cluster instructions |
 | [Roadmap](PROJECT_ROADMAP.md) / [Progress](DEVELOPMENT_PROGRESS.md) | All 12 milestones and historical verification |
-| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 11 Report](docs/PHASE_11_REPORT.md) | Release readiness evidence |
+| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 11 Report](docs/PHASE_11_REPORT.md) / [Phase 12 Report](docs/PHASE_12_REPORT.md) | Release & Phase 12 acceptance evidence |
+| [Public Demo Guide](docs/PUBLIC_DEMO_GUIDE.md) | `PUBLIC_DEMO_MODE` security boundaries & Render/Neon/Vercel deployment |
 | [ML Evaluation](docs/FINAL_ML_EVALUATION.md) | Synthetic experiments, methodology and limitations |
 | [Case Study](docs/PORTFOLIO_CASE_STUDY.md) | Portfolio narrative and engineering tradeoffs |
 | [Known Limitations](docs/KNOWN_LIMITATIONS.md) | Unsupported and unverified capabilities |
