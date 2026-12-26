@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ops-bg-main: #f8fafc;
+  --ops-bg-sidebar: #ffffff;
+  --ops-bg-card: #ffffff;
+  --ops-bg-elevated: #f1f5f9;
+  --ops-border: #e2e8f0;
+  --ops-text-primary: #0f172a;
+  --ops-text-secondary: #475569;
+  --ops-text-muted: #64748b;
+  --ops-accent: #0284c7;
+}
+
+.dark {
+  --ops-bg-main: #0b1120;
+  --ops-bg-sidebar: #0e1628;
+  --ops-bg-card: #111c2e;
+  --ops-bg-elevated: #172539;
+  --ops-border: #263449;
+  --ops-text-primary: #f8fafc;
+  --ops-text-secondary: #cbd5e1;
+  --ops-text-muted: #94a3b8;
+  --ops-accent: #38bdf8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ops-bg-main);
+    color: var(--ops-text-primary);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ops-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ops-card {
+    background-color: var(--ops-bg-card);
+    border: 1px solid var(--ops-border);
+    @apply rounded-xl shadow-sm;
+  }
+
+  .ops-elevated {
+    background-color: var(--ops-bg-elevated);
+    border: 1px solid var(--ops-border);
+    @apply rounded-lg;
+  }
+
+  .ops-input {
+    background-color: var(--ops-bg-elevated);
+    border: 1px solid var(--ops-border);
+    color: var(--ops-text-primary);
+    @apply rounded-lg px-3 py-2 text-sm transition-colors placeholder:text-slate-400 focus:border-sky-400 focus:outline-none;
+  }
+
+  .ops-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-3.5 py-2 text-sm font-medium text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .ops-btn-secondary {
+    background-color: var(--ops-bg-elevated);
+    border: 1px solid var(--ops-border);
+    color: var(--ops-text-primary);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:border-sky-500/60 disabled:opacity-50;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
