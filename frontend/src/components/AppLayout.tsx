@@ -116,6 +116,7 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/runbooks", label: "Runbook Library", icon: BookMarked },
       { to: "/finops", label: "Cloud FinOps", icon: Cloud },
       { to: "/slos", label: "SLO/SLA Management", icon: Gauge },
+      { to: "/system-health", label: "System Health", icon: Activity },
       { to: "/copilot", label: "AI Operations Copilot", icon: Bot },
       { to: "/reports", label: "Enterprise Reports", icon: FileSpreadsheet },
     ],

@@ -38,6 +38,7 @@ const SbomPage = lazy(() => import("./pages/SbomPage").then((m) => ({ default: m
 const SecurityPage = lazy(() => import("./pages/SecurityPage").then((m) => ({ default: m.SecurityPage })));
 const ServicesPage = lazy(() => import("./pages/ServicesPage").then((m) => ({ default: m.ServicesPage })));
 const SloPage = lazy(() => import("./pages/SloPage").then((m) => ({ default: m.SloPage })));
+const SystemHealthPage = lazy(() => import("./pages/SystemHealthPage").then((m) => ({ default: m.SystemHealthPage })));
 const TestReliabilityPage = lazy(() => import("./pages/TestReliabilityPage").then((m) => ({ default: m.TestReliabilityPage })));
 const TracesPage = lazy(() => import("./pages/TracesPage").then((m) => ({ default: m.TracesPage })));
 
@@ -117,6 +118,7 @@ export function App() {
                 <Route path="/remediation" element={<RemediationPage />} />
                 <Route path="/finops" element={<FinOpsPage />} />
                 <Route path="/slos" element={<SloPage />} />
+                <Route path="/system-health" element={<SystemHealthPage />} />
                 <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/copilot" element={<CopilotPage />} />
                 <Route path="/reports" element={<ReportsPage />} />
