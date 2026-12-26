@@ -72,6 +72,9 @@ def create_github_integration(
     ctx: OrgContext = Depends(require_org_permission(Permission.ORG_MANAGE)),
     db: Session = Depends(get_db),
 ):
+    from app.core.demo_guard import ensure_demo_blocks_external_integrations
+
+    ensure_demo_blocks_external_integrations("GitHub integration")
     integration = GitHubIntegration(
         organization_id=ctx.organization.id,
         installation_name=payload.installation_name.strip(),

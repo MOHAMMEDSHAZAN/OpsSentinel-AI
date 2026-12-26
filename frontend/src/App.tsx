@@ -21,6 +21,7 @@ const FinOpsPage = lazy(() => import("./pages/FinOpsPage").then((m) => ({ defaul
 const GitHubPage = lazy(() => import("./pages/GitHubPage").then((m) => ({ default: m.GitHubPage })));
 const IncidentsPage = lazy(() => import("./pages/IncidentsPage").then((m) => ({ default: m.IncidentsPage })));
 const InfrastructurePage = lazy(() => import("./pages/InfrastructurePage").then((m) => ({ default: m.InfrastructurePage })));
+const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage").then((m) => ({ default: m.IntegrationsPage })));
 const KnowledgeBasePage = lazy(() => import("./pages/KnowledgeBasePage").then((m) => ({ default: m.KnowledgeBasePage })));
 const LogsPage = lazy(() => import("./pages/LogsPage").then((m) => ({ default: m.LogsPage })));
 const MembersPage = lazy(() => import("./pages/MembersPage").then((m) => ({ default: m.MembersPage })));
@@ -98,6 +99,7 @@ export function App() {
                 <Route path="/traces" element={<TracesPage />} />
                 <Route path="/dependencies" element={<DependenciesPage />} />
                 <Route path="/infrastructure" element={<InfrastructurePage />} />
+                <Route path="/integrations" element={<IntegrationsPage />} />
                 <Route path="/anomalies" element={<AnomaliesPage />} />
                 <Route path="/ml-models" element={<ModelTrainingPage />} />
                 <Route path="/alerts" element={<AlertsPage />} />

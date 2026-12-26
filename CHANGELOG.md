@@ -1,5 +1,14 @@
 # Changelog — OpsSentinel AI
 
+## [1.2.0-phase13] - 2026-12-26
+### Added & Improved
+- Phase 13 Real-World Integrations, Advanced Observability & Explainable Operational Intelligence:
+  - Alembic migration `c7a1f3d90e12` adding `integration_configs`, `integration_check_history`, and `deployment_anomaly_correlations`.
+  - OpenTelemetry Collector config (`infrastructure/otel/otel-collector-config.yaml`) and OTLP-compatible metrics/logs/traces ingestion (`backend/app/integrations/otel_ingest.py`) with secret redaction and `"instrumented_otel"` provenance.
+  - Authorized read-only Prometheus connector (`backend/app/integrations/prometheus_connector.py`) with 9 allowlisted PromQL templates and SSRF protection, plus read-only PostgreSQL aggregate observability (`backend/app/integrations/postgres_connector.py`).
+  - Temporal deployment-to-anomaly correlation (`backend/app/integrations/github_correlation.py`), UTC-normalized Unified Operational Timeline (`backend/app/incidents/timeline.py`), explainable Hybrid RCA enhancements (`evidence_source_ids`, `insufficient_evidence` guard), and Grounded Copilot integration awareness.
+  - Integration Health Center UI (`frontend/src/pages/IntegrationsPage.tsx` at `/integrations`) and expanded noisy/drifting 180-sample ML benchmark (`scripts/eval_ml_and_rca.py`).
+
 ## [1.1.0-phase12] - 2026-12-26
 ### Added & Improved
 - Phase 12 Secure Public Demo Deployment & Portfolio Readiness:

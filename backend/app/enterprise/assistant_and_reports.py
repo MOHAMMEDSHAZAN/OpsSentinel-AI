@@ -162,6 +162,39 @@ def answer_grounded_question(
                 + "\n".join(f"- {d.service_name} {d.release_version} ({d.status}, id={d.id})" for d in deps)
             )
             evidence.extend({"type": "deployment", "id": d.id} for d in deps)
+        from app.models.integration import DeploymentAnomalyCorrelation
+
+        corrs = (
+            db.query(DeploymentAnomalyCorrelation)
+            .filter(DeploymentAnomalyCorrelation.organization_id == organization_id)
+            .order_by(DeploymentAnomalyCorrelation.created_at.desc())
+            .limit(3)
+            .all()
+        )
+        if corrs:
+            sections.append(
+                "Deployment Temporal Correlations (not proven causation):\n"
+                + "\n".join(f"- {c.evidence_summary} (score={c.correlation_score})" for c in corrs)
+            )
+            evidence.extend({"type": "deployment_correlation", "id": c.id} for c in corrs)
+
+    if any(k in q_lower for k in ("database", "postgres", "db", "connection", "integration", "prometheus", "otel")):
+        from app.models.integration import IntegrationConfig
+
+        ints = (
+            db.query(IntegrationConfig)
+            .filter(IntegrationConfig.organization_id == organization_id)
+            .all()
+        )
+        if ints:
+            sections.append(
+                "Configured Integrations:\n"
+                + "\n".join(
+                    f"- {i.display_name} ({i.provider}): status={i.status}, last_error={i.last_error or 'none'}"
+                    for i in ints
+                )
+            )
+            evidence.extend({"type": "integration", "id": i.id} for i in ints)
 
     if any(k in q_lower for k in ("runbook", "recover")):
         rbs = db.query(RecoveryRunbook).filter(RecoveryRunbook.organization_id == organization_id).limit(5).all()

@@ -9,7 +9,7 @@
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
 **License:** MIT  
-**Release status:** Stable `v1.0.0` published on `main`; Phase 12 (`PUBLIC_DEMO_MODE` & free-tier hosting configs) verified on `feature/phase-12-public-demo`.
+**Release status:** Stable `v1.0.0` published on `main` (PR #4 Phase 12 merged); Phase 13 (`feature/phase-13-real-world-integrations`) adds OTLP ingestion, Prometheus/PostgreSQL connectors, unified timeline, and Integration Health Center.
 
 [Complete User Guide](docs/USER_QUICK_START.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-011) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
 
@@ -172,13 +172,13 @@ See [the complete walkthrough](docs/USER_QUICK_START.md#6-recommended-first-demo
 
 ## Verified Test, Benchmark & ML/RCA Results
 
-### Automated Testing & CI (Phase 12 Local Verification + `v1.0.0` CI)
+### Automated Testing & CI (Phase 13 Local Verification + Phase 12 `main` CI)
 - **Backend Lint (`ruff check app tests ../scripts`):** `0` errors
-- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **35 passed, 0 failed**, **88% total coverage** (including 6 Phase 12 `PUBLIC_DEMO_MODE` isolation, rate-limit, and retention tests)
-- **Frontend Build (`tsc -b && vite build`):** Passed (`index` chunk `287.82 kB` / `88.55 kB` gzip via `React.lazy`)
+- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **39 passed, 0 failed**, **87% total coverage** (including Phase 12 `PUBLIC_DEMO_MODE` & Phase 13 OTLP/Prometheus/PostgreSQL/Timeline tests)
+- **Frontend Build (`tsc -b && vite build`):** Passed (`IntegrationsPage` chunk `8.67 kB`, initial `index` chunk `288.49 kB` / `88.70 kB` gzip via `React.lazy`)
 - **Frontend Tests (`vitest --run`):** **6 passed, 0 failed**
-- **Browser E2E & 6-Viewport Audit (Playwright):** 9/9 Flagship E2E steps passed in `1321 ms`, 11 routes rendered, `0` horizontal overflow across `1920x1080` down to `390x844` (screenshots in `docs/screenshots/phase12/`)
-- **GitHub Actions CI (Phase 11 / `v1.0.0` baseline Run `51942398546`):** All **6 / 6 jobs passed** (Backend + Alembic, PostgreSQL 16 Integration, Frontend, Docker Compose Smoke, Kind Kubernetes Cluster Smoke, Supply Chain & Secret Scanning).
+- **Browser E2E & 6-Viewport Audit (Playwright):** 9/9 Flagship E2E steps passed in `1627.4 ms`, `/integrations` verified (`0` console/page errors), `0` horizontal overflow across `1920x1080` down to `390x844` (screenshots in `docs/screenshots/phase12/` and `docs/screenshots/phase13/`)
+- **GitHub Actions CI (Phase 12 PR #4 Run `51972276870`):** All **6 / 6 jobs passed** (Backend + Alembic, PostgreSQL 16 Integration, Frontend, Docker Compose Smoke, Kind Kubernetes Cluster Smoke, Supply Chain & Secret Scanning).
 
 ### Performance Benchmarks (`scripts/benchmark.py`, in-process ASGI + SQLite, RSS `217.1 MB`)
 | Endpoint | Mean (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Throughput (req/s) |
@@ -212,7 +212,8 @@ All **12 phases** (numbered 0 through 11) are implemented and documented. Histor
 | 9 | Complete product integration | Premium responsive design, interactive charts/topology, 17-step E2E acceptance, six viewport audit, 18 screenshots, Kind CI and RC2. |
 | 10 | Release validation | Dev dependency advisory resolved, SQL aggregation optimization, expanded six-model benchmark and 30 RCA scenarios, RC3. |
 | 11 | Developer experience & adoption | Guided demo, initializer and setup scripts, optional integration status, lazy-loaded routes, 19 screenshots, portfolio/open-source docs and `v1.0.0` |
-| 12 | Public demo & portfolio readiness | `PUBLIC_DEMO_MODE`, isolated ephemeral workspaces, per-IP rate limiting, 24h cleanup, Render/Vercel configs (`render.yaml`, `frontend/vercel.json`) — config-ready pending user hosting auth |
+| 12 | Public demo & portfolio readiness | `PUBLIC_DEMO_MODE`, isolated ephemeral workspaces, per-IP rate limiting, 24h cleanup, Render/Vercel configs (`render.yaml`, `frontend/vercel.json`) — merged in PR #4 |
+| 13 | Real-world integrations & explainability | OTLP ingestion (`otel-collector-config.yaml`), read-only Prometheus/PostgreSQL connectors, unified timeline, Integration Health Center (`/integrations`), noisy ML benchmark |
 
 **Release tracking:** [main](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/main) hosts stable [`v1.0.0`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0); `feature/phase-12-public-demo` adds `PUBLIC_DEMO_MODE` and zero-cost hosting manifests.
 
@@ -227,7 +228,8 @@ All **12 phases** (numbered 0 through 11) are implemented and documented. Histor
 | [Testing](TESTING.md) | Automated tests and validation strategy |
 | [Deployment](DEPLOYMENT.md) | Container and cluster instructions |
 | [Roadmap](PROJECT_ROADMAP.md) / [Progress](DEVELOPMENT_PROGRESS.md) | All 12 milestones and historical verification |
-| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 11 Report](docs/PHASE_11_REPORT.md) / [Phase 12 Report](docs/PHASE_12_REPORT.md) | Release & Phase 12 acceptance evidence |
+| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 12 Report](docs/PHASE_12_REPORT.md) / [Phase 13 Report](docs/PHASE_13_REPORT.md) | Release, Phase 12 & Phase 13 acceptance evidence |
+| [Integration Guide](docs/INTEGRATION_GUIDE.md) / [ML Benchmark](docs/ML_BENCHMARK_REPORT.md) | OTLP, Prometheus, PostgreSQL setup & noisy/drifting ML benchmark |
 | [Public Demo Guide](docs/PUBLIC_DEMO_GUIDE.md) | `PUBLIC_DEMO_MODE` security boundaries & Render/Neon/Vercel deployment |
 | [ML Evaluation](docs/FINAL_ML_EVALUATION.md) | Synthetic experiments, methodology and limitations |
 | [Case Study](docs/PORTFOLIO_CASE_STUDY.md) | Portfolio narrative and engineering tradeoffs |

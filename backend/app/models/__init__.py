@@ -36,6 +36,11 @@ from app.models.enterprise import (
     ServiceLevelAgreement,
     ServiceLevelObjective,
 )
+from app.models.integration import (
+    DeploymentAnomalyCorrelation,
+    IntegrationCheckHistory,
+    IntegrationConfig,
+)
 from app.models.observability import (
     InfrastructureHost,
     LogEntry,
@@ -81,6 +86,7 @@ __all__ = [
     "CloudResource",
     "ConnectedRepository",
     "Deployment",
+    "DeploymentAnomalyCorrelation",
     "DeploymentApproval",
     "DeploymentRiskAssessment",
     "EmergencyStopState",
@@ -93,6 +99,8 @@ __all__ = [
     "IncidentEvent",
     "IncidentKnowledgeEntry",
     "InfrastructureHost",
+    "IntegrationCheckHistory",
+    "IntegrationConfig",
     "LogEntry",
     "MetricPoint",
     "MonitoringTarget",
