@@ -156,12 +156,18 @@ jobs:
           kubectl apply -f infrastructure/kubernetes/namespace.yaml
           kubectl -n opssentinel-ai create secret generic opssentinel-secrets \
             --from-literal=SECRET_KEY=ci-ephemeral-k8s-secret-key-at-least-32-chars \
-            --from-literal=DATABASE_URL=sqlite:///tmp/opssentinel_k8s.db \
+            --from-literal=DATABASE_URL=sqlite:////tmp/opssentinel_k8s.db \
             --from-literal=REDIS_URL=redis://localhost:6379/0 \
             --from-literal=GITHUB_WEBHOOK_SECRET=ci-webhook-secret
           kubectl apply -k infrastructure/kubernetes/
           kubectl -n opssentinel-ai rollout status deployment/opssentinel-backend --timeout=180s
           kubectl -n opssentinel-ai rollout status deployment/opssentinel-frontend --timeout=180s
+      - name: Debug Kind pods on failure
+        if: failure()
+        run: |
+          kubectl -n opssentinel-ai get pods -o wide
+          kubectl -n opssentinel-ai describe pods
+          kubectl -n opssentinel-ai logs -l app=opssentinel-backend --tail=60 || true
       - name: Verify pods and health endpoints via port-forward
         run: |
           kubectl -n opssentinel-ai get pods
