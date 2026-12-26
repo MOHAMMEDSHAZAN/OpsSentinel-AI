@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 
 from app.models.enterprise import ServiceLevelAgreement, ServiceLevelObjective
@@ -13,6 +14,7 @@ from app.models.observability import MetricPoint
 def evaluate_slo(db: Session, slo: ServiceLevelObjective) -> dict:
     """Calculate SLI, remaining error budget, and compliance from real MetricPoint records.
 
+    Uses SQL-side COUNT/CASE aggregation to avoid loading full ORM rows.
     Never interprets missing telemetry as 100% availability.
     """
     since = datetime.now(UTC) - timedelta(days=slo.window_days)
@@ -20,18 +22,31 @@ def evaluate_slo(db: Session, slo: ServiceLevelObjective) -> dict:
     if slo.sli_type == "error_rate":
         metric_name = "http_error_rate"
 
-    points = (
-        db.query(MetricPoint)
+    if slo.sli_type == "availability":
+        good_expr = case((MetricPoint.value >= 100.0, 1), else_=0)
+    elif slo.sli_type == "error_rate":
+        good_expr = case((MetricPoint.value == 0.0, 1), else_=0)
+    else:
+        thresh = slo.latency_threshold_ms or 500.0
+        good_expr = case((MetricPoint.value <= thresh, 1), else_=0)
+
+    row = (
+        db.query(
+            func.count(MetricPoint.id),
+            func.coalesce(func.sum(good_expr), 0),
+        )
         .filter(
             MetricPoint.organization_id == slo.organization_id,
             MetricPoint.service_name == slo.service_name,
             MetricPoint.metric_name == metric_name,
             MetricPoint.recorded_at >= since,
         )
-        .all()
+        .one()
     )
+    total = int(row[0] or 0)
+    good = int(row[1] or 0)
 
-    if not points:
+    if total == 0:
         return {
             "slo_id": slo.id,
             "name": slo.name,
@@ -47,15 +62,6 @@ def evaluate_slo(db: Session, slo: ServiceLevelObjective) -> dict:
             "burn_rate": None,
             "is_compliant": None,
         }
-
-    total = len(points)
-    if slo.sli_type == "availability":
-        good = sum(1 for p in points if p.value >= 100.0)
-    elif slo.sli_type == "error_rate":
-        good = sum(1 for p in points if p.value == 0.0)
-    else:
-        thresh = slo.latency_threshold_ms or 500.0
-        good = sum(1 for p in points if p.value <= thresh)
 
     current_sli = round((good / total) * 100.0, 4)
     allowed_error_pct = max(1e-6, 100.0 - slo.target_percentage)

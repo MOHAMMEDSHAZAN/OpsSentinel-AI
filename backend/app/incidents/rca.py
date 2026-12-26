@@ -10,6 +10,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sqlalchemy.orm import Session
 
+from app.models.deployment import Deployment
 from app.models.observability import LogEntry, ServiceDependency, TraceSpan
 from app.models.reliability import (
     AnomalyRecord,
@@ -139,6 +140,14 @@ def generate_root_cause_report(
         .order_by(TraceSpan.started_at.asc())
         .all()
     )
+    recent_deployments = (
+        db.query(Deployment)
+        .filter(
+            Deployment.organization_id == organization_id,
+            Deployment.deployed_at >= window_start - timedelta(minutes=45),
+        )
+        .all()
+    )
 
     candidate_services = (
         set(affected_services) | {a.service_name for a in anomalies} | {s.service_name for s in spans if s.is_error}
@@ -184,6 +193,21 @@ def generate_root_cause_report(
             contradictory.append(
                 f"Downstream dependency {', '.join(downstream_failing)} is also failing (possible propagation)"
             )
+        matching_deps = [d for d in recent_deployments if d.service_name == svc]
+        if matching_deps:
+            dep_boost = (
+                2.0
+                if any(d.status.lower() in ("failed", "rollback recommended") for d in matching_deps)
+                else 1.0
+            )
+            score += dep_boost
+            dep_sha = matching_deps[-1].commit_sha[:7]
+            supporting.append(
+                f"Recent deployment on {svc} (status={matching_deps[-1].status}, sha={dep_sha})"
+            )
+        if not (svc_err_spans or svc_slow_spans or svc_logs or svc_anomalies):
+            score -= 1.0
+            contradictory.append("No direct error spans, logs, or metric anomalies observed for this service")
 
         pattern = _classify_error_pattern(svc_logs, svc_err_spans)
         candidates.append(

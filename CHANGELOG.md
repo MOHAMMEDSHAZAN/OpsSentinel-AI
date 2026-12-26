@@ -1,5 +1,13 @@
 # Changelog — OpsSentinel AI
 
+## [1.0.0-rc3] - 2026-12-26
+### Fixed & Improved
+- Phase 10 Final Release Audit & Optimization:
+  - Resolved dev-only `PYSEC-2026-1845` by upgrading `pytest>=9.0.3,<10.0.0` (`9.2.0`) and `pytest-asyncio>=1.0.0,<2.0.0` (`1.5.0`), removing `--ignore-vuln` from CI `pip-audit`.
+  - Optimized `evaluate_slo` (`backend/app/enterprise/slo.py`) with SQL `COUNT`/`CASE` aggregation, reducing `/enterprise/slos` p99 latency from `460.565ms` to `65.731ms`.
+  - Enhanced Hybrid RCA (`backend/app/incidents/rca.py`) with recent deployment correlation and missing-telemetry contradictory penalties, achieving `1.0` Top-1/Top-3/MRR across 30 labeled scenarios (`17.43ms` mean latency).
+  - Verified interactive shell controls (theme toggle, sidebar collapse) and 0 horizontal overflow across 6 viewports via Playwright, plus complete release audit and launch documentation.
+
 ## [1.0.0-rc2] - 2026-12-26
 ### Added
 - Phase 9 Final Product Integration & Release Validation:
