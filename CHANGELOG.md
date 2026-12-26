@@ -1,5 +1,13 @@
 # Changelog — OpsSentinel AI
 
+## [1.3.0-phase14] - 2026-12-26
+### Added & Improved
+- Phase 14 Enterprise Scalability, Performance Engineering, Infrastructure Resilience & Production Hardening:
+  - Alembic migration `d4f8a21b9c34` adding `background_jobs`, `worker_heartbeats`, `retention_execution_history`, and 5 composite tenant-scoped indexes across `metrics`, `logs`, `trace_spans`, `anomalies`, and `incidents`.
+  - Distributed background worker engine (`backend/app/workers/queue.py`, `runner.py`) with idempotency keys, exponential backoff retries, `dead_letter` handling, stale job recovery, and graceful shutdown.
+  - Tenant-scoped Redis caching layer (`backend/app/core/cache.py`) with stampede protection and hit/miss telemetry; fail-closed `REQUIRE_SHARED_DEMO_STATE` and `TRUST_PROXY_HEADERS` guards.
+  - Self-observability API (`backend/app/api/v1/platform.py`), System Health & Performance Center UI (`frontend/src/pages/SystemHealthPage.tsx` at `/system-health`), backup/restore verification (`scripts/backup_and_restore.py`), concurrent load test (`scripts/load_test.py`), and Kubernetes worker/PDB/NetworkPolicy manifests.
+
 ## [1.2.0-phase13] - 2026-12-26
 ### Added & Improved
 - Phase 13 Real-World Integrations, Advanced Observability & Explainable Operational Intelligence:

@@ -9,7 +9,7 @@
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
 **License:** MIT  
-**Release status:** Stable `v1.0.0` published on `main` (PR #4 Phase 12 merged); Phase 13 (`feature/phase-13-real-world-integrations`) adds OTLP ingestion, Prometheus/PostgreSQL connectors, unified timeline, and Integration Health Center.
+**Release status:** Stable `v1.0.0` published on `main` (PR #4 & PR #5 merged); Phase 14 (`feature/phase-14-production-hardening`) adds distributed workers, Redis caching, composite DB indexes, backup/restore, load tests, and System Health Center (`/system-health`).
 
 [Complete User Guide](docs/USER_QUICK_START.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-011) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
 
@@ -172,13 +172,14 @@ See [the complete walkthrough](docs/USER_QUICK_START.md#6-recommended-first-demo
 
 ## Verified Test, Benchmark & ML/RCA Results
 
-### Automated Testing & CI (Phase 13 Local Verification + Phase 12 `main` CI)
+### Automated Testing & CI (Phase 14 Local Verification + Phase 13 `main` CI)
 - **Backend Lint (`ruff check app tests ../scripts`):** `0` errors
-- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **39 passed, 0 failed**, **87% total coverage** (including Phase 12 `PUBLIC_DEMO_MODE` & Phase 13 OTLP/Prometheus/PostgreSQL/Timeline tests)
-- **Frontend Build (`tsc -b && vite build`):** Passed (`IntegrationsPage` chunk `8.67 kB`, initial `index` chunk `288.49 kB` / `88.70 kB` gzip via `React.lazy`)
+- **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **43 passed, 0 failed**, **87% total coverage** (including Phase 14 worker queue, retry/DLQ, cache isolation, fail-closed rate limit, and backup/restore tests)
+- **Frontend Build (`tsc -b && vite build`):** Passed (`SystemHealthPage` chunk `10.00 kB`, initial `index` chunk `288.77 kB` / `88.75 kB` gzip via `React.lazy`)
 - **Frontend Tests (`vitest --run`):** **6 passed, 0 failed**
-- **Browser E2E & 6-Viewport Audit (Playwright):** 9/9 Flagship E2E steps passed in `1627.4 ms`, `/integrations` verified (`0` console/page errors), `0` horizontal overflow across `1920x1080` down to `390x844` (screenshots in `docs/screenshots/phase12/` and `docs/screenshots/phase13/`)
-- **GitHub Actions CI (Phase 12 PR #4 Run `51972276870`):** All **6 / 6 jobs passed** (Backend + Alembic, PostgreSQL 16 Integration, Frontend, Docker Compose Smoke, Kind Kubernetes Cluster Smoke, Supply Chain & Secret Scanning).
+- **Concurrent Load Test (`scripts/load_test.py`):** `117.49` req/s (`c=4`, `p99=72.98 ms`) and `122.25` req/s (`c=8`, `p99=89.40 ms`), `0.0` error rate, `212.23 MB` RSS
+- **Browser E2E & 6-Viewport Audit (Playwright):** 9/9 Flagship E2E (`2598.5 ms`), `/system-health` live job enqueue + execution verified (`0` console/page errors), `0` horizontal overflow across `1920x1080` down to `390x844` (screenshots in `docs/screenshots/phase14/`)
+- **GitHub Actions CI (Phase 13 PR #5 Run `51976209739`):** All **6 / 6 jobs passed** (Backend + Alembic, PostgreSQL 16 Integration, Frontend, Docker Compose Smoke, Kind Kubernetes Cluster Smoke, Supply Chain & Secret Scanning).
 
 ### Performance Benchmarks (`scripts/benchmark.py`, in-process ASGI + SQLite, RSS `217.1 MB`)
 | Endpoint | Mean (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Throughput (req/s) |
@@ -213,7 +214,8 @@ All **12 phases** (numbered 0 through 11) are implemented and documented. Histor
 | 10 | Release validation | Dev dependency advisory resolved, SQL aggregation optimization, expanded six-model benchmark and 30 RCA scenarios, RC3. |
 | 11 | Developer experience & adoption | Guided demo, initializer and setup scripts, optional integration status, lazy-loaded routes, 19 screenshots, portfolio/open-source docs and `v1.0.0` |
 | 12 | Public demo & portfolio readiness | `PUBLIC_DEMO_MODE`, isolated ephemeral workspaces, per-IP rate limiting, 24h cleanup, Render/Vercel configs (`render.yaml`, `frontend/vercel.json`) — merged in PR #4 |
-| 13 | Real-world integrations & explainability | OTLP ingestion (`otel-collector-config.yaml`), read-only Prometheus/PostgreSQL connectors, unified timeline, Integration Health Center (`/integrations`), noisy ML benchmark |
+| 13 | Real-world integrations & explainability | OTLP ingestion (`otel-collector-config.yaml`), read-only Prometheus/PostgreSQL connectors, unified timeline, Integration Health Center (`/integrations`), noisy ML benchmark — merged in PR #5 |
+| 14 | Enterprise scalability & hardening | Distributed worker queue, Redis caching, composite DB indexes (`d4f8a21b9c34`), backup/restore, load tests, K8s worker/PDB/NetworkPolicy, System Health Center (`/system-health`) |
 
 **Release tracking:** [main](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/main) hosts stable [`v1.0.0`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0); `feature/phase-12-public-demo` adds `PUBLIC_DEMO_MODE` and zero-cost hosting manifests.
 
@@ -228,7 +230,8 @@ All **12 phases** (numbered 0 through 11) are implemented and documented. Histor
 | [Testing](TESTING.md) | Automated tests and validation strategy |
 | [Deployment](DEPLOYMENT.md) | Container and cluster instructions |
 | [Roadmap](PROJECT_ROADMAP.md) / [Progress](DEVELOPMENT_PROGRESS.md) | All 12 milestones and historical verification |
-| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 12 Report](docs/PHASE_12_REPORT.md) / [Phase 13 Report](docs/PHASE_13_REPORT.md) | Release, Phase 12 & Phase 13 acceptance evidence |
+| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 13 Report](docs/PHASE_13_REPORT.md) / [Phase 14 Report](docs/PHASE_14_REPORT.md) | Release, Phase 13 & Phase 14 acceptance evidence |
+| [Worker Architecture](docs/BACKGROUND_WORKER_ARCHITECTURE.md) / [Performance Benchmarks](docs/PERFORMANCE_BENCHMARKS.md) | Background workers, DB indexes, backups & load benchmarks |
 | [Integration Guide](docs/INTEGRATION_GUIDE.md) / [ML Benchmark](docs/ML_BENCHMARK_REPORT.md) | OTLP, Prometheus, PostgreSQL setup & noisy/drifting ML benchmark |
 | [Public Demo Guide](docs/PUBLIC_DEMO_GUIDE.md) | `PUBLIC_DEMO_MODE` security boundaries & Render/Neon/Vercel deployment |
 | [ML Evaluation](docs/FINAL_ML_EVALUATION.md) | Synthetic experiments, methodology and limitations |
