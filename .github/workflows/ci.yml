@@ -155,10 +155,10 @@ jobs:
           kind load docker-image ghcr.io/mohammedshazan/opssentinel-ai-frontend:1.0.0-rc1 --name opssentinel-ci
           kubectl apply -f infrastructure/kubernetes/namespace.yaml
           kubectl -n opssentinel-ai create secret generic opssentinel-secrets \
-            --from-literal=SECRET_KEY=ci-ephemeral-k8s-secret-key-at-least-32-chars \
+            --from-literal=SECRET_KEY="$(openssl rand -hex 24)" \
             --from-literal=DATABASE_URL=sqlite:////tmp/opssentinel_k8s.db \
             --from-literal=REDIS_URL=redis://localhost:6379/0 \
-            --from-literal=GITHUB_WEBHOOK_SECRET=ci-webhook-secret
+            --from-literal=GITHUB_WEBHOOK_SECRET="$(openssl rand -hex 16)"
           kubectl apply -k infrastructure/kubernetes/
           kubectl -n opssentinel-ai rollout status deployment/opssentinel-backend --timeout=180s
           kubectl -n opssentinel-ai rollout status deployment/opssentinel-frontend --timeout=180s
