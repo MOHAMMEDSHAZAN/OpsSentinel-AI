@@ -1,7 +1,7 @@
 # OpsSentinel AI
 
 [![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-34D399.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-34D399.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **AI-Powered Enterprise IT Reliability, Incident Management, DevSecOps, FinOps & Safe Remediation Platform**
@@ -9,7 +9,7 @@
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
 **License:** MIT  
-**Release status:** Stable `v1.0.0` published on `main`; Phase 15 (`v1.1.0` candidate on `feature/phase-15-final-product-release`) completes all **16 numbered phases (0–15)** with full acceptance matrix, multi-theme screenshots, and portfolio launch guides.
+**Release status:** Stable **`v1.1.0`** published on `main` (with `v1.0.0` preserved), completing all **16 numbered phases (Phase 0–15)** with full acceptance matrix, final audit report, multi-theme screenshots, and portfolio guides.
 
 [Complete User Guide](docs/USER_QUICK_START.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-011) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
 
@@ -224,7 +224,8 @@ All **16 phases** (numbered 0 through 15) are implemented and documented. Histor
 
 | Document | Contents |
 |---|---|
-| [Complete User Guide](docs/USER_QUICK_START.md) | OS-specific installation, workspace setup, every module, nine-stage demo, approvals, troubleshooting |
+| [Complete User Guide](docs/COMPLETE_USER_GUIDE.md) / [Quick Start](docs/USER_QUICK_START.md) | OS-specific installation, workspace setup, every module, worker startup, troubleshooting |
+| [Final Product Audit](docs/FINAL_PRODUCT_AUDIT.md) / [Acceptance Matrix](docs/FINAL_ACCEPTANCE_MATRIX.md) | Final defect register, regression evidence & release readiness verdicts |
 | [Architecture](ARCHITECTURE.md) | Components, services and design decisions |
 | [API documentation](API_DOCUMENTATION.md) | REST interfaces and API usage |
 | [Security](SECURITY.md) | Security mechanisms and reporting |
