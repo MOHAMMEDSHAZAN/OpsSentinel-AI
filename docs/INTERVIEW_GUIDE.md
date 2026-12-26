@@ -1,17 +1,16 @@
-# Engineering Interview Guide — OpsSentinel AI
+# Technical Interview & System Design Q&A — OpsSentinel AI
 
-## 1. System Architecture & Modular Monolith Rationale
-- **Choice:** Modular monolith in FastAPI with strict domain boundaries (`auth`, `monitoring`, `observability`, `ml`, `incidents`, `deployments`, `security`, `testing_intel`, `remediation`, `enterprise`) backed by SQLAlchemy 2.0 + Alembic.
-- **Why:** Avoids premature distributed-systems overhead while preserving clean service seams (`app/ml`, `app/incidents`, `app/remediation`, `app/enterprise`) that can be extracted into independent workers/services when throughput demands it.
+## 30-Second Pitch
+OpsSentinel AI is an enterprise reliability and DevSecOps control plane that unifies OpenTelemetry/Prometheus observability, 6-model anomaly detection, dependency-aware Hybrid Root Cause Analysis, deployment risk scoring, and human-approved remediation with strict multi-tenant RBAC.
 
-## 2. Multi-Tenant Isolation & Security Controls
-- Every domain table carries `organization_id` and every protected endpoint resolves `OrgContext` via `require_org_permission(Permission.*)` in `backend/app/api/deps.py`.
-- SSRF defense (`backend/app/core/ssrf.py`) blocks private/link-local/loopback IP ranges for external targets, separates demo targets from external targets, and validates redirects/DNS.
-- JUnit XML ingestion uses `defusedxml` to prevent XXE and billion-laughs DoS attacks.
-- Logs and test failure messages are scrubbed via `backend/app/core/redaction.py`.
-
-## 3. Hybrid Root Cause Analysis (Phase 3)
-- Combines **BFS/DFS cycle-safe dependency graph traversal**, **temporal correlation**, **error pattern classification**, **TF-IDF historical incident similarity**, and **evidence-weighted candidate ranking**—never relying on an LLM as the sole analyzer.
-
-## 4. Safe Remediation & Human-in-the-Loop (Phase 6)
-- Immutable versioned runbooks + allowlisted action registry (zero arbitrary shell commands) -> mandatory dry-run plan with SHA fingerprint -> human approval bound to commit/parameters -> deny-by-default policy engine -> circuit breaker & emergency stop -> post-recovery verification.
+## Key Engineering Tradeoffs & Q&A
+1. **Why SQLite + PostgreSQL 16 dual support?**  
+   SQLite enables zero-friction local development and fast unit testing, while Alembic migrations (`218647d2b2b0`, `c7a1f3d90e12`, `d4f8a21b9c34`) and `psycopg` connection pooling are verified against PostgreSQL 16 in CI.
+2. **How is multi-tenant isolation enforced?**  
+   Every operational table carries an indexed `organization_id` foreign key, every API route checks `OrganizationMember` + `Permission` via FastAPI dependencies, and `EnterpriseCache` namespaces every key by `organization_id`.
+3. **Why separate `PUBLIC_DEMO_MODE` from production?**  
+   Anonymous visitors receive ephemeral `public-demo-%` workspaces (`POST /auth/demo-session`) with `403` blocks on external monitoring targets, outbound webhooks, external integrations, host repo scans, and non-demo remediation, plus sliding-window rate limiting (`429`) and 24-hour retention cleanup.
+4. **How does Hybrid RCA avoid blind correlation?**  
+   It combines dependency graph leaf-failure weighting, trace/log/anomaly evidence, deployment temporal correlation (explicitly labeled as correlation, not causation), contradictory-evidence penalties, and an `insufficient_evidence` guard.
+5. **How does background worker reliability work?**  
+   Jobs persist in `background_jobs` with `idempotency_key` deduplication, bounded retries with `2^attempts` exponential backoff, `dead_letter` transition, worker heartbeats, stale-job recovery, and `SIGTERM` graceful shutdown.
