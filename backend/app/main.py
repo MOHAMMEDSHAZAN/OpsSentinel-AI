@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app.api.v1 import (
@@ -25,6 +26,7 @@ from app.api.v1 import (
     services,
 )
 from app.core.config import get_settings
+from app.core.demo_guard import demo_rate_limiter
 from app.core.rbac import ROLE_DESCRIPTIONS, RoleName
 from app.core.telemetry import (
     HTTP_REQUEST_LATENCY_SECONDS,
@@ -82,10 +84,19 @@ def create_app() -> FastAPI:
     @app.middleware("http")
     async def observability_and_security_middleware(request: Request, call_next):
         request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+        path = request.url.path
+        if settings.is_public_demo and path not in {"/api/v1/health", "/api/v1/ready", "/metrics"}:
+            forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+            client_ip = forwarded or (request.client.host if request.client else "unknown")
+            if not demo_rate_limiter.allow(client_ip, settings.DEMO_RATE_LIMIT_PER_MINUTE):
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Public demo rate limit exceeded. Please wait before retrying."},
+                    headers={"Retry-After": "60", "X-Request-ID": request_id},
+                )
         start = time.perf_counter()
         response = await call_next(request)
         elapsed = time.perf_counter() - start
-        path = request.url.path
 
         HTTP_REQUESTS_TOTAL.labels(method=request.method, path=path, status=str(response.status_code)).inc()
         HTTP_REQUEST_LATENCY_SECONDS.labels(method=request.method, path=path).observe(elapsed)

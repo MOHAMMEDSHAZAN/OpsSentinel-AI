@@ -198,6 +198,15 @@ def create_remediation_request(
     ctx: OrgContext = Depends(require_org_permission(Permission.INCIDENTS_WRITE)),
     db: Session = Depends(get_db),
 ):
+    from app.core.config import get_settings
+
+    if get_settings().is_public_demo and (
+        payload.mode not in {"simulation", "local_demo"} or payload.target_environment != "demo"
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public demo mode only permits simulation or local_demo remediation on demo targets.",
+        )
     rb = (
         db.query(RecoveryRunbook)
         .filter(RecoveryRunbook.id == payload.runbook_id, RecoveryRunbook.organization_id == ctx.organization.id)
@@ -257,6 +266,15 @@ def run_dry_run(
     )
     if not req:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Remediation request not found.")
+    from app.core.config import get_settings
+
+    if get_settings().is_public_demo and (
+        req.mode not in {"simulation", "local_demo"} or req.target_environment != "demo"
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public demo mode only permits simulation or local_demo remediation on demo targets.",
+        )
     try:
         return generate_dry_run_plan(db, req)
     except ValueError as exc:
@@ -277,6 +295,15 @@ def approve_remediation_request(
     )
     if not req:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Remediation request not found.")
+    from app.core.config import get_settings
+
+    if get_settings().is_public_demo and (
+        req.mode not in {"simulation", "local_demo"} or req.target_environment != "demo"
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public demo mode only permits simulation or local_demo remediation on demo targets.",
+        )
     try:
         updated = decide_remediation_approval(
             db,
@@ -314,6 +341,15 @@ def execute_remediation_request(
     )
     if not req:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Remediation request not found.")
+    from app.core.config import get_settings
+
+    if get_settings().is_public_demo and (
+        req.mode not in {"simulation", "local_demo"} or req.target_environment != "demo"
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public demo mode only permits simulation or local_demo remediation on demo targets.",
+        )
     try:
         updated = execute_approved_remediation(db, req=req, actor_user_id=ctx.user.id)
     except ValueError as exc:

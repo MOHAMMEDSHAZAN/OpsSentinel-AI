@@ -43,3 +43,21 @@ def prune_organization_telemetry(
         "spans_deleted": int(spans_deleted),
         "health_checks_deleted": int(checks_deleted),
     }
+
+
+def prune_expired_demo_orgs(db: Session, retention_hours: int = 24) -> int:
+    """Delete expired ephemeral public-demo organizations older than retention_hours."""
+    from app.models.organization import Organization
+
+    cutoff = datetime.now(UTC) - timedelta(hours=retention_hours)
+    expired = (
+        db.query(Organization)
+        .filter(Organization.slug.like("public-demo-%"), Organization.created_at < cutoff)
+        .all()
+    )
+    count = len(expired)
+    for org in expired:
+        db.delete(org)
+    if count:
+        db.commit()
+    return count

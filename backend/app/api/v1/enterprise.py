@@ -206,6 +206,13 @@ def add_notification_channel(
     ctx: OrgContext = Depends(require_org_permission(Permission.ORG_MANAGE)),
     db: Session = Depends(get_db),
 ):
+    from app.core.config import get_settings
+
+    if get_settings().is_public_demo and payload.channel_type.lower() == "webhook":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Outbound webhook channels are disabled in public demo mode.",
+        )
     try:
         return create_notification_channel(
             db,
