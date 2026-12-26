@@ -53,7 +53,11 @@ class SlidingWindowRateLimiter:
                 _, current_count, _, _ = pipe.execute()
                 return int(current_count) < max_requests
             except Exception:
-                pass
+                if os.getenv("REQUIRE_SHARED_DEMO_STATE", "false").lower() == "true":
+                    return False
+
+        if os.getenv("REQUIRE_SHARED_DEMO_STATE", "false").lower() == "true":
+            return False
 
         now = time.monotonic()
         cutoff = now - window_seconds

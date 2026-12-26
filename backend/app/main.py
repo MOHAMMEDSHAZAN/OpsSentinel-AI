@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -22,6 +23,7 @@ from app.api.v1 import (
     monitoring,
     observability,
     organizations,
+    platform,
     reliability,
     remediation,
     services,
@@ -87,7 +89,8 @@ def create_app() -> FastAPI:
         request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
         path = request.url.path
         if settings.is_public_demo and path not in {"/api/v1/health", "/api/v1/ready", "/metrics"}:
-            forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+            trusted_proxy = os.getenv("TRUST_PROXY_HEADERS", "false").lower() == "true"
+            forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip() if trusted_proxy else ""
             client_ip = forwarded or (request.client.host if request.client else "unknown")
             if not demo_rate_limiter.allow(client_ip, settings.DEMO_RATE_LIMIT_PER_MINUTE):
                 return JSONResponse(
@@ -141,6 +144,7 @@ def create_app() -> FastAPI:
     app.include_router(remediation.router, prefix=prefix)
     app.include_router(enterprise.router, prefix=prefix)
     app.include_router(integrations.router, prefix=prefix)
+    app.include_router(platform.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)
 
     return app
