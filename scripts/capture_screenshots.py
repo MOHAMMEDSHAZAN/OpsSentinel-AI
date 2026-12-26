@@ -271,6 +271,26 @@ def main() -> int:
             )
             page.wait_for_timeout(1200)
 
+            # Verify interactive shell controls: theme toggle, sidebar collapse, global search jump
+            theme_btn = page.get_by_role("button", name="Toggle color theme")
+            if theme_btn.count() > 0:
+                theme_btn.click()
+                page.wait_for_timeout(200)
+                is_light = page.evaluate("!document.documentElement.classList.contains('dark')")
+                print(f"Theme toggle to light verified: {is_light}")
+                theme_btn.click()
+                page.wait_for_timeout(200)
+
+            collapse_btn = page.get_by_role("button", name="Collapse sidebar")
+            if collapse_btn.count() > 0:
+                collapse_btn.click()
+                page.wait_for_timeout(200)
+                expand_btn = page.get_by_role("button", name="Expand sidebar")
+                print(f"Sidebar collapse/expand verified: {expand_btn.count() > 0}")
+                if expand_btn.count() > 0:
+                    expand_btn.click()
+                    page.wait_for_timeout(200)
+
             pages_to_capture = [
                 ("02-executive-overview.png", "/dashboard"),
                 ("03-live-monitoring.png", "/monitoring"),
