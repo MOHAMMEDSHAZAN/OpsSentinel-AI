@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     """Centralized settings for OpsSentinel AI backend."""
 
     APP_NAME: str = "OpsSentinel AI"
-    APP_VERSION: str = "1.0.0"
+    APP_VERSION: str = "1.1.0"
     APP_ENV: str = "development"
     PUBLIC_DEMO_MODE: bool = False
     DEMO_RATE_LIMIT_PER_MINUTE: int = 60
