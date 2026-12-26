@@ -1,14 +1,17 @@
 # OpsSentinel AI
 
-[![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-38BDF8.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0)
+[![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
+[![Release candidate](https://img.shields.io/badge/Release_candidate-v1.0.0--rc4-38BDF8.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/pull/1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **AI-Powered Enterprise IT Reliability, Incident Management, DevSecOps, FinOps & Safe Remediation Platform**
 
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
-**License:** MIT
+**License:** MIT  
+**Development status:** Phases 0–11 implemented on `develop`; stable `v1.0.0` pending release approval.
+
+[Complete User Guide](docs/USER_QUICK_START.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-011) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
 
 ---
 
@@ -28,6 +31,38 @@ Modern software organizations struggle with fragmented monitoring, alert fatigue
 > **Data & Environment Distinction:** Local demo traffic, fault injection, and active demo recovery operate strictly on explicitly registered local demonstration targets. Production environments remain recommendation-only. External cloud billing (AWS/Azure/GCP) and Prometheus remote-read adapters are optional read-only integrations and remain inactive unless configured.
 
 ---
+
+## Feature Catalog
+
+| Module | Features and practical value | UI route |
+|---|---|---|
+| Executive dashboard | Service health, operational summaries, trends and incident visibility for engineering leads | `/dashboard` |
+| Workspace & access control | Registration, JWT sessions, rotating refresh tokens, logout, password change, organization isolation and ten backend-enforced roles | `/organizations`, `/members`, `/audit-logs` |
+| Service registry & monitoring | Service ownership, environment labels, authorized HTTP health checks, availability and latency | `/services`, `/monitoring` |
+| Metrics & infrastructure | Real API and host telemetry (CPU, memory, disk), metrics exploration and local demo fault controls | `/metrics`, `/infrastructure` |
+| Log intelligence | Centralized log search, credential redaction, fingerprints and trace correlation | `/logs` |
+| Trace & topology analysis | Distributed trace waterfall, dependency graph and downstream impact exploration | `/traces`, `/dependencies` |
+| AI anomaly detection | Six statistical/ML algorithms, anomaly evidence and alert correlation | `/ml-models`, `/anomalies`, `/alerts` |
+| Incident management | Incident severity and lifecycle, Hybrid RCA, historical knowledge retrieval and reliability analytics | `/incidents`, `/knowledge-base`, `/analytics` |
+| DevOps & delivery intelligence | HMAC-verified GitHub webhooks, deployment history, risk score, approvals, simulated canaries and feature flags, DORA metrics | `/github`, `/deployments`, `/feature-flags`, `/dora` |
+| DevSecOps | Secret detection, SAST, dependency scanning, scanner availability, findings, expiring exceptions, policy and release gates | `/security` |
+| Software supply chain | CycloneDX 1.5 and SPDX 2.3 SBOM generation from supported dependency manifests | `/sbom` |
+| QA reliability | XXE-safe JUnit XML ingestion, test run history, flaky tests and regressions | `/test-reliability` |
+| Safe remediation | Versioned runbooks, dry-run, separation of duties, allowlisted local execution, emergency stop, verification | `/runbooks`, `/remediation` |
+| Cloud FinOps | Resource inventory, exact-cent billing import API, budgets, utilization-based rightsizing and chronological forecasts | `/finops` |
+| SLO & SLA | Availability, latency and error-rate SLIs, error budget consumption, burn rate, advisory SLA evaluation | `/slos` |
+| Notification center | Authorized Slack/Teams/webhook channel configuration, SSRF controls and alert deduplication | `/notifications` |
+| Operations Copilot | Read-only deterministic assistant with internal record citations and redaction safeguards | `/copilot` |
+| Reporting | Executive summaries, CSV/PDF exports and report schedules | `/reports` |
+| Guided demo & UX | Nine-stage local demo, responsive layout, light/dark themes, collapsed navigation, global module search and code-split routes | `/getting-started` |
+
+### Who can use it?
+
+Site Reliability Engineers, DevOps Engineers, software developers, security teams, QA engineers, cloud engineers, incident managers, organization administrators and auditors. Each role receives a limited set of backend-enforced permissions. See the [complete user guide](docs/USER_QUICK_START.md#5-create-your-workspace) and [role definitions](backend/app/core/rbac.py).
+
+### Example use case: service reliability incident
+
+An SRE registers an order API, generates or ingests telemetry, observes elevated latency and an anomaly, inspects logs and request traces, correlates alerts into an incident, and reviews ranked root-cause candidates. A separate authorized reviewer can approve a scoped dry-run recovery plan in a **local demo** environment. Post-recovery telemetry and reports provide evidence of the outcome. External production recovery remains advisory.
 
 ## System Architecture
 
@@ -82,61 +117,62 @@ All 19 verified desktop (`1920x1080`, `1440x900`), laptop (`1366x768`), tablet (
 
 ## Installation & Quick Start
 
-### 1. Windows / Linux / macOS Native Setup
+**Recommended:** follow the [complete user guide](docs/USER_QUICK_START.md) for exact Windows PowerShell and Linux/macOS commands, configuration, Docker, all UI modules, and troubleshooting.
+
+Requirements: Git, Python 3.13, Node.js 22+ and npm. Docker is optional for native SQLite development.
+
 ```bash
 git clone https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI.git
 cd OpsSentinel-AI
-cp .env.example .env
-python scripts/setup.py
+git switch develop
 ```
 
-**Start Backend (`http://127.0.0.1:8000`):**
-```bash
-cd backend
-python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# Linux / macOS:
-# source .venv/bin/activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+### Native setup (Windows without Docker)
+1. Follow [Windows setup](docs/USER_QUICK_START.md#2-install-and-run-locally-windows-powershell) to create the backend virtual environment, install requirements, generate a secure secret, configure `backend/.env` with SQLite, run Alembic migrations and start Uvicorn.
+2. In a second terminal, enter `frontend/`, run `npm ci` and `npm run dev`.
+3. Open **http://localhost:5173**.
 
-**Start Frontend (`http://127.0.0.1:5173`):**
-```bash
-cd frontend
-npm install
-npm run dev
-```
+For macOS/Linux, follow the [native Bash instructions](docs/USER_QUICK_START.md#3-native-setup-on-linuxmacos).
 
-### 2. Docker Compose (PostgreSQL 16 + Redis + Backend + Frontend)
+### Docker Compose
+Copy `.env.example` to `.env` in the repository root and replace placeholder secrets and database credentials before starting.
+
 ```bash
-cp .env.example .env
 docker compose up -d --build
-# Frontend: http://localhost:8080 | Backend: http://localhost:8000/api/v1/health
+docker compose ps
 ```
 
-### 3. Kubernetes Demonstration (`infrastructure/kubernetes/`)
-```bash
-kubectl apply -f infrastructure/kubernetes/namespace.yaml
-# Create opssentinel-secrets (never commit real secrets)
-kubectl apply -k infrastructure/kubernetes/
-```
+Frontend: http://localhost:8080. API: http://localhost:8000/api/v1/health. Optional demo or observability profiles are described in the [Docker guide](docs/USER_QUICK_START.md#4-docker-compose).
+
+### Kubernetes
+See [deployment documentation](DEPLOYMENT.md) and [Kubernetes manifests](infrastructure/kubernetes/). Configure authorized images and secrets before applying manifests. The cluster integration has been smoke-tested in an ephemeral Kind cluster, not a live production environment.
+
+| Local endpoint | Purpose |
+|---|---|
+| http://localhost:5173 | Native frontend |
+| http://localhost:8080 | Containerized frontend |
+| http://localhost:8000/docs | Interactive OpenAPI documentation |
+| http://localhost:8000/api/v1/health | API health |
+| http://localhost:8000/api/v1/ready | Readiness |
+| http://localhost:8000/metrics | Prometheus metrics |
 
 ---
 
 ## Flagship Demonstration Workflow
 
-1. Register at `/register` and create an organization at `/organizations` (or run `python scripts/init_demo.py`).
-2. Open **Getting Started & Demo** (`/getting-started`) and click **Run Flagship E2E Demo** to execute:
-   - Demo service registration → Baseline telemetry → Controlled local latency fault injection → Anomaly detection → Incident & alert correlation → Hybrid RCA & dependency inspection → Runbook creation → Dry-run plan → Local demo recovery → Post-recovery SLO & executive report verification.
+1. Register at `/register`; create and select a dedicated local organization at `/organizations`.
+2. Open **Getting Started & Guided Flagship Demo** (`/getting-started`) and click **Run Flagship E2E Demo**.
+3. Follow the nine live API stages: demo service registration → baseline telemetry → controlled order-service latency fault → anomaly detection → incident and alert inspection → Hybrid RCA and dependencies → runbook creation → dry-run and direct local demo fault cleanup → post-recovery telemetry and SLO/report inspection.
+4. Open the related dashboard modules to inspect the actual results. Missing data and unsuccessful steps must not be treated as successful recovery.
+5. To demonstrate formal human approvals and separation of duties, follow the [manual remediation workflow](docs/USER_QUICK_START.md#8-human-approved-remediation-manual-workflow). The guided demo uses direct demo-fault cleanup; it does not itself exercise formal approval and execution.
+
+See [the complete walkthrough](docs/USER_QUICK_START.md#6-recommended-first-demonstration-no-external-integration) for details. The separate Phase 9 automated end-to-end test covers the 17-step incident-to-recovery workflow including human-approved recovery.
 
 ---
 
 ## Verified Test, Benchmark & ML/RCA Results
 
-### Automated Testing & CI (`v1.0.0-rc4` / PR #1)
+### Automated Testing & CI (Phase 11 / PR #1 historical validation)
 - **Backend Lint (`ruff check app tests ../scripts`):** `0` errors
 - **Backend Tests (`pytest 9.2.0 --cov=app --cov-report=term-missing`):** **29 passed, 0 failed**, **88% total coverage**
 - **Frontend Build (`tsc -b && vite build`):** Passed (`index` chunk reduced `-73.1%` from `1,064.93 kB` to `286.09 kB` via `React.lazy`)
@@ -149,23 +185,90 @@ kubectl apply -k infrastructure/kubernetes/
 | `GET /api/v1/health` | 13.921 | 13.698 | 15.974 | 24.172 | 71.8 |
 | `GET /api/v1/ready` | 15.826 | 15.325 | 25.261 | 36.418 | 63.2 |
 | `GET /metrics` | 13.965 | 13.694 | 17.169 | 18.860 | 71.6 |
-| `GET /organizations/{id}/enterprise/slos` | 32.480 | 29.340 | 51.670 | 65.731 | 30.8 |
+| `GET /api/v1/organizations/{id}/enterprise/slos` | 32.480 | 29.340 | 51.670 | 65.731 | 30.8 |
 
 ### ML & Hybrid RCA Evaluation (`scripts/eval_ml_and_rca.py`)
 - **6-Model ML Validation (60 chronological samples, 70/30 split):** `static_threshold` (F1 `0.9333`), `moving_average` (F1 `0.3636`), `robust_zscore` (F1 `0.5000`), `isolation_forest` (F1 `0.8235`), `local_outlier_factor` (F1 `0.7778`), `random_forest` (F1 `1.0000` on clean bimodal synthetic burst; see [FINAL_ML_EVALUATION.md](docs/FINAL_ML_EVALUATION.md) for limitations).
-- **Hybrid RCA (30 labeled scenarios across 12 fault categories):** Tuning (6): `1.0` Top-1/Top-3/MRR (`17.64ms`); Held-out (24): `1.0` Top-1/Top-3/MRR (`17.43ms`).
+- **Hybrid RCA (30 labeled scenarios across 12 fault categories):** Tuning (6): `1.0` Top-1/Top-3/MRR (`17.64ms`); Held-out (24): `1.0` Top-1/Top-3/MRR (`17.43ms`). These are controlled synthetic experiments, not measured accuracy on production incidents.
 
 ---
 
-## Development Phases (0–11) & Documentation
+## Development Phases (0–11)
 
-All 11 phases are documented in [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) and [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md):
-- [ARCHITECTURE.md](ARCHITECTURE.md) • [API_DOCUMENTATION.md](API_DOCUMENTATION.md) • [SECURITY.md](SECURITY.md) • [TESTING.md](TESTING.md) • [DEPLOYMENT.md](DEPLOYMENT.md) • [CONTRIBUTING.md](CONTRIBUTING.md)
-- [docs/USER_QUICK_START.md](docs/USER_QUICK_START.md) • [docs/FINAL_RELEASE_AUDIT.md](docs/FINAL_RELEASE_AUDIT.md) • [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) • [docs/PORTFOLIO_CASE_STUDY.md](docs/PORTFOLIO_CASE_STUDY.md)
+All **12 phases** (numbered 0 through 11) are implemented and documented. Historical results are recorded in [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) and [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+
+| Phase | Milestone | Implemented functionality |
+|---:|---|---|
+| 0 | Foundation | Project structure, Git branches, architecture, environment templates, contribution and security documentation, CI baseline. |
+| 1 | Core MVP | Authentication, session rotation/revocation, 10-role RBAC, tenant isolation, service CRUD, SSRF-safe monitoring and audit logs. |
+| 2 | Observability | Prometheus metrics, OpenTelemetry tracing, redacted logs, dependencies, host sampling, 6-service demo mesh and TTL-limited faults. |
+| 3 | AI reliability & incident management | Six anomaly models, alert correlation, early warning, incident lifecycle, Hybrid RCA, knowledge base and analytics. |
+| 4 | DevOps intelligence | GitHub webhook validation, deployment lifecycle, 0–100 release risk, approvals, simulated canary and flags, DORA analytics. |
+| 5 | DevSecOps & testing | Secret/SAST/dependency scans, scanner availability, SBOM, findings lifecycle, exceptions, gates, safe JUnit XML parsing and flaky test detection. |
+| 6 | Safe recovery | Versioned runbooks, scoped allowlisted actions, bound dry-run, human approval, circuit breaker, emergency stop and verification. |
+| 7 | Enterprise intelligence | FinOps inventory/billing/forecast/budgets, SLO/SLA budgets, notifications, grounded Copilot, CSV/PDF reporting. |
+| 8 | Production-oriented foundations | Alembic, PostgreSQL pooling, Dockerfiles/Compose, Kubernetes, wider CI, security audit, benchmarks and RC1. |
+| 9 | Complete product integration | Premium responsive design, interactive charts/topology, 17-step E2E acceptance, six viewport audit, 18 screenshots, Kind CI and RC2. |
+| 10 | Release validation | Dev dependency advisory resolved, SQL aggregation optimization, expanded six-model benchmark and 30 RCA scenarios, RC3. |
+| 11 | Developer experience & adoption | Guided demo, initializer and setup scripts, optional integration status, lazy-loaded routes, 19 screenshots, portfolio/open-source docs and RC4. |
+
+**Release tracking:** [develop](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/develop) is the working/default branch; [PR #1](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/pull/1) tracks the proposed stable release. A release candidate is not a published stable release.
+
+## Documentation & Developer Resources
+
+| Document | Contents |
+|---|---|
+| [Complete User Guide](docs/USER_QUICK_START.md) | OS-specific installation, workspace setup, every module, nine-stage demo, approvals, troubleshooting |
+| [Architecture](ARCHITECTURE.md) | Components, services and design decisions |
+| [API documentation](API_DOCUMENTATION.md) | REST interfaces and API usage |
+| [Security](SECURITY.md) | Security mechanisms and reporting |
+| [Testing](TESTING.md) | Automated tests and validation strategy |
+| [Deployment](DEPLOYMENT.md) | Container and cluster instructions |
+| [Roadmap](PROJECT_ROADMAP.md) / [Progress](DEVELOPMENT_PROGRESS.md) | All 12 milestones and historical verification |
+| [Final Release Audit](docs/FINAL_RELEASE_AUDIT.md) / [Phase 11 Report](docs/PHASE_11_REPORT.md) | Release readiness evidence |
+| [ML Evaluation](docs/FINAL_ML_EVALUATION.md) | Synthetic experiments, methodology and limitations |
+| [Case Study](docs/PORTFOLIO_CASE_STUDY.md) | Portfolio narrative and engineering tradeoffs |
+| [Known Limitations](docs/KNOWN_LIMITATIONS.md) | Unsupported and unverified capabilities |
+| [Contributing](CONTRIBUTING.md) / [Changelog](CHANGELOG.md) | Contribution process and change history |
+
+### Repository structure
+
+```text
+OpsSentinel-AI/
+├── backend/                   FastAPI, SQLAlchemy, Alembic, tests
+├── frontend/                  React, TypeScript, Vite, UI tests
+├── demo-services/             Local demonstration services
+├── infrastructure/kubernetes/ Kubernetes manifests
+├── observability/prometheus/  Prometheus configuration
+├── scripts/                   Setup, demo, evaluation and benchmarking
+├── docs/                      User guides, audits and screenshots
+├── .github/workflows/         Automated CI and security checks
+├── docker-compose.yml         Containerized development stack
+└── README.md                  Project entry point
+```
+
+### Run the verification suite
+
+With dependencies installed and the backend virtual environment active:
+
+```bash
+# backend/
+ruff check app tests ../scripts
+pytest --cov=app --cov-report=term-missing
+
+# frontend/
+npm run build
+npm test -- --run
+```
+
+See the [verification history](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions) and [Phase 11 passing PR CI run](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/runs/51942398546). The reported results above describe the prior verified release-candidate snapshot, not a new test run of this documentation update.
 
 ---
 
 ## Known Limitations
+- Release candidate, not evidence of a published stable release or production certification.
+- Benchmark measurements are in-process ASGI + SQLite; production load, multi-node reliability and real-world ML accuracy are not established.
+- External scanner and adapter availability depends on configuration. Unavailable or configured-but-unverified does not mean successful integration.
 - Local Windows host lacks Docker Desktop; Docker Compose and Kind Kubernetes verification run on GitHub Actions Ubuntu runners.
 - Active remediation is restricted to explicitly registered local demo targets; production environments are recommendation-only.
 - External cloud billing and LLM providers are optional and fall back to local/simulated/deterministic behavior when unconfigured.
