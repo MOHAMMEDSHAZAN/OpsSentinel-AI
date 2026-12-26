@@ -1,5 +1,12 @@
 # Changelog — OpsSentinel AI
 
+## [1.1.0] - 2026-12-26
+### Added & Finalized (Phase 15)
+- Bumped `APP_VERSION` to `1.1.0` (`backend/app/core/config.py`) while preserving `v1.0.0`.
+- Added Phase 15 end-to-end acceptance & release-artifact verification (`backend/tests/test_phase15_acceptance.py`, **45/45** backend tests passing, **87%** coverage).
+- Verified dark & light themes, 9-step flagship E2E (`2034.1 ms`), 8 core modules, and 6 responsive viewports (`0` overflow) with final screenshots in `docs/screenshots/final/`.
+- Completed final documentation: `docs/FINAL_ACCEPTANCE_MATRIX.md`, `docs/PHASE_15_REPORT.md`, `docs/FINAL_RELEASE_REPORT.md`, `docs/RESUME_BULLETS.md`, `docs/INTERVIEW_GUIDE.md`, `docs/LINKEDIN_LAUNCH_POST.md`.
+
 ## [1.3.0-phase14] - 2026-12-26
 ### Added & Improved
 - Phase 14 Enterprise Scalability, Performance Engineering, Infrastructure Resilience & Production Hardening:
