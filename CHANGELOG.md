@@ -1,5 +1,11 @@
 # Changelog — OpsSentinel AI
 
+## [1.1.1] - 2026-12-26
+### Fixed & Verified (Final Product Audit)
+- Resolved **DEF-01** in `frontend/src/pages/DashboardPage.tsx` (corrected `/organizations/${orgId}/delivery/deployments` route, eliminating HTTP 404 console errors on Executive Overview).
+- Resolved **DEF-02** in `README.md` (updated release badges, `main` CI run links, and Phase 0–15 documentation).
+- Added `docs/COMPLETE_USER_GUIDE.md`, `docs/FINAL_PRODUCT_AUDIT.md`, and `docs/screenshots/final-audit/` (verified across 6 viewports and dark/light themes, `0` console/page errors).
+
 ## [1.1.0] - 2026-12-26
 ### Added & Finalized (Phase 15)
 - Bumped `APP_VERSION` to `1.1.0` (`backend/app/core/config.py`) while preserving `v1.0.0`.

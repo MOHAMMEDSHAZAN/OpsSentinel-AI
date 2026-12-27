@@ -1,7 +1,7 @@
 # OpsSentinel AI
 
 [![OpsSentinel AI CI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-34D399.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.1.0)
+[![Release](https://img.shields.io/badge/Release-v1.1.1-34D399.svg)](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.1.1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **AI-Powered Enterprise IT Reliability, Incident Management, DevSecOps, FinOps & Safe Remediation Platform**
@@ -9,9 +9,9 @@
 **Developer:** Mohammed Shazan  
 **GitHub:** [https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI)  
 **License:** MIT  
-**Release status:** Stable **`v1.1.0`** published on `main` (with `v1.0.0` preserved), completing all **16 numbered phases (Phase 0–15)** with full acceptance matrix, final audit report, multi-theme screenshots, and portfolio guides.
+**Release status:** Stable **`v1.1.1`** published on `main` (`v1.0.0` and `v1.1.0` preserved), completing all **16 numbered phases (Phase 0–15)** with full acceptance matrix, final audit report, multi-theme screenshots, and portfolio guides.
 
-[Complete User Guide](docs/USER_QUICK_START.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-011) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
+[Complete User Guide](docs/COMPLETE_USER_GUIDE.md) · [Quick Start](#installation--quick-start) · [All Features](#feature-catalog) · [Development Phases](#development-phases-015) · [Screenshots](#application-screenshots) · [Results](#verified-test-benchmark--mlrca-results)
 
 ---
 
@@ -54,7 +54,9 @@ Modern software organizations struggle with fragmented monitoring, alert fatigue
 | Notification center | Authorized Slack/Teams/webhook channel configuration, SSRF controls and alert deduplication | `/notifications` |
 | Operations Copilot | Read-only deterministic assistant with internal record citations and redaction safeguards | `/copilot` |
 | Reporting | Executive summaries, CSV/PDF exports and report schedules | `/reports` |
-| Guided demo & UX | Nine-stage local demo, responsive layout, light/dark themes, collapsed navigation, global module search and code-split routes | `/getting-started` |
+| Integration Health Center | OTLP ingestion status, read-only Prometheus/PostgreSQL checks and unified UTC timeline | `/integrations` |
+| System Health & Workers | Self-observability for DB, Redis cache, API process, background workers and retention history | `/system-health` |
+| Guided demo & UX | Nine-stage local demo, isolated `PUBLIC_DEMO_MODE`, light/dark themes, global module search and code-split routes | `/getting-started` |
 
 ### Who can use it?
 
@@ -124,13 +126,12 @@ Requirements: Git, Python 3.13, Node.js 22+ and npm. Docker is optional for nati
 ```bash
 git clone https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI.git
 cd OpsSentinel-AI
-git switch develop
 ```
 
 ### Native setup (Windows without Docker)
-1. Follow [Windows setup](docs/USER_QUICK_START.md#2-install-and-run-locally-windows-powershell) to create the backend virtual environment, install requirements, generate a secure secret, configure `backend/.env` with SQLite, run Alembic migrations and start Uvicorn.
-2. In a second terminal, enter `frontend/`, run `npm ci` and `npm run dev`.
-3. Open **http://localhost:5173**.
+1. Follow [Windows setup](docs/USER_QUICK_START.md#2-install-and-run-locally-windows-powershell) or [Complete User Guide](docs/COMPLETE_USER_GUIDE.md) to create the backend virtual environment, install requirements, set `SECRET_KEY`, run `alembic upgrade head`, and start Uvicorn (`127.0.0.1:8000`).
+2. Start the background worker in a second terminal: `.\.venv\Scripts\python.exe -m app.workers.runner`.
+3. In a third terminal, enter `frontend/`, run `npm ci` and `npm run dev`, then open **http://127.0.0.1:5173**.
 
 For macOS/Linux, follow the [native Bash instructions](docs/USER_QUICK_START.md#3-native-setup-on-linuxmacos).
 
@@ -216,9 +217,9 @@ All **16 phases** (numbered 0 through 15) are implemented and documented. Histor
 | 12 | Public demo & portfolio readiness | `PUBLIC_DEMO_MODE`, isolated ephemeral workspaces, per-IP rate limiting, 24h cleanup, Render/Vercel configs (`render.yaml`, `frontend/vercel.json`) — merged in PR #4 |
 | 13 | Real-world integrations & explainability | OTLP ingestion (`otel-collector-config.yaml`), read-only Prometheus/PostgreSQL connectors, unified timeline, Integration Health Center (`/integrations`), noisy ML benchmark — merged in PR #5 |
 | 14 | Enterprise scalability & hardening | Distributed worker queue, Redis caching, composite DB indexes (`d4f8a21b9c34`), backup/restore, load tests, K8s worker/PDB/NetworkPolicy, System Health Center (`/system-health`) — merged in PR #6 |
-| 15 | Final release & portfolio launch (`v1.1.0`) | Full 20-step acceptance matrix, multi-theme 6-viewport audit, final screenshots (`docs/screenshots/final/`), resume/interview/launch guides |
+| 15 | Final release & portfolio launch (`v1.1.0` / `v1.1.1`) | Full 20-step acceptance matrix, multi-theme 6-viewport audit, final screenshots (`docs/screenshots/final-audit/`), resume/interview/launch guides |
 
-**Release tracking:** [main](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/main) hosts stable [`v1.0.0`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0); `feature/phase-12-public-demo` adds `PUBLIC_DEMO_MODE` and zero-cost hosting manifests.
+**Release tracking:** [main](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/tree/main) is the default branch hosting stable [`v1.1.1`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.1.1) (preserving [`v1.0.0`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.0.0) and [`v1.1.0`](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/releases/tag/v1.1.0)); `develop` is synchronized with `main`.
 
 ## Documentation & Developer Resources
 
@@ -231,7 +232,7 @@ All **16 phases** (numbered 0 through 15) are implemented and documented. Histor
 | [Security](SECURITY.md) | Security mechanisms and reporting |
 | [Testing](TESTING.md) | Automated tests and validation strategy |
 | [Deployment](DEPLOYMENT.md) | Container and cluster instructions |
-| [Roadmap](PROJECT_ROADMAP.md) / [Progress](DEVELOPMENT_PROGRESS.md) | All 12 milestones and historical verification |
+| [Roadmap](PROJECT_ROADMAP.md) / [Progress](DEVELOPMENT_PROGRESS.md) | All 16 milestones (Phase 0–15) and historical verification |
 | [Final Release Report](docs/FINAL_RELEASE_REPORT.md) / [Phase 15 Report](docs/PHASE_15_REPORT.md) / [Acceptance Matrix](docs/FINAL_ACCEPTANCE_MATRIX.md) | `v1.1.0` release & functional acceptance evidence |
 | [Resume Bullets](docs/RESUME_BULLETS.md) / [Interview Guide](docs/INTERVIEW_GUIDE.md) / [LinkedIn Post](docs/LINKEDIN_LAUNCH_POST.md) | Portfolio & technical interview preparation |
 | [Worker Architecture](docs/BACKGROUND_WORKER_ARCHITECTURE.md) / [Performance Benchmarks](docs/PERFORMANCE_BENCHMARKS.md) | Background workers, DB indexes, backups & load benchmarks |
@@ -272,12 +273,12 @@ npm run build
 npm test -- --run
 ```
 
-See the [verification history](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions) and [Phase 11 passing PR CI run](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/runs/51942398546). The reported results above describe the prior verified release-candidate snapshot, not a new test run of this documentation update.
+See the [verification history](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions) and [`v1.1.1` passing `main` CI run](https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI/actions/runs/51988719255) (6/6 jobs passed).
 
 ---
 
 ## Known Limitations
-- Release candidate, not evidence of a published stable release or production certification.
+- Controlled synthetic and local benchmarks do not establish live multi-node cloud production SLAs or real-world ML accuracy.
 - Benchmark measurements are in-process ASGI + SQLite; production load, multi-node reliability and real-world ML accuracy are not established.
 - External scanner and adapter availability depends on configuration. Unavailable or configured-but-unverified does not mean successful integration.
 - Local Windows host lacks Docker Desktop; Docker Compose and Kind Kubernetes verification run on GitHub Actions Ubuntu runners.

@@ -1,4 +1,4 @@
-# OpsSentinel AI — Complete User Guide (v1.1.0)
+# OpsSentinel AI — Complete User Guide (v1.1.1)
 
 ## 1. Prerequisites & Download
 - **Git**, **Python 3.13+**, **Node.js 22+**, and optionally **Docker Desktop** / **PostgreSQL 16** / **Redis**.
