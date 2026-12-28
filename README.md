@@ -99,14 +99,15 @@ flowchart TD
 
 ---
 
-## Midnight Signal visual refresh
+## Tidal Glass visual refresh
 
-An original design refresh introduces a midnight-blue and cyan theme, geometric workflow illustration,
-consistent display typography, redesigned login and registration surfaces, and shared cards, navigation,
-tables, chart labels and form controls across the protected application routes. Light and dark workspace
-modes remain supported. Existing screenshots below are historical until a refreshed browser capture is
-available. The design draws on general modern AI/SaaS visual conventions, not copied commercial template assets.
-All existing service, reliability, security, FinOps and recovery workflows remain connected to the original API.
+An original charcoal-and-teal glass-inspired workspace unifies the public landing,
+authentication, navigation, forms, tables, charts and protected pages. The executive
+overview includes a live incident workboard and current registered-service health ring.
+Existing operational workflows, API contracts and light/dark theme controls are retained.
+
+[Open the hosted demonstration](https://opssentinel-ai-shazan.onrender.com/) (free-tier
+hosting may cold start or reset demo data). Existing release screenshots are historical.
 
 See [Visual design and verification](docs/VISUAL_REFRESH.md) for the scope and testing status.
 
