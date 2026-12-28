@@ -1,0 +1,26 @@
+# Same-origin, free-tier portfolio demo; production layouts remain unchanged.
+FROM node:22-alpine AS frontend
+WORKDIR /build
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+ENV VITE_API_BASE_URL=/api/v1
+RUN npm run build
+
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    PUBLIC_DEMO_MODE=true APP_ENV=public_demo DEBUG=false \
+    DATABASE_URL=sqlite:////tmp/opssentinel-demo.db \
+    DEMO_FRONTEND_DIR=/app/ui OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+WORKDIR /app
+COPY backend/requirements.txt ./
+RUN pip install --upgrade pip && pip install -r requirements.txt \
+    && groupadd --system opssentinel && useradd --system --gid opssentinel --create-home opssentinel
+COPY backend/app ./app
+COPY backend/migrations ./migrations
+COPY backend/alembic.ini ./
+COPY --from=frontend /build/dist ./ui
+COPY scripts/start-hosted-demo.sh ./start-hosted-demo.sh
+USER opssentinel
+EXPOSE 10000
+CMD ["sh", "./start-hosted-demo.sh"]
