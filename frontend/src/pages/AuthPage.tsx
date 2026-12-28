@@ -53,10 +53,10 @@ export function AuthPage({ mode }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
-        <div className="flex items-center gap-2.5 font-semibold text-lg mb-6">
-          <ShieldCheck className="w-6 h-6 text-indigo-500" />
+    <div className="ops-auth min-h-screen flex items-center justify-center p-4">
+      <div className="ops-auth-card ops-card w-full max-w-md p-6 sm:p-8">
+        <div className="flex items-center gap-2.5 font-semibold text-lg mb-8">
+          <ShieldCheck className="w-6 h-6 text-[var(--ops-accent)]" />
           <span>OpsSentinel AI</span>
         </div>
 
@@ -70,7 +70,7 @@ export function AuthPage({ mode }: AuthPageProps) {
         </p>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500 text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500 text-sm" role="alert">
             {error}
           </div>
         )}
@@ -92,7 +92,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Mohammed Shazan"
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="ops-input w-full"
               />
             </div>
           )}
@@ -108,7 +108,7 @@ export function AuthPage({ mode }: AuthPageProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="engineer@company.com"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="ops-input w-full"
             />
           </div>
 
@@ -124,14 +124,14 @@ export function AuthPage({ mode }: AuthPageProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 8 characters"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="ops-input w-full"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium text-sm"
+            className="ops-btn-primary w-full py-3"
           >
             {submitting
               ? "Please wait..."
@@ -161,14 +161,14 @@ export function AuthPage({ mode }: AuthPageProps) {
           {mode === "login" ? (
             <>
               Need an account?{" "}
-              <Link to="/register" className="text-indigo-500 hover:underline">
+              <Link to="/register" className="text-[var(--ops-accent)] hover:underline">
                 Register
               </Link>
             </>
           ) : (
             <>
               Already have an account?{" "}
-              <Link to="/login" className="text-indigo-500 hover:underline">
+              <Link to="/login" className="text-[var(--ops-accent)] hover:underline">
                 Sign In
               </Link>
             </>

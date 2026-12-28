@@ -196,7 +196,7 @@ export function AppLayout() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F8FAFC]">
+    <div className="ops-workspace min-h-screen flex">
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 bg-slate-950/60 lg:hidden"
@@ -207,7 +207,7 @@ export function AppLayout() {
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col bg-white dark:bg-[#0E1628] border-r border-[#E2E8F0] dark:border-[#263449] transition-all duration-200 lg:static lg:translate-x-0 ${
+        className={`ops-sidebar fixed inset-y-0 left-0 z-40 flex flex-col border-r transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 shrink-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } ${collapsed ? "lg:w-[72px]" : "w-64"}`}
       >
@@ -271,6 +271,7 @@ export function AppLayout() {
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.id)}
+                    aria-expanded={isOpen}
                     className="w-full flex items-center justify-between px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                   >
                     <span>{group.title}</span>
@@ -294,7 +295,7 @@ export function AppLayout() {
                             collapsed ? "justify-center" : ""
                           } ${
                             isActive
-                              ? "bg-[#22D3EE] text-[#0B1120] font-semibold shadow-sm"
+                              ? "ops-nav-active font-semibold"
                               : "text-[#475569] dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-[#172539] border border-transparent"
                           }`
                         }
@@ -313,7 +314,7 @@ export function AppLayout() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 sticky top-0 z-20 bg-white/95 dark:bg-[#0E1628]/95 backdrop-blur border-b border-[#E2E8F0] dark:border-[#263449] flex items-center justify-between gap-3 px-4 lg:px-6">
+        <header className="ops-toolbar h-16 sticky top-0 z-20 backdrop-blur border-b flex items-center justify-between gap-3 px-4 lg:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -421,7 +422,7 @@ export function AppLayout() {
               type="button"
               onClick={toggleTheme}
               className="p-2 rounded-lg border border-[#E2E8F0] dark:border-[#263449] hover:bg-slate-100 dark:hover:bg-[#172539]"
-              aria-label="Toggle color theme"
+              aria-label="Toggle color theme" aria-pressed={!isDark}
             >
               {isDark ? (
                 <Sun className="w-4 h-4 text-[#FBBF24]" />
@@ -435,7 +436,7 @@ export function AppLayout() {
                 type="button"
                 onClick={() => setProfileMenuOpen((o) => !o)}
                 className="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#263449] hover:bg-slate-100 dark:hover:bg-[#172539]"
-                aria-label="User profile menu"
+                aria-label="User profile menu" aria-expanded={profileMenuOpen}
               >
                 <div className="h-6 w-6 rounded-full bg-sky-500/20 text-[#0284C7] dark:text-[#38BDF8] text-xs font-semibold flex items-center justify-center">
                   {(user?.full_name ?? "O").charAt(0).toUpperCase()}
@@ -487,7 +488,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+        <main className="ops-workspace-main flex-1 min-w-0 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
           <Outlet />
         </main>
       </div>

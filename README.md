@@ -99,6 +99,17 @@ flowchart TD
 
 ---
 
+## Midnight Signal visual refresh
+
+An original design refresh introduces a midnight-blue and cyan theme, geometric workflow illustration,
+consistent display typography, redesigned login and registration surfaces, and shared cards, navigation,
+tables, chart labels and form controls across the protected application routes. Light and dark workspace
+modes remain supported. Existing screenshots below are historical until a refreshed browser capture is
+available. The design draws on general modern AI/SaaS visual conventions, not copied commercial template assets.
+All existing service, reliability, security, FinOps and recovery workflows remain connected to the original API.
+
+See [Visual design and verification](docs/VISUAL_REFRESH.md) for the scope and testing status.
+
 ## Application Screenshots
 
 All 19 verified desktop (`1920x1080`, `1440x900`), laptop (`1366x768`), tablet (`1024x768`, `768x1024`), and mobile (`390x844`) screenshots are stored under [`docs/screenshots/`](docs/screenshots/).
