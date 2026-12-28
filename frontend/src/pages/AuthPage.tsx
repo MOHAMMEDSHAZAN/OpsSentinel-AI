@@ -147,7 +147,7 @@ export function AuthPage({ mode }: AuthPageProps) {
               type="button"
               disabled={submitting}
               onClick={handleDemoSession}
-              className="w-full py-2.5 rounded-lg bg-[#38BDF8] hover:bg-sky-300 disabled:opacity-50 text-[#0B1120] font-semibold text-sm"
+              className="w-full py-2.5 rounded-lg bg-[#54DED1] hover:bg-sky-300 disabled:opacity-50 text-[#101719] font-semibold text-sm"
             >
               Try Isolated Public Demo
             </button>

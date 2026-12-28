@@ -187,7 +187,7 @@ export function DashboardPage() {
       {/* Row 1: KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <MetricCard
-          label="System Availability"
+          label="Healthy services"
           value={availabilityPct === "—" ? "—" : `${availabilityPct}%`}
           subtext={`${healthyServices} of ${services.length} registered services healthy`}
           icon={<Activity className="h-4 w-4" />}
@@ -216,7 +216,54 @@ export function DashboardPage() {
         />
       </div>
 
-      {/* Row 2: Telemetry Time-Series */}
+      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_260px] gap-4">
+        <section className="ops-card p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="text-base font-semibold">Incident workboard</h2>
+              <p className="text-xs text-[var(--ops-text-muted)] mt-1">Current organization incidents by lifecycle stage</p>
+            </div>
+            <Link className="ops-btn-secondary text-xs" to="/incidents">Manage incidents →</Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              { title: "Needs triage", items: incidents.filter(i => ["open", "detected", "new"].includes(i.status.toLowerCase())) },
+              { title: "Investigating", items: incidents.filter(i => !["open", "detected", "new", "resolved", "closed"].includes(i.status.toLowerCase())) },
+              { title: "Resolved", items: incidents.filter(i => ["resolved", "closed"].includes(i.status.toLowerCase())) },
+            ].map(column => (
+              <div className="ops-board-column space-y-2" key={column.title}>
+                <h3 className="flex items-center justify-between gap-2 text-xs font-semibold">
+                  {column.title}<span className="text-[var(--ops-text-muted)] tabular-nums">{column.items.length}</span>
+                </h3>
+                {column.items.length === 0 ? <p className="p-3 text-xs text-[var(--ops-text-muted)]">No incidents in this stage.</p> : column.items.slice(0, 4).map(incident => (
+                  <Link to="/incidents" className="ops-board-item block space-y-2" key={incident.id}>
+                    <p className="text-sm font-medium break-words">{incident.title}</p>
+                    <p className="text-xs text-[var(--ops-text-muted)] line-clamp-2">{incident.description}</p>
+                    <div className="flex gap-1.5 flex-wrap"><StatusPill label={incident.severity} /><StatusPill label={incident.status} /></div>
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+          {incidentsQuery.isPending && <p className="text-xs mt-3 text-[var(--ops-text-muted)]">Loading incidents…</p>}
+          {incidentsQuery.isError && <p className="text-xs mt-3 text-rose-400">Unable to load incident records.</p>}
+        </section>
+        <section className="ops-card p-4 space-y-4">
+          <div><h2 className="text-base font-semibold">Service health</h2><p className="text-xs text-[var(--ops-text-muted)] mt-1">Current registry status</p></div>
+          <div className="flex justify-center">
+            <div className="ops-health-ring" role="img" aria-label={services.length ? healthyServices + " of " + services.length + " services healthy" : "No service data"} style={{ background: services.length ? `conic-gradient(var(--ops-accent) 0% ${availabilityPct}%, var(--ops-border) ${availabilityPct}% 100%)` : "var(--ops-border)" }}>
+              <div><span className="text-2xl font-semibold tabular-nums">{services.length ? availabilityPct + "%" : "—"}</span><span className="text-xs text-[var(--ops-text-muted)]">Healthy</span></div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="ops-elevated p-2.5"><span className="text-[var(--ops-text-muted)]">Healthy</span><p className="font-semibold text-lg tabular-nums">{healthyServices}</p></div>
+            <div className="ops-elevated p-2.5"><span className="text-[var(--ops-text-muted)]">Other status</span><p className="font-semibold text-lg tabular-nums">{services.length - healthyServices}</p></div>
+          </div>
+          <Link to="/services" className="ops-btn-secondary w-full text-xs">View services →</Link>
+        </section>
+      </div>
+
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <ChartCard
           title="API Request Throughput"
@@ -230,7 +277,7 @@ export function DashboardPage() {
                 <XAxis dataKey="time" tick={{ fontSize: 10, fill: "#94A3B8" }} />
                 <YAxis tick={{ fontSize: 10, fill: "#94A3B8" }} />
                 <Tooltip contentStyle={{ backgroundColor: "#111C2E", borderColor: "#263449", fontSize: 12 }} />
-                <Area type="monotone" dataKey="throughput" stroke="#38BDF8" fill="#38BDF8" fillOpacity={0.18} />
+                <Area type="monotone" dataKey="throughput" stroke="#54DED1" fill="#54DED1" fillOpacity={0.18} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -248,7 +295,7 @@ export function DashboardPage() {
                 <XAxis dataKey="time" tick={{ fontSize: 10, fill: "#94A3B8" }} />
                 <YAxis tick={{ fontSize: 10, fill: "#94A3B8" }} />
                 <Tooltip contentStyle={{ backgroundColor: "#111C2E", borderColor: "#263449", fontSize: 12 }} />
-                <Line type="monotone" dataKey="latency" stroke="#818CF8" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="latency" stroke="#54DED1" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -314,7 +361,7 @@ export function DashboardPage() {
                 <XAxis dataKey="severity" tick={{ fontSize: 11, fill: "#94A3B8" }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#94A3B8" }} />
                 <Tooltip contentStyle={{ backgroundColor: "#111C2E", borderColor: "#263449", fontSize: 12 }} />
-                <Bar dataKey="count" fill="#38BDF8" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="#54DED1" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -83,20 +83,20 @@ export function LandingPage() {
       <header className="ops-marketing-nav sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-20 flex items-center justify-between gap-3">
           <Link to="/" className="flex items-center gap-2.5 font-semibold text-base">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[#38BDF8]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#54DED1]/15 border border-[#54DED1]/30 text-[#54DED1]">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <span>OpsSentinel AI</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#CBD5E1]">
-            <a href="#capabilities" className="hover:text-[#38BDF8]">Capabilities</a>
-            <a href="#architecture" className="hover:text-[#38BDF8]">Architecture</a>
-            <a href="#quickstart" className="hover:text-[#38BDF8]">Installation</a>
+          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#B8D0CF]">
+            <a href="#capabilities" className="hover:text-[#54DED1]">Capabilities</a>
+            <a href="#architecture" className="hover:text-[#54DED1]">Architecture</a>
+            <a href="#quickstart" className="hover:text-[#54DED1]">Installation</a>
             <a
               href="https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#38BDF8]"
+              className="hover:text-[#54DED1]"
             >
               GitHub
             </a>
@@ -104,13 +104,13 @@ export function LandingPage() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/login"
-              className="px-3.5 py-2 text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC]"
+              className="px-3.5 py-2 text-xs font-medium text-[#B8D0CF] hover:text-[#F8FAFC]"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#38BDF8] hover:bg-sky-300 text-[#0B1120]"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#54DED1] hover:bg-sky-300 text-[#101719]"
             >
               Launch Workspace
             </Link>
@@ -122,13 +122,13 @@ export function LandingPage() {
       <main className="flex-1">
         <section className="ops-hero max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/30">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[#54DED1]/10 text-[#54DED1] border border-[#54DED1]/30">
               Enterprise AIOps • Reliability • DevSecOps • FinOps
             </span>
             <h1 className="ops-hero-title">
               Unified Observability, Root Cause Analysis & Safe Remediation.
             </h1>
-            <p className="text-base text-[#CBD5E1] leading-relaxed">
+            <p className="text-base text-[#B8D0CF] leading-relaxed">
               OpsSentinel AI is a production-oriented enterprise operations platform built
               by Mohammed Shazan. It monitors authorized services, isolates multi-tenant
               organizations with 10-role RBAC, detects anomalies, correlates incidents,
@@ -140,7 +140,7 @@ export function LandingPage() {
                   type="button"
                   disabled={startingDemo}
                   onClick={handleTryDemo}
-                  className="px-5 py-2.5 rounded-lg bg-[#34D399] hover:bg-emerald-300 disabled:opacity-50 text-sm font-semibold text-[#0B1120]"
+                  className="px-5 py-2.5 rounded-lg bg-[#34D399] hover:bg-emerald-300 disabled:opacity-50 text-sm font-semibold text-[#101719]"
                 >
                   {startingDemo ? "Provisioning Sandbox..." : "Try Isolated Public Demo"}
                 </button>
@@ -153,7 +153,7 @@ export function LandingPage() {
               </Link>
               <Link
                 to="/login"
-                className="px-5 py-2.5 rounded-lg border border-[#263449] bg-[#111C2E] hover:bg-[#172539] text-sm font-medium text-[#F8FAFC]"
+                className="px-5 py-2.5 rounded-lg border border-[#34494D] bg-[#1B292C] hover:bg-[#233438] text-sm font-medium text-[#F8FAFC]"
               >
                 Sign In to Demo
               </Link>
@@ -161,7 +161,7 @@ export function LandingPage() {
                 href="https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI"
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-2.5 rounded-lg border border-[#263449] hover:border-[#38BDF8]/50 text-sm font-medium text-[#CBD5E1]"
+                className="px-5 py-2.5 rounded-lg border border-[#34494D] hover:border-[#54DED1]/50 text-sm font-medium text-[#B8D0CF]"
               >
                 View Source on GitHub
               </a>
@@ -192,14 +192,14 @@ export function LandingPage() {
         {/* Problems Addressed */}
         <section className="ops-challenges py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#38BDF8] mb-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#54DED1] mb-4">
               Enterprise Challenges Addressed
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {PROBLEMS_SOLVED.map((problem) => (
                 <div
                   key={problem}
-                  className="rounded-lg border border-[#263449] bg-[#111C2E] p-3.5 text-xs text-[#CBD5E1] flex items-start gap-2"
+                  className="rounded-lg border border-[#34494D] bg-[#1B292C] p-3.5 text-xs text-[#B8D0CF] flex items-start gap-2"
                 >
                   <ShieldAlert className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
                   <span>{problem}</span>
@@ -213,7 +213,7 @@ export function LandingPage() {
         <section id="capabilities" className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
           <div className="mb-8">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">Platform Capabilities</h2>
-            <p className="mt-1 text-sm text-[#94A3B8]">
+            <p className="mt-1 text-sm text-[#91AAA9]">
               Every module is backed by real database models, RBAC authorization, and automated tests.
             </p>
           </div>
@@ -227,7 +227,7 @@ export function LandingPage() {
                   <cap.icon className="h-4 w-4" />
                 </div>
                 <h3 className="text-lg font-semibold text-[#F8FAFC]">{cap.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">{cap.desc}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#91AAA9]">{cap.desc}</p>
               </div>
             ))}
           </div>
@@ -237,43 +237,43 @@ export function LandingPage() {
           <div className="ops-product-showcase grid gap-8 lg:grid-cols-12 items-center">
             <div className="lg:col-span-4">
               <h2 className="text-3xl font-bold tracking-tight text-[#F8FAFC]">From signal to resolution.</h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">Inspect the actual application, correlate operational evidence, and verify recovery without unsafe production automation.</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#B8D0CF]">Inspect the actual application, correlate operational evidence, and verify recovery without unsafe production automation.</p>
               <Link to="/login" className="ops-marketing-cta mt-6">Open workspace <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
             <figure className="lg:col-span-8 min-w-0">
-              <img src="/screenshots/02-executive-overview.png" alt="OpsSentinel AI executive overview from the earlier documented release" className="w-full rounded-xl border border-[#263449]" loading="lazy" />
-              <figcaption className="mt-2 text-xs text-[#94A3B8]">Existing application screenshot • historical release preview</figcaption>
+              <img src="/screenshots/02-executive-overview.png" alt="OpsSentinel AI executive overview from the earlier documented release" className="w-full rounded-xl border border-[#34494D]" loading="lazy" />
+              <figcaption className="mt-2 text-xs text-[#91AAA9]">Existing application screenshot • historical release preview</figcaption>
             </figure>
           </div>
         </section>
         {/* Architecture & Quickstart */}
-        <section id="architecture" className="border-t border-[#263449] bg-[#0E1628]/40 py-14">
+        <section id="architecture" className="border-t border-[#34494D] bg-[#141F22]/40 py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="rounded-xl border border-[#263449] bg-[#111C2E] p-6 space-y-4">
+            <div className="rounded-xl border border-[#34494D] bg-[#1B292C] p-6 space-y-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-                <Server className="h-4 w-4 text-[#38BDF8]" />
+                <Server className="h-4 w-4 text-[#54DED1]" />
                 <span>Modular Architecture & Guardrails</span>
               </div>
-              <p className="text-xs text-[#CBD5E1] leading-relaxed">
+              <p className="text-xs text-[#B8D0CF] leading-relaxed">
                 Telemetry flows from registered services and the 6-service local demo mesh into
                 PostgreSQL/SQLite via SQLAlchemy 2.0 + Alembic, feeding statistical/ML anomaly
                 detectors, BFS/DFS Root Cause Analysis, deployment risk gates, and allowlisted
                 human-approved remediation.
               </p>
-              <div className="rounded-lg bg-[#0B1120] border border-[#263449] p-3.5 text-xs text-[#94A3B8] space-y-1.5">
-                <div className="font-semibold text-[#CBD5E1]">Explicit Scope & Limitations:</div>
+              <div className="rounded-lg bg-[#101719] border border-[#34494D] p-3.5 text-xs text-[#91AAA9] space-y-1.5">
+                <div className="font-semibold text-[#B8D0CF]">Explicit Scope & Limitations:</div>
                 <div>• Active remediation targets registered local demo services only; production remains advisory.</div>
                 <div>• Unavailable external scanners (Gitleaks/Trivy/Semgrep) report unavailable rather than faking findings.</div>
                 <div>• AI Copilot uses deterministic grounded retrieval unless an external LLM provider is configured.</div>
               </div>
             </div>
 
-            <div id="quickstart" className="rounded-xl border border-[#263449] bg-[#111C2E] p-6 space-y-4">
+            <div id="quickstart" className="rounded-xl border border-[#34494D] bg-[#1B292C] p-6 space-y-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
                 <Terminal className="h-4 w-4 text-[#34D399]" />
                 <span>Local & Docker Quickstart</span>
               </div>
-              <pre className="rounded-lg bg-[#0B1120] border border-[#263449] p-4 text-xs font-mono text-[#CBD5E1] overflow-x-auto">
+              <pre className="rounded-lg bg-[#101719] border border-[#34494D] p-4 text-xs font-mono text-[#B8D0CF] overflow-x-auto">
 {`git clone https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI.git
 cd OpsSentinel-AI
 cp .env.example .env
@@ -281,7 +281,7 @@ docker compose up -d --build
 # Backend API: http://localhost:8000/api/v1/health
 # Web Console: http://localhost:8080`}
               </pre>
-              <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+              <div className="flex items-center gap-2 text-xs text-[#91AAA9]">
                 <Bot className="h-4 w-4 text-[#818CF8]" />
                 <span>Includes Prometheus `/metrics`, OpenTelemetry spans, and 6-job GitHub Actions CI.</span>
               </div>
@@ -290,8 +290,8 @@ docker compose up -d --build
         </section>
       </main>
 
-      <footer className="border-t border-[#263449] py-6 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#94A3B8]">
+      <footer className="border-t border-[#34494D] py-6 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#91AAA9]">
           <div>
             OpsSentinel AI (v1.1.1) • Built by <span className="text-[#F8FAFC] font-medium">Mohammed Shazan</span> • MIT License
           </div>
@@ -300,12 +300,12 @@ docker compose up -d --build
               href="https://github.com/MOHAMMEDSHAZAN/OpsSentinel-AI"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#38BDF8]"
+              className="hover:text-[#54DED1]"
             >
               GitHub Repository
             </a>
-            <Link to="/login" className="hover:text-[#38BDF8]">Sign In</Link>
-            <Link to="/register" className="hover:text-[#38BDF8]">Register</Link>
+            <Link to="/login" className="hover:text-[#54DED1]">Sign In</Link>
+            <Link to="/register" className="hover:text-[#54DED1]">Register</Link>
           </div>
         </div>
       </footer>
