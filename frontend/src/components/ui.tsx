@@ -13,10 +13,10 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--ops-border)] pb-4">
+    <div className="ops-page-header flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ops-text-primary)]">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ops-text-primary)]">
             {title}
           </h1>
           {badge}
@@ -106,7 +106,7 @@ export function MetricCard({
     info: "bg-blue-500/15 text-[#60A5FA]",
   };
   return (
-    <div className="ops-card p-4 transition-colors hover:border-sky-500/40">
+    <div className="ops-card ops-metric-card p-5 transition-colors hover:border-sky-500/40">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -119,7 +119,7 @@ export function MetricCard({
               </span>
             )}
           </div>
-          <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-[var(--ops-text-primary)]">
+          <div className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[var(--ops-text-primary)]">
             {value}
           </div>
           {subtext && (

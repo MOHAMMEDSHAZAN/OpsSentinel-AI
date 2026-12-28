@@ -92,3 +92,200 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.45);
 }
+
+/* OpsSentinel's original Midnight Signal design system — shared by every workspace route. */
+:root {
+  --ops-bg-main: #edf3f8;
+  --ops-bg-sidebar: #f8fbfe;
+  --ops-bg-card: #ffffff;
+  --ops-bg-elevated: #f1f6fb;
+  --ops-border: #d2e0eb;
+  --ops-text-primary: #102436;
+  --ops-text-secondary: #40556a;
+  --ops-text-muted: #536a7e;
+  --ops-accent: #086da1;
+  --ops-primary-button: #0878ad;
+  --ops-primary-ink: #ffffff;
+  --ops-card-shadow: 0 6px 24px #18394f0a;
+}
+.dark {
+  color-scheme: dark;
+  --ops-bg-main: #080f19;
+  --ops-bg-sidebar: #0a1420;
+  --ops-bg-card: #101e2b;
+  --ops-bg-elevated: #142737;
+  --ops-border: #263d50;
+  --ops-text-primary: #eaf6ff;
+  --ops-text-secondary: #b7cad9;
+  --ops-text-muted: #90a8bc;
+  --ops-accent: #5bd8ff;
+  --ops-primary-button: #55d1ff;
+  --ops-primary-ink: #061723;
+  --ops-card-shadow: 0 8px 28px #00000024;
+}
+
+html, body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+.ops-workspace {
+  background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--ops-accent) 7%, transparent), transparent 55%), var(--ops-bg-main);
+  color: var(--ops-text-primary);
+}
+.ops-sidebar, .ops-toolbar {
+  background: var(--ops-bg-sidebar);
+  border-color: var(--ops-border);
+}
+.ops-sidebar { box-shadow: 5px 0 30px #06121b0b; }
+.ops-toolbar { background: color-mix(in srgb, var(--ops-bg-sidebar) 93%, transparent); }
+.ops-nav-active {
+  color: var(--ops-text-primary);
+  background: color-mix(in srgb, var(--ops-accent) 17%, var(--ops-bg-card));
+  box-shadow: inset 3px 0 0 var(--ops-accent);
+}
+.ops-workspace-main { padding-block: 1.5rem 2rem; }
+.ops-page-header {
+  padding: 1rem 1.25rem 1.15rem;
+  border: 1px solid var(--ops-border);
+  border-radius: 16px;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--ops-accent) 7%, var(--ops-bg-card)), var(--ops-bg-card) 70%);
+  box-shadow: var(--ops-card-shadow);
+}
+.ops-card, .ops-elevated { min-width: 0; }
+.ops-card {
+  border-radius: 16px;
+  box-shadow: var(--ops-card-shadow);
+}
+.ops-elevated { border-radius: 12px; }
+.ops-metric-card {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--ops-accent) 6%, var(--ops-bg-card)), var(--ops-bg-card) 70%);
+}
+.ops-input { border-radius: 10px; min-width: 0; }
+.ops-input:focus { border-color: var(--ops-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ops-accent) 17%, transparent); }
+.ops-btn-primary {
+  background: var(--ops-primary-button);
+  color: var(--ops-primary-ink);
+  font-weight: 650;
+  border-radius: 10px;
+}
+.ops-btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--ops-primary-button) 83%, #ffffff); }
+.ops-btn-secondary { border-radius: 10px; }
+.ops-workspace table { border-collapse: separate; border-spacing: 0; }
+.ops-workspace thead { background: var(--ops-bg-elevated); }
+.ops-workspace tbody tr:hover { background: color-mix(in srgb, var(--ops-accent) 5%, transparent); }
+.ops-workspace td, .ops-workspace th { border-color: var(--ops-border); }
+.ops-workspace .recharts-cartesian-axis-tick-value { fill: var(--ops-text-muted); }
+.ops-workspace .recharts-cartesian-grid line { stroke: var(--ops-border); }
+.ops-workspace .recharts-default-tooltip { background: var(--ops-bg-card) !important; border-color: var(--ops-border) !important; color: var(--ops-text-primary) !important; }
+.ops-auth {
+  background: radial-gradient(ellipse at 20% 15%, color-mix(in srgb, var(--ops-accent) 14%, transparent), transparent 55%), var(--ops-bg-main);
+  color: var(--ops-text-primary);
+}
+.ops-auth-card { box-shadow: 0 24px 70px #071a2930; }
+
+/* The marketing surface uses a fixed night palette, independent of the workspace preference. */
+.ops-landing {
+  background: #080e17;
+  color: #eaf6ff;
+  --ops-marketing-blue: #60daff;
+}
+.ops-marketing-nav {
+  background: #0a1420eb;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #263c50;
+}
+.ops-hero { position: relative; isolation: isolate; }
+.ops-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 75% 45%, #0d45612e 0%, transparent 64%);
+  pointer-events: none;
+}
+.ops-hero-title {
+  font-size: clamp(2.35rem, 4.6vw, 4.3rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  font-weight: 700;
+  color: #eef9ff;
+  overflow-wrap: break-word;
+}
+.ops-marketing-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  padding: .8rem 1.2rem; border-radius: 999px; background: #60daff;
+  color: #071724; font-size: .875rem; font-weight: 700; transition: background .2s, transform .2s;
+}
+.ops-marketing-cta:hover { background: #9de8ff; transform: translateY(-2px); }
+.ops-signal-art {
+  position: relative; width: 100%; aspect-ratio: 1.12; min-width: 0;
+  overflow: hidden; isolation: isolate; border: 1px solid #28516b;
+  background: radial-gradient(circle at 50% 50%, #104d6a 0%, #0b2639 24%, #08111e 68%);
+  border-radius: 30px; box-shadow: 0 25px 80px #0007;
+}
+.ops-signal-grid {
+  position: absolute; inset: 0; z-index: -1; opacity: .30;
+  background-image: linear-gradient(#64c9ee24 1px, transparent 1px), linear-gradient(90deg, #64c9ee24 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse, #000 15%, transparent 74%);
+}
+.ops-orbit { position: absolute; border: 1px solid #7bddff50; border-radius: 50%; inset: 16% 20%; pointer-events: none; transform: rotate(-25deg); box-shadow: 0 0 35px #49bdef13; }
+.ops-orbit-two { inset: 25% 10%; transform: rotate(30deg); border-style: dashed; }
+.ops-signal-center {
+  position: absolute; inset: 34% 26%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: .35rem; text-align: center; color: #b6efff;
+}
+.ops-signal-center svg { filter: drop-shadow(0 0 16px #54d5ff9e); }
+.ops-signal-center strong { font-size: clamp(1rem,2.2vw,1.45rem); color: #effaff; }
+.ops-signal-center span { font-size: .72rem; color: #9ebed0; }
+.ops-signal-node {
+  position: absolute; display: flex; gap: .4rem; align-items: center;
+  border-radius: 12px; border: 1px solid #5dd6ff55; background: #0b2032eb; color: #eaf9ff;
+  padding: .65rem .8rem; white-space: nowrap; font-size: clamp(.62rem,1.3vw,.85rem); font-weight: 600;
+  box-shadow: 0 5px 22px #0005;
+}
+.ops-signal-node svg { width: 18px; height: 18px; color: #73deff; flex-shrink: 0; }
+.ops-node-top { top: 11%; left: 50%; transform: translateX(-50%); }
+.ops-node-right { right: 5%; top: 40%; }
+.ops-node-bottom { bottom: 14%; left: 50%; transform: translateX(-50%); }
+.ops-node-left { left: 5%; top: 40%; }
+.ops-signal-caption { position: absolute; bottom: 3%; left: 0; right: 0; text-align: center; font-size: .66rem; color: #9ebed0; }
+.ops-challenges { border-block: 1px solid #24394c; background: #0b1522; }
+.ops-feature-card, .ops-product-showcase {
+  border: 1px solid #243c50; border-radius: 20px; padding: 1.65rem;
+  background: linear-gradient(145deg, #102536 0%, #0d1926 58%);
+  box-shadow: 0 12px 30px #0002;
+}
+.ops-feature-card { transition: border-color .2s, transform .2s; }
+.ops-feature-card:hover { border-color: #5edaff99; transform: translateY(-3px); }
+.ops-feature-icon {
+  display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin-bottom: 1.25rem;
+  color: #7ce1ff; background: #60daff17; border-radius: 14px; border: 1px solid #60daff33;
+}
+.ops-feature-icon svg { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 480px) {
+  .ops-signal-node { padding: .42rem .5rem; gap: .25rem; }
+  .ops-signal-node svg { width: 13px; height: 13px; }
+  .ops-signal-center span { font-size: .57rem; }
+  .ops-page-header { padding: .9rem; }
+  .ops-product-showcase { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ops-workspace *, .ops-landing *, .ops-auth * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Bridge legacy page utilities to the shared theme without rewriting module logic. */
+.ops-workspace [class~="text-[#F8FAFC]"], .ops-workspace [class~="dark:text-[#F8FAFC]"] { color: var(--ops-text-primary); }
+.ops-workspace [class~="text-[#0F172A]"], .ops-workspace [class~="dark:text-[#0F172A]"] { color: var(--ops-text-primary); }
+.ops-workspace [class~="text-[#CBD5E1]"], .ops-workspace [class~="dark:text-[#CBD5E1]"] { color: var(--ops-text-secondary); }
+.ops-workspace [class~="text-[#475569]"], .ops-workspace [class~="dark:text-[#475569]"] { color: var(--ops-text-secondary); }
+.ops-workspace [class~="text-[#94A3B8]"], .ops-workspace [class~="dark:text-[#94A3B8]"] { color: var(--ops-text-muted); }
+.ops-workspace [class~="text-[#64748B]"], .ops-workspace [class~="dark:text-[#64748B]"] { color: var(--ops-text-muted); }
+.ops-workspace [class~="text-[#38BDF8]"], .ops-workspace [class~="dark:text-[#38BDF8]"] { color: var(--ops-accent); }
+.ops-workspace [class~="text-[#0284C7]"], .ops-workspace [class~="dark:text-[#0284C7]"] { color: var(--ops-accent); }
+.ops-workspace [class~="bg-[#0B1120]"], .ops-workspace [class~="dark:bg-[#0B1120]"] { background-color: var(--ops-bg-main); }
+.ops-workspace [class~="bg-[#0E1628]"], .ops-workspace [class~="dark:bg-[#0E1628]"] { background-color: var(--ops-bg-sidebar); }
+.ops-workspace [class~="bg-[#111C2E]"], .ops-workspace [class~="dark:bg-[#111C2E]"] { background-color: var(--ops-bg-card); }
+.ops-workspace [class~="bg-[#172539]"], .ops-workspace [class~="dark:bg-[#172539]"] { background-color: var(--ops-bg-elevated); }
+.ops-workspace [class~="bg-[#F8FAFC]"], .ops-workspace [class~="dark:bg-[#F8FAFC]"] { background-color: var(--ops-bg-main); }
+.ops-workspace [class~="border-[#263449]"], .ops-workspace [class~="dark:border-[#263449]"] { border-color: var(--ops-border); }
+.ops-workspace [class~="border-[#E2E8F0]"], .ops-workspace [class~="dark:border-[#E2E8F0]"] { border-color: var(--ops-border); }
+
+/* Distinct heading voice with a system-font fallback when the font CDN is unavailable. */
+.ops-hero-title, .ops-page-header h1, .ops-auth-card h1, .ops-landing h2 {
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+}
