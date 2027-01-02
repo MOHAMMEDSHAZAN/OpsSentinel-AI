@@ -333,3 +333,12 @@ html, body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
 .ops-workspace [class~="bg-sky-500/20"], .ops-workspace [class~="bg-[#38BDF8]/15"] { background: color-mix(in srgb, var(--ops-accent) 18%, transparent); }
 .ops-workspace [class~="border-[#38BDF8]/30"] { border-color: color-mix(in srgb, var(--ops-accent) 30%, transparent); }
 .ops-workspace [class~="bg-[#38BDF8]"] { background: var(--ops-accent); }
+
+/* WebStudio: observability workspace and readable operational telemetry. */
+.ops-workspace .ops-card, .ops-workspace .ops-elevated { min-width: 0; }
+.ops-workspace .ops-metric-card { font-variant-numeric: tabular-nums; }
+.ops-workspace .ops-page-header { overflow-wrap: anywhere; }
+.ops-workspace :where(button,input,select,textarea,a):focus-visible { outline: 2px solid var(--ops-accent); outline-offset: 3px; }
+.ops-workspace table { font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .ops-workspace-main { padding-inline: .75rem; } .ops-toolbar { gap: .5rem; } .ops-workspace .ops-btn-primary, .ops-workspace .ops-btn-secondary { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .ops-feature-card:hover, .ops-marketing-cta:hover { transform: none; } }
