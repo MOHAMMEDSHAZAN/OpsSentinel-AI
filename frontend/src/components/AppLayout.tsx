@@ -314,7 +314,7 @@ export function AppLayout() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="ops-toolbar h-14 sticky top-0 z-20 backdrop-blur border-b flex items-center justify-between gap-3 px-4 lg:px-6">
+        <header className="ops-toolbar min-h-14 sticky top-0 z-20 backdrop-blur border-b flex flex-wrap items-center justify-between gap-2 px-3 py-2 lg:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
@@ -488,7 +488,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="ops-workspace-main flex-1 min-w-0 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+        <main className="ops-workspace-main flex-1 min-w-0 p-3 sm:p-6 max-w-[1600px] w-full mx-auto">
           <Outlet />
         </main>
       </div>
